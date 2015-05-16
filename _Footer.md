@@ -1,0 +1,1 @@
+(с) 2015 Cossack Labs Limited 

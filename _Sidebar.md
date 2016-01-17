@@ -8,9 +8,8 @@
     * [Ruby](2.5-Ruby-Howto)
     * [C++](2.6-CPP-Howto)
   * Useful: 
-    * [Building and installing](3.1-Building-and-installing)
     * [Key management advice](2.7-Key-management)
-    * [Using Themis Server](2.8-Using-Themis-Server.)
+    * [Using Themis Server](2.8-Using-Themis-Server)
     * [FAQ](2.9-FAQ)
 - **[Architecture in depth](3.-Themis-in-depth)**
   * [Building and installing](3.1-Building-and-installing)

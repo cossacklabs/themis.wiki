@@ -13,27 +13,15 @@
     * [Using Themis Server](2.8-Using-Themis-Server.)
     * [FAQ](2.9-FAQ)
 - **[Architecture in depth](3.-Themis-in-depth)**
-  * Building and installing
-  * Soter: core crypto library
-  * Cryptosystems
-    * Secure Message
-    * Secure Session
-    * Secure Cell
-- Contribute
-  * Development status
-  * Development quickstart
-  * Directory structure
-  * Leaving OpenSSL
-  * Advanced features
-
-- **Language reference**: 
-- **Useful**:
-  * [ ]( )
-  * [ ]( )
-  * [ ]( )
-  * [ ]( )
-  * [ ]( )
-  * [ ]( )
-  * [ ]( )
-  * [ ]( )
-
+  * [Building and installing](3.1-Building-and-installing)
+  * [Soter: core crypto library](3.2-Soter)
+  * [Cryptosystems](3.3-Cryptosystems)
+    * [Secure Message](3.3.1-Secure-Message)
+    * [Secure Session](3.3.2-Secure-Session)
+    * [Secure Cell](3.3.3-Secure-Cell)
+- **[Contributing to Themis](4.-Contribute)**
+  * [Development status](4.1-Development-status)
+  * [Development quickstart](4.2-Development-quickstart)
+  * [Directory structure](4.3-Directory-structure)
+  * [Leaving OpenSSL](4.4-Leaving-OpenSSL)
+  * [Advanced features](4.5-Advanced-features)

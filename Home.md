@@ -17,7 +17,7 @@ If you'd like to understand a thing or two about Themis:
 
 - [Building and installing](3.1-Building-and-installing): Detailed installation instruction for all cases where default scenario does not work (rare, but happends).
 - [Using Themis](2.-Using-Themis) notes
-- Language reference: [Java](2.1-Android), [Objective C](2.2-Objective-C), [Python](2.3-Python-Howto), [PHP](2.4-PHP-Howto), [Ruby](2.5-Ruby-Howto), [C++](2.6-CPP-Howto)
+- Language reference: [Java](2.1-Android), [Objective C](2.2-Objective-C), [Python](2.3-Python-Howto), [PHP](2.4-PHP-Howto), [Ruby](2.5-Ruby-Howto), [C++](2.6-CPP-Howto), [JavaScript](NodeJS-Howto)
 - [Key management advice](2.7-Key-management): few notes on key management
 - [Using Themis Server](2.8-Using-Themis-Server): brief introduction into Themis Server, interactive debugging environment for Themis
 - [FAQ](2.9-FAQ): Frequently Asked Questions

@@ -7,6 +7,7 @@
     * [PHP](2.4-PHP-Howto)
     * [Ruby](2.5-Ruby-Howto)
     * [C++](2.6-CPP-Howto)
+    * [NodeJS](NodeJS-Howto)
   * Useful: 
     * [Key management advice](2.7-Key-management)
     * [Using Themis Server](2.8-Using-Themis-Server)

@@ -7,7 +7,7 @@
     * [PHP](2.4-PHP-Howto)
     * [Ruby](2.5-Ruby-Howto)
     * [C++](2.6-CPP-Howto)
-    * [Go](2.10-Go-HowTo)
+    * [Go](Go-HowTo)
     * [NodeJS](NodeJS-Howto)
   * Useful: 
     * [Key management advice](2.7-Key-management)

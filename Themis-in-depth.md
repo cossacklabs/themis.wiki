@@ -46,5 +46,5 @@ While keeping the general object model across all languages we try to tailor eac
 * [PHP](https://github.com/cossacklabs/themis/wiki/PHP-Howto)
 * [Ruby](https://github.com/cossacklabs/themis/wiki/Ruby-Howto)
 * [С++](https://github.com/cossacklabs/themis/wiki/CPP-Howto)
-* [GoLang](https://github.com/cossacklabs/themis/wiki/Golang-Howto)
+* [GoLang](https://github.com/cossacklabs/themis/wiki/Go-Howto)
 * [JavaScript (NodeJS)](https://github.com/cossacklabs/themis/wiki/NodeJS-Howto)

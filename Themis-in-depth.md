@@ -9,7 +9,7 @@ The idea behind Themis is simple: wrap complicated multi-step procedures with sh
 
 ## Interoperability
 
-Same generation versions of Themis across different platforms are guaranteed to be compatible. For different versions, check build flags in makefile. Although different platforms might have different  implementations of cryptographic primitives our [pluggable cryptographic stack](https://github.com/cossacklabs/themis/wiki/3.2-Soter) will take care of all differences.
+Same generation versions of Themis across different platforms are guaranteed to be compatible. For different versions, check build flags in makefile. Although different platforms might have different  implementations of cryptographic primitives our [pluggable cryptographic stack](https://github.com/cossacklabs/themis/wiki/Soter) will take care of all differences.
 
 ## Architecture
 
@@ -21,7 +21,7 @@ Same generation versions of Themis across different platforms are guaranteed to 
 At the lowest level there are bindings to popular cryptographic libraries and APIs. They provide implementations of needed core cryptographic primitives and allow our stack to operate in different environments. This simplifies porting to new platforms - only bindings with corresponding donor libraries have to be updated.. We usually follow best practises and sensible recommendations of each platform maintainer and try to utilize each platform native cryptographic implementation.
 
 ### Soter
-[Soter](https://github.com/cossacklabs/themis/wiki/3.2-Soter) provides an abstraction layer for **Themis** by wrapping all those different low-level cryptographic implementations in consistent cryptographic interfaces. These interfaces share same signatures and behavior across all supported platforms and environments. This allows our stack to interoperate between instances in different environments. Also we tried to make our interfaces easier to use as well as more secure.
+[Soter](https://github.com/cossacklabs/themis/wiki/Soter) provides an abstraction layer for **Themis** by wrapping all those different low-level cryptographic implementations in consistent cryptographic interfaces. These interfaces share same signatures and behavior across all supported platforms and environments. This allows our stack to interoperate between instances in different environments. Also we tried to make our interfaces easier to use as well as more secure.
 
 ### Themis
 **Themis** provides a set of high-level cryptographic operations wrapped into full cryptosystem. Each operation is a carefully selected combination of cryptographic primitives for providing security for different scenarios and use-cases. We believe there is no best generic solution to every security problem. Instead we've picked common scenarios for a set of use cases Themis's users (including us) are likely to stumble, and polished cryptosystems to support broad range of similar use-cases. 
@@ -30,9 +30,9 @@ So far, we have 3 services with separate cryptosystems available in Themis:
 
 [[images/themis.png]]
 
-- [Secure Message](https://github.com/cossacklabs/themis/wiki/3.3.1-Secure-message),
-- [Secure Session](https://github.com/cossacklabs/themis/wiki/3.3.2-Secure-Session) and
-- [Secure Cell](https://github.com/cossacklabs/themis/wiki/3.3.3-Secure-Cell).
+- [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem),
+- [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) and
+- [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
 ### High-level language bindings
 
@@ -40,9 +40,11 @@ We want **Themis** to be as easy as secure. We understand that the effort in ado
 
 While keeping the general object model across all languages we try to tailor each binding so Themis could look natural in that specific language. So far we support:
 
-* Java/Android
-* Objective-C (iOS/OSX)
-* Python
-* PHP
-* Ruby
-* С++
+* [Java/Android](https://github.com/cossacklabs/themis/wiki/Android-Howto)
+* [Objective-C (iOS/OSX)](https://github.com/cossacklabs/themis/wiki/Objective-C-Howto)
+* [Python](https://github.com/cossacklabs/themis/wiki/Python-Howto)
+* [PHP](https://github.com/cossacklabs/themis/wiki/PHP-Howto)
+* [Ruby](https://github.com/cossacklabs/themis/wiki/Ruby-Howto)
+* [С++](https://github.com/cossacklabs/themis/wiki/CPP-Howto)
+* [GoLang](https://github.com/cossacklabs/themis/wiki/Golang-Howto)
+* [JavaScript (NodeJS)](https://github.com/cossacklabs/themis/wiki/NodeJS-Howto)

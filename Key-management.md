@@ -18,7 +18,7 @@ You can use our key generation function (derived from OpenSSL) to generate your 
 
 Generally we recommend to use ephemeral (one-time) keys for encryption whenever possible and only use signature keys as long-term keys. Regardless of the key type, applications must not store the keys in plaintext (as is) on persistent storage. While using well defined policy and operating system access control mechanisms to limit access to key files is a good (and absolutely necessary thing) to do, storing them in encrypted form makes overall security level of your solution much higher. 
 
-The simplest way, which requires little effort and no infrastructure, you can go is to use some kind of a master password to encrypt all your keys in the application. Master password can be passed as some parameter on application startup and you can use [secure cell](https://github.com/cossacklabs/themis/wiki/3.3.3-Secure-Cell) to protect all keys and other sensitive data.
+The simplest way, which requires little effort and no infrastructure, you can go is to use some kind of a master password to encrypt all your keys in the application. Master password can be passed as some parameter on application startup and you can use [secure cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) to protect all keys and other sensitive data.
 
 ### Signature keys vs encryption keys
 
@@ -36,4 +36,4 @@ The first recommendation may seem obvious: do not send the keys in plaintext ove
 
 Relying on integrity through encryption - is bad practice, so use a separate integrity mechanism. 
 
-Both [secure message](https://github.com/cossacklabs/themis/wiki/3.3.1-Secure-Message) and [secure session](https://github.com/cossacklabs/themis/wiki/3.3.2-Secure-Session) ensure confidentiality, integrity and authentity of the transmitted data, so they can be used to send/receive keys as well.
+Both [secure message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [secure session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) ensure confidentiality, integrity and authentity of the transmitted data, so they can be used to send/receive keys as well.

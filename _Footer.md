@@ -1,1 +1,1 @@
-More: [Cossack Labs blog](https://www.cossacklabs.com/blog.html) / [Themis Test environment](https://themis.cossacklabs.com)
+More: [Cossack Labs blog](https://www.cossacklabs.com/blog.html) / [Themis Server](https://themis.cossacklabs.com)

@@ -80,7 +80,7 @@ Data simulator allows you to copy/paste base64-encoded objects containing secure
 
 [[images/th-server-scell.png]]
 
-Pick [Secure Cell Mode](https://github.com/cossacklabs/themis/wiki/3.3.3-Secure-Cell) in 2nd level menu, input parameters and encrypt/decrypt messages. Pretty straightforward, ain't it?
+Pick [Secure Cell Mode](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) in 2nd level menu, input parameters and encrypt/decrypt messages. Pretty straightforward, ain't it?
 
 #### Secure Message
 

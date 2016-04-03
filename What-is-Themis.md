@@ -60,14 +60,14 @@ You can fetch Themis from github:
 
 	git clone https://github.com/cossacklabs/themis
 
-and follow [installation documentation](https://github.com/cossacklabs/themis/wiki/3.1-Building-and-installing) and [language-specific howtos](https://github.com/cossacklabs/wiki/2.-Using-Themis).
+and follow [installation documentation](https://github.com/cossacklabs/themis/wiki/Building-and-installing) and [language-specific howtos](https://github.com/cossacklabs/themis/wiki/Using-Themis).
 
 ### Getting in touch
 
 * If you need help, read documentation once again and [write to our Google Group](https://groups.google.com/d/forum/devthemis).
 * If you found a bug, and can provide steps to reliably reproduce it, open an issue in [GitHub issues](https://github.com/cossacklabs/themis/issues).
 * If you have a feature request, open an issue in [GitHub issues](https://github.com/cossacklabs/themis/issues).
-* If you want to contribute, read [developer documentation](https://github.com/cossacklabs/themis/wiki/4.-Contribute) and submit a pull request.
+* If you want to contribute, read [developer documentation](https://github.com/cossacklabs/themis/wiki/Contribute) and submit a pull request.
 * If you want to talk to business wing of the company, drop us an [e-mail](mailto:info@cossacklabs.com)
 
 ### Credits and Honorable mentions

@@ -13,7 +13,7 @@ Every commit that goes into master branch is audited and reviewed by somebody fr
 
 **I'd like to help somehow, but don't know what will be useful**
 
-There's a Development [status page](https://github.com/cossacklabs/themis/wiki/4.1-Development-status), which shows what we're working on right now and what critical stuff is not here yet. If you'd like to take over any of those tasks, get in touch or just raise an issue and work on it. 
+There's a Development [status page](https://github.com/cossacklabs/themis/wiki/Development-status), which shows what we're working on right now and what critical stuff is not here yet. If you'd like to take over any of those tasks, get in touch or just raise an issue and work on it. 
 
 If you'd like to do independent parts (implement new procedures/objects, do a language wrapper or set of examples for languages or architectures we don't have yet and didn't even plan yet) - don't hesitate, go ahead. 
 

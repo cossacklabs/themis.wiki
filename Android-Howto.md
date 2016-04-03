@@ -35,7 +35,7 @@ If this is correct, all that is required is to (depending on your rights, sudo m
 make install
 ```
 
-If your path is different, please refer to [Building and installing](https://github.com/cossacklabs/themis/wiki/3.1-Building-and-installing) for more details on how to change it.
+If your path is different, please refer to [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
 
 To build/run tests, you can:
 
@@ -90,7 +90,7 @@ Import Themis AAR to your application project in Android Studio or reference it 
 
 Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to key type generated. 
 
-You can generate keypairs easily for [secure message](https://github.com/cossacklabs/themis/wiki/3.3.1-Secure-message) and [secure session](https://github.com/cossacklabs/themis/wiki/3.3.2-Secure-Session) like this:
+You can generate keypairs easily for [secure message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [secure session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) like this:
 
 ```java
     Keypair pair = KeypairGenerator.generateKeypair();
@@ -98,7 +98,7 @@ You can generate keypairs easily for [secure message](https://github.com/cossack
     PublicKey publicKey = pair.getPublicKey();
 ```
 
-> WARNING: When you distribute private keys to your users, make sure they are sufficiently protected. You can find guidelines [here](https://github.com/cossacklabs/themis/wiki/2.7-Key-management).
+> WARNING: When you distribute private keys to your users, make sure they are sufficiently protected. You can find guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
@@ -114,7 +114,7 @@ In **Encrypt/Decrypt** mode, message will be encrypted with randomly generated k
 
 The mode is selected by the sender supplying a valid public key of the receiver (encrypt/decrypt) or setting this parameter to NULL or an empty string to use sign/verify. 
 
-Read more about Secure Message cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/3.3.1-Secure-Message)
+Read more about Secure Message cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem)
 
 ##### Sending many messages to same recipient
 
@@ -215,7 +215,7 @@ Secure Cell is available in 3 modes:
 - **[Token protect mode](#secure-cell-token-protect-mode)**: length-preserving version of Secure Cell, where some additional chunks of data require separate storage.
 - **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used carefully.
 
-You can learn more about underlying considerations, limitations and features [here](https://www.github.com/cossacklabs/themis/wiki/3.3.3-Secure-Cell).
+You can learn more about underlying considerations, limitations and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
 ##### Using Secure Cell
 
@@ -248,7 +248,7 @@ SecureCell cell = new SecureCell("your secret password string", SecureCell.MODE_
 SecureCell cell = new SecureCell("your secret password string", SecureCell.MODE_CONTEXT_IMPRINT);
 ```
 
->NOTE: If not specified, Secure Cell will use `SecureCell.MODE_SEAL` by default. More about Secure Cell modes and which to choose [here](https://github.com/cossacklabs/themis/wiki/3.3.3-Secure-Cell).
+>NOTE: If not specified, Secure Cell will use `SecureCell.MODE_SEAL` by default. More about Secure Cell modes and which to choose [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
 2. Protect your data:
 
@@ -294,7 +294,7 @@ Secure Session is a sequence and session dependent, stateful messaging system. I
 
 Secure Session operates in two stages: **session negotiation** where keys are established and cryptographic material is exchanged to generate ephemeral keys and **data exchange** where messages can be exchanging between peers.
 
-To appreciate the full details of this process you may wish to review more detailed description [here](https://github.com/cossacklabs/themis/wiki/3.3.2-Secure-Session)
+To appreciate the full details of this process you may wish to review more detailed description [here](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)
 
 In overview, Secure Session takes the following form:
 

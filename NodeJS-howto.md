@@ -5,7 +5,7 @@
 The **Node.js** extension provides access to the features and functions of the Themis cryptographic library:
 
 - **[Key generation](#keypair-generation)**: the creation of public/private key pairs, used in Secure Message and Secure Session.
-- **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#8 or ECC + ECDSA (based on key choice), AES GCM container.
+- **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
 - **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record based data using symmetric encryption and data authentication. AES GCM / AES CTR containers.
 - **[Secure Session](#secure-session)**: the establishment of a session between two peers, within which data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
 
@@ -34,7 +34,7 @@ If this is correct, all that is required is to (depending on your rights, sudo m
 make install
 ```
 
-If your path is different, please refer to [Building and installing](https://github.com/cossacklabs/themis/wiki/3.1-Building-and-installing) for more details on how to change it.
+If your path is different, please refer to [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
 
 To build/run tests, you can:
 
@@ -74,9 +74,9 @@ to your code and you're good to go!
 
 ##### Private/public key pair generation
 
-Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to key type generated. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/3.3.1-Secure-message) and [Secure Session](https://github.com/cossacklabs/themis/wiki/3.3.2-Secure-Session) objects.
+Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to key type generated. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
-> WARNING: When you distribute private keys to your users, make sure they are sufficiently protected. You can find guidelines [here](https://github.com/cossacklabs/themis/wiki/2.7-Key-management).
+> WARNING: When you distribute private keys to your users, make sure they are sufficiently protected. You can find guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
@@ -111,7 +111,7 @@ In **Encrypt/Decrypt** mode, message will be encrypted with randomly generated k
 
 The mode is selected by the sender supplying a valid public key of the receiver (encrypt/decrypt) or setting this parameter to NULL or an empty string to use sign/verify. 
 
-Read more about Secure Message cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/3.3.1-Secure-Message).
+Read more about Secure Message cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
 
 ##### Secure Message interface:
 
@@ -133,7 +133,7 @@ Description:
  
 ##### Example
 
-For detailed explanation of Secure Message, see [Secure Message description](https://github.com/cossacklabs/themis/wiki/3.3.1-Secure-Message)
+For detailed explanation of Secure Message, see [Secure Message description](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem)
 
 Initialize encrypter:
 
@@ -207,7 +207,7 @@ Secure Cell is available in 3 modes:
 - **[Token protect mode](#secure-cell-token-protect-mode)**: length-preserving version of Secure Cell, where some additional chunks of data require separate storage.
 - **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used carefully.
 
-You can learn more about underlying considerations, limitations and features [here](https://www.github.com/cossacklabs/themis/wiki/3.3.3-Secure-Cell).
+You can learn more about underlying considerations, limitations and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
 ##### Secure Cell interface:
 
@@ -308,7 +308,7 @@ Secure Session is a sequence and session dependent, stateful messaging system. I
 
 Secure Session operates in two stages: **session negotiation** where keys are established and cryptographic material is exchanged to generate ephemeral keys and **data exchange** where messages can be exchanging between peers.
 
-To appreciate the full details of this process you may wish to review more detailed description [here](https://github.com/cossacklabs/themis/wiki/3.3.2-Secure-Session)
+To appreciate the full details of this process you may wish to review more detailed description [here](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)
 
 In overview, Secure Session takes the following form:
 

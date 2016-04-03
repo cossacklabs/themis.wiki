@@ -20,7 +20,7 @@ Secure message comes in two flavors: **signed message** (integrity and authentit
 
 ## Encrypted message
 
-**Encrypted** message is useful when you need full stack of protection for your data and in most cases you will use this flavor. Currently, internally, encrypted message uses [Secure Cell](https://github.com/cossacklabs/themis/wiki/3.3.3-Secure-Cell) in **seal** mode for data protection.
+**Encrypted** message is useful when you need full stack of protection for your data and in most cases you will use this flavor. Currently, internally, encrypted message uses [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) in **seal** mode for data protection.
 
 [[images/encrypted_message.png]]
 

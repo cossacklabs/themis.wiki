@@ -34,7 +34,7 @@ If this is correct, all that is required is to (depending on your rights, sudo m
 make install
 ```
 
-If your path is different, please refer to [Building and installing](https://github.com/cossacklabs/themis/wiki/3.1-Building-and-installing) for more details on how to change it.
+If your path is different, please refer to [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
 
 To build/run tests, you can:
 
@@ -135,7 +135,7 @@ In **Encrypt/Decrypt** mode, message will be encrypted with randomly generated k
 
 The mode is selected by the sender supplying a valid public key of the receiver (encrypt/decrypt) or setting this parameter to NULL or an empty string to use sign/verify. 
 
-Read more about Secure Message cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/3.3.1-Secure-Message)
+Read more about Secure Message cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem)
 
 ##### `phpthemis_secure_message_wrap` - generate an secure message
 
@@ -254,7 +254,7 @@ Secure Cell is available in 3 modes:
 - **[Token protect mode](#secure-cell-token-protect-mode)**: length-preserving version of Secure Cell, where some additional chunks of data require separate storage.
 - **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used carefully.
 
-You can learn more about underlying considerations, limitations and features [here](https://www.github.com/cossacklabs/themis/wiki/3.3.3-Secure-Cell).
+You can learn more about underlying considerations, limitations and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
 ##### Secure Cell Seal mode
 
@@ -412,7 +412,7 @@ Secure Session is a sequence and session dependent, stateful messaging system. I
 
 Secure Session operates in two stages: **session negotiation** where keys are established and cryptographic material is exchanged to generate ephemeral keys and **data exchange** where messages can be exchanging between peers.
 
-To appreciate the full details of this process you may wish to review more detailed description [here](https://github.com/cossacklabs/themis/wiki/3.3.2-Secure-Session)
+To appreciate the full details of this process you may wish to review more detailed description [here](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)
 
 As noted above, Secure Session is stateful. It is therefore implemented by phpthemis as an object rather than as static functions. It's important to note at this point that persisting a Secure Session object (for example across HTTP requests to PHP as either a CGI or an Apache Module) 
 

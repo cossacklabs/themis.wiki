@@ -26,3 +26,10 @@
   * [Directory structure](Directory-structure)
   * [Leaving OpenSSL](Leaving-OpenSSL)
   * [Advanced features](Advanced-features)
+
+------- 
+
+**Learn more**:
+* [webthemis](https://www.github.com/cossacklabs/webthemis)
+* [0fc](https://www.github.com/cossacklabs/0fc) example project for WebThemis + Python
+* [mobile websocket example](https://github.com/cossacklabs/mobile-websocket-example) with embedded themis

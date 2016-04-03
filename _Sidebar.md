@@ -29,7 +29,8 @@
 
 ------- 
 
-**Learn more**:
-* [webthemis](https://www.github.com/cossacklabs/webthemis)
-* [0fc](https://www.github.com/cossacklabs/0fc) example project for WebThemis + Python
-* [mobile websocket example](https://github.com/cossacklabs/mobile-websocket-example) with embedded themis
+**Learn more about Themis**:
+* [webthemis](https://www.github.com/cossacklabs/webthemis): Themis port for developing secure Google Chrome plugins
+* [0fc](https://www.github.com/cossacklabs/0fc): Example project for WebThemis + Python
+* [Mobile Websocket Example](https://github.com/cossacklabs/mobile-websocket-example) with embedded themis
+* [Cossack Labs blog](https://www.cossacklabs.com/blog/)

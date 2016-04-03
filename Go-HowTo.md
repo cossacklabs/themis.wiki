@@ -100,11 +100,11 @@ Read more about Secure Message cryptographic internals [here](https://github.com
     import "github.com/cossacklabs/themis/gothemis/message"
     ...
     // for encryption
-    encryptor := &message.SecureMessage(yourPrivateKey, peerPublicKey)
+    encryptor := message.New(yourPrivateKey, peerPublicKey)
     // for signing
-    signer := &message.SecureMessage(yourPrivateKey, nil)
+    signer := message.New(yourPrivateKey, nil)
     // for signature verification
-    verifier := &message.SecureMessage(nil, peerPublicKey)
+    verifier := message.New(nil, peerPublicKey)
 ```
 
 2. Process each outgoing message:
@@ -158,7 +158,7 @@ You can learn more about underlying considerations, limitations and features [he
 ```golang
     import "github.com/cossacklabs/themis/gothemis/cell"
     ...
-    secureCell := &SecureCell(secretKey, cell.CELL_MODE_SEAL /* or cell.CELL_MODE_TOKEN_PROTECT or cell.CELL_MODE_CONTEXT_IMPRINT */)
+    secureCell := cell.New(secretKey, cell.CELL_MODE_SEAL /* or cell.CELL_MODE_TOKEN_PROTECT or cell.CELL_MODE_CONTEXT_IMPRINT */)
 ```
 
 >NOTE: More about Secure Cell modes and which to choose [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).

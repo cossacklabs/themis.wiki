@@ -33,4 +33,6 @@
 * [webthemis](https://www.github.com/cossacklabs/webthemis): Themis port for developing secure Google Chrome plugins
 * [0fc](https://www.github.com/cossacklabs/0fc): Example project for WebThemis + Python
 * [Mobile Websocket Example](https://github.com/cossacklabs/mobile-websocket-example) with embedded themis
+* [Code](https://github.com/cossacklabs/themis/tree/master/docs/examples) [examples](https://github.com/cossacklabs/themis/tree/master/tests)
 * [Cossack Labs blog](https://www.cossacklabs.com/blog/)
+* [Themis Server](https://themis.cossacklabs.com)

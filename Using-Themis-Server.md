@@ -38,13 +38,17 @@ Top menu leads you to three different features Themis Server has right now: (rep
 -- for Secure Cell
 -- for Secure Message
 
+For every screen of Themis server there is a help mode, which provides extra verbosity for any field: 
+
+[[images/th-server-helpmode.png]]
+
 ## Interactive simulator
 
 [[images/th-server-interactive.png]]
 
-Interactive simulator allows you to talk to our server in real-time, and see the debug console.
+Interactive simulator allows your code to connect to our server in real-time, and use debug console (appears at the bottom of the screen) to actually test it.
 
-When you log in, Server generates you a new JSON endpoint (address, to which you can talk via HTTP API), if there is no active session at the point. It also generates server key. 
+When you log in, Server generates you a new JSON endpoint (address, to which you can talk via HTTP RESTful API), if there is no active session at the point. It also generates server key. 
 
 Server can either generate a client keypair or pick the client public key you've entered. Themis Server works with EC keys only right now due to set of reasons, but one can easily modify key type back and forth in Themis usage just to test things. 
 

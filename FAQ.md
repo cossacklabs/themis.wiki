@@ -3,6 +3,9 @@
 **Q: When will you have platform A, language X ready**
 >A: We don't have exact roadmap of availability, we will cover most of the platforms we initially aimed at in first couple of releases. If we hadn't made it available for your favorite language - we either decided not to do it (some languages and infrastructures have limitations, which limit ability to interface the objects properly) or it's just not on our roadmap and your feedback might change that, drop us a line somewhere.
 
+**Q: Why Open Source?
+>A: Quoting [Bruce Schneier](https://www.schneier.com/crypto-gram/archives/1999/0915.html#OpenSourceandSecurity): In the cryptography world, we consider open source necessary for good security; we have for decades. Public security is always more secure than proprietary security. It's true for cryptographic algorithms, security protocols, and security source code. For us, open source isn't just a business model; it's smart engineering practice.
+
 **Q: Can I use Themis commercially?**
 > A: Basic version of Themis is free under Apache license, and yes, you can build commercial software using Themis. All core features will always be free and open-source.
 

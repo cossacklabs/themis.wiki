@@ -2,7 +2,8 @@
 - **[Using Themis](Using-Themis)**
   * Languages: 
     * [Java](Android-Howto)
-    * [Objective C](Objective-C-Howto) / [Swift](Swift-Howto)
+    * [Swift](Swift-Howto)
+    * [Objective-C](Objective-C-Howto)
     * [Python](Python-Howto)
     * [PHP](PHP-Howto)
     * [Ruby](Ruby-Howto)

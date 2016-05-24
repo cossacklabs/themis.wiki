@@ -1,10 +1,11 @@
-## v.0.9.3, correct as of 10.01.2016
+## v.0.9.4, correct as of 23.05.2016
 
 Here are things we'll be putting effort into for next releases, in order of priority:
 
- - [ ] Go wrapper (in progress) 
- - [ ] Swift wrapper (TBD soon)
- - [ ] Better unification of examples
+ - [x] Go wrapper (in progress) 
+ - [x] Swift wrapper (TBD soon)
+ - [x] Better unification of examples
+ - [ ] Java documentation
  - [ ] Tutorials! (TBD soon)
  - [ ] Other things mentioned in issues
 

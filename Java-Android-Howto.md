@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The **android themis** library provides access to the features and functions of the Themis cryptographic library:
+The **Java / Android themis** library provides access to the features and functions of the Themis cryptographic library:
 
 - **[Key generation](#keypair-generation)**: the creation of public/private key pairs, used in Secure Message and Secure Session.
 - **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#8 or ECC + ECDSA (based on key choice), AES GCM container.
@@ -13,13 +13,13 @@ You can learn more about the Themis library in [general documentation](https://w
 
 ## Quickstart
 
-### Building Themis on Android
+### Building Themis for Java
 
 ##### Requirements
 
-In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with developer version of the package (so that header files are provided). Themis for Android has LibreSSL embedded in this distribution.
+In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with developer version of the package (so that header files are provided). Also, as for building any Java project, JDK is required. More information on getting and installing JDK is [here](https://docs.oracle.com/cd/E19182-01/820-7851/inst_cli_jdk_javahome_t/).
 
-##### Installing Themis
+##### Installing Themis and Themis JNI wrapper
 
 Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis)
 
@@ -37,6 +37,15 @@ make install
 
 If your path is different, please refer to [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
 
+Install Themis JNI wrapper:
+
+```bash
+make themis_jni
+make install
+```
+
+To build JNI code for Java, the build system needs to know the location of `jni.h` header. By default it looks for the file in `$(JAVA_HOME)/include` directory. You may specify a different location by setting `JDK_INCLUDE_PATH` environment variable before running above `make` commands.
+
 To build/run tests, you can:
 
 ```bash
@@ -47,26 +56,34 @@ build/tests/themis_test
 
 and verify that all tests pass with no errors.
 
-##### Building Themis Android wrapper
+##### Using Themis in your Java project
+
+Just use reference `.java` files from [src/wrappers/themis/java/com/cossacklabs/themis](https://github.com/cossacklabs/themis/tree/master/src/wrappers/themis/java/com/cossacklabs/themis) in your project build system.
+
+### Building Themis for Android
+
+##### Requirements
 
 Themis for Android uses Gradle build system. A gradle wrapper is included in the root directory of the project.
 
-You should install latest [Android SDK](https://developer.android.com/sdk/index.html) and [Android NDK](https://developer.android.com/tools/sdk/ndk/index.html).
+You should install latest [Android SDK](https://developer.android.com/sdk/index.html) and [Android NDK](https://developer.android.com/tools/sdk/ndk/index.html). Themis for Android has LibreSSL embedded in this distribution.
 
-Next, specify paths to your SDK and NDK for gradle:
+##### Compile Themis AAR
+
+Specify paths to your SDK and NDK for gradle:
 
 ```bash
     export ANDROID_HOME=/path/to/android/sdk
     export ANDROID_NDK_ROOT=/path/to/android/ndk
 ```
 
-Finally, build Themis (both Java and Native part):
+Build Themis (both Java and Native part):
 
 ```bash
     ./gradlew build
 ```
 
-It will build AAR (Android library project) ready to be used in your application. If you want to use SecureSocket and SecureServerSocket classes, make sure you have declared INTERNET permission in your AndroidManifest.xml.
+It will create AAR (Android library project) ready to be used in your application. If you want to use SecureSocket and SecureServerSocket classes, make sure you have declared INTERNET permission in your AndroidManifest.xml.
 
 To run Android tests connect your device(s) and run (make sure ADB is enabled in settings):
 
@@ -74,7 +91,7 @@ To run Android tests connect your device(s) and run (make sure ADB is enabled in
     ./gradlew connectedAndroidTest
 ```
 
-### Importing Themis into your project
+##### Using Themis your Android project
 
 Import Themis AAR to your application project in Android Studio or reference it in your gradle.build file. More about using libraries [here](http://tools.android.com/tech-docs/new-build-system/user-guide).
 

@@ -1,7 +1,7 @@
 - **[What is Themis](What-is-Themis)**
 - **[Using Themis](Using-Themis)**
   * Languages: 
-    * [Android](Android-Howto)
+    * [Java/Android](Java-and-Android-Howto)
     * [Swift](Swift-Howto)
     * [Objective-C](Objective-C-Howto)
     * [Python](Python-Howto)

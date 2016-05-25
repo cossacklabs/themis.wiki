@@ -31,11 +31,12 @@ It is checked to compile on:
 
     * MS Windows 7 - 64bit
     * MS Windows 8 - 32bit, 64bit
+    * MS Windows 10 - 64 bit
 
 * **MacOS X** 
 
     * 10.10 Darwin Kernel Version 14.3.0: (root:xnu-2782.20.48~5/RELEASE_X86_64 x86_64)
-    * 10.11 El Capitan (?)
+    * 10.11 El Capitan 
 
 * **Android**:
 
@@ -46,9 +47,7 @@ It is checked to compile on:
 * **iOS** 
      * iOS 8, iOS 9 on armv7, armv7s, arm64
 
-Themis is available as original C library and has Python, Objective-C, Ruby, PHP and Android wrappers.
-
-We plan to expand this minuscule availability scope with broader set of platforms. If you'd like to help Themis arrive (or get better) on your favourite platform / language — get in touch.
+Themis is available as original C library and has Python, Objective-C, Ruby, PHP, NodeJS, C++, GoLang, Java Native and Android wrappers.
 
 ### Dependencies
 

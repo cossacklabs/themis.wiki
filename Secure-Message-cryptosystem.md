@@ -1,6 +1,6 @@
 # Secure Message
 
-**Secure message** is a lightweight service which can help to deliver some message or data to your peer in a secure manner. It provides a simple way to protect your messages and bound them to credentials of communicating peers using strong cryptography. It adds data confidentiality, integrity and authentity to your message in one shot (single function call). Some features are:
+**Secure message** is a lightweight service which can help to deliver some message or data to your peer in a secure manner. It provides a simple way to protect your messages and bind them to credentials of communicating peers using strong cryptography. It adds data confidentiality, integrity and authenticity to your message in one shot (single function call). Some features are:
 * strong data encryption
 * message integrity and authentication
 * key generation (both RSA and ECC)

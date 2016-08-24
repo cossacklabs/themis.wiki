@@ -25,10 +25,41 @@ Themis for iOS/OSX uses [CocoaPods](https://cocoapods.org/) dependency manager.
 
 Add to your `.podfile` following lines:
 
-```objc
+```ruby
 source 'https://github.com/CocoaPods/Specs.git'
 platform :ios, '8.0'
 pod 'themis'
+```
+
+If you're using CP 1.0+ you may also need to add these to your Podfile:
+
+```ruby
+pre_install do |installer|
+    # workaround for https://github.com/CocoaPods/CocoaPods/issues/3289
+    def installer.verify_no_static_framework_transitive_dependencies; end
+end
+```
+
+#### Using Secure Comparator
+
+If you want to enable [Secure Comparator](https://github.com/cossacklabs/themis/wiki/Advanced-features#secure-comparator), please add to your Podfile next:
+
+```ruby
+post_install do |installer_representation|
+    installer_representation.pods_project.targets.each do |target|
+        target.build_configurations.each do |config|
+            config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)']
+            config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] << 'SECURE_COMPARATOR_ENABLED'
+        end
+    end
+end
+```
+
+.. and add to project
+
+```objc
+#define SECURE_COMPARATOR_ENABLED
+#import <objcthemis/scomparator.h>
 ```
 
 ## Examples

@@ -9,14 +9,3 @@ To make sure no experimental code proliferates into mainline math and mainline c
 
 We intentionally avoid mentioning these features in main documentation until they're well proven and tested, but see a lot of sense presenting them to cryptographic community within general Themis infrastructure to ensure that the real-world implementation, not dry lab test environment, gets evaluated. 
 
-## Secure Comparator
-
-Secure Comparator is ed25519-based SMP implementation of ZKP. You can read more about that [here](link_to_secure_comparator_post).
-
-By default themis will build without Secure Comparator support.
-
-To enable Secure Comparator, add "SECURE_COMPARATOR=enable" to make command on build and install stage:
-
-make SECURE_COMPARATOR=enable
-make SECURE_COMPARATOR=enable install 
-

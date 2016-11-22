@@ -21,6 +21,7 @@
     * [Secure Message](Secure-Message-cryptosystem)
     * [Secure Session](Secure-Session-cryptosystem)
     * [Secure Cell](Secure-Cell-cryptosystem)
+    * [Secure Comparator](Secure-Comparator-cryptosystem)
 - **[Contributing to Themis](Contribute)**
   * [Development status](Development-status)
   * [Development quickstart](Development-quickstart)

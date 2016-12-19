@@ -52,6 +52,13 @@ To install ThemisPP, type:
 make themispp_install
 ```
 
+To build/run tests, you can:
+
+```bash
+make themispp_test
+build/tests/themispp_test
+```
+
 ### Using ThemisPP in your project
 
 Insert

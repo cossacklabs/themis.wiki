@@ -113,6 +113,12 @@ in some enviromnets rubythemis will install the main Themis library itself, but,
 
     make rubythemis_install 
 
+### C++
+
+To install ThemisPP, type:
+
+    make themispp_install
+
 ### Go
 
 Make sure Themis is installed, because Gothemis is a wrapper for Themis (uses CGO). Check you have a working [Go installation](https://golang.org/doc/install) and your $GOPATH is properly set. Then just "go get" the code

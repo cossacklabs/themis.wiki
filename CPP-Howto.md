@@ -49,7 +49,7 @@ and verify that all tests pass with no errors.
 To install ThemisPP, type: 
 
 ```bash
-make themispp install
+make themispp_install
 ```
 
 ### Using ThemisPP in your project

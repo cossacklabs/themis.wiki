@@ -34,6 +34,7 @@
 **Learn more about Themis**:
 * [webthemis](https://www.github.com/cossacklabs/webthemis): Themis port for developing secure Google Chrome plugins
 * [rd_themis](https://github.com/cossacklabs/rd_themis): Themis module for Redis database
+* [pg_themis](https://github.com/cossacklabs/pg_themis): Themis module for PostgreSQL database
 * [0fc](https://www.github.com/cossacklabs/0fc) chat: Example project for WebThemis (C++/JS) + Python
 * [Sesto](https://www.github.com/cossacklabs/sesto) secret storage tool: Example project for WebThemis (C++/JS) + Python
 * [Mobile Websocket Example](https://github.com/cossacklabs/mobile-websocket-example) with embedded Themis

@@ -8,6 +8,7 @@ The **pythemis** extension provides access to the features and functions of the 
 - **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#8 or ECC + ECDSA (basedл on key choice), AES GCM container.
 - **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record based data using symmetric encryption and data authentication. AES GCM / AES CTR containers.
 - **[Secure Session](#secure-session)**: the establishment of a session between two peers, within which data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
+- **[Secure Comparator](#secure-comparator)**: compare the secret between two parties without leaking anything related to the secret: Zero-Knowledge Proof-based authentication system. Hardened Socialist Millionaire Protocol + ed25519.
 
 You can learn more about the Themis library in [general documentation](https://www.github.com/cossacklabs/themis/wiki)
 
@@ -491,3 +492,16 @@ First, initialize everything:
 Secure session is ready.
 
 Send/receive works same way as client's example above.
+
+#### Secure Comparator
+
+Secure Comparator is interactive protocols for two parties to compare whether they share the same secret or not. It is built around [Zero Knowledge Proof] based protocol [Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
+
+Secure Comparator is transport-agnotic and only requires user to pass messages in certain sequence. The protocol itself is ingrained into the functions and requires minimal effort from developer to integrate. 
+
+###### Secure Comparator interface
+
+Describe comparator API like other objects
+
+
+

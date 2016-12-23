@@ -12,6 +12,8 @@ If you'd like to understand a thing or two about Themis:
     * [Secure Message](Secure-Message-cryptosystem): cryptographic details of Secure Message object
     * [Secure Session](Secure-Session-cryptosystem): cryptographic details of Secure Session object
     * [Secure Cell](Secure-Cell-cryptosystem): cryptographic details of Secure Cell object
+    * [Secure Comparator](Secure-Comparator-cryptosystem): cryptographic details of Secure Comparator object
+
 
 # USE THEMIS
 

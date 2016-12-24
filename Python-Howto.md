@@ -501,7 +501,21 @@ Secure Comparator is transport-agnotic and only requires user to pass messages i
 
 ###### Secure Comparator interface
 
-Describe comparator API like other objects
+```python
+class scomparator:
+   def __init__(self, shared_secret)
+   def __del__(self)
+   def begin_compare(self)
+   def proceed_compare(self, message)
+   def result(self)
+```
+Description:
+- `__init__(self, shared_secret)` - initialize secure comparator object with shared_secret. Throws **themis_exception** on failure. 
+-  `__del__(self)` - delete secure comparator object correctly
+- `begin_compare(self)` - return a secure comparator initialisation message. Throws **themis_exception** on failure. 
+- `proceed_compare(self, message)` - proceed current and create next, if necessary, comparation messages. Throws **themis_exception** on failure.
+- `result(self)` - return current comparation state. If comparation is not complete `SCOMPARATOR_CODES.NOT_READY` return. If comparation complete either `SCOMPARATOR_CODES.MATCH` or `SCOMPARATOR_CODES.NOT_MATCH` returned. Throws **themis_exception** on failure.  
+
 
 
 

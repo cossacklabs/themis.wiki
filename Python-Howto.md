@@ -516,6 +516,28 @@ Description:
 - `proceed_compare(self, message)` - proceed current and create next, if necessary, comparation messages. Throws **themis_exception** on failure.
 - `result(self)` - return current comparation state. If comparation is not complete `SCOMPARATOR_CODES.NOT_READY` return. If comparation complete either `SCOMPARATOR_CODES.MATCH` or `SCOMPARATOR_CODES.NOT_MATCH` returned. Throws **themis_exception** on failure.  
 
+##### Secure Comparator workflow
 
+Secure Comparator has two parties - called client and server - they only differ in who starts the comparation.
 
+##### Secure Comparator client
+
+```python
+    comparator=pythemis.scomparator.scomparator(shared_secret);
+    comparation_message = comparator.begin_compare(); # this call define client part
+    while comparator.result == pythemis.scomparator.SCOMPARATOR_CODES.NOT_READY:
+         #send comparation_message to server
+         #receive comparation_message from server
+         comparation_message = scomparator.proceed_compare(comparation_message);
+``` 
+
+##### Secure Comparator server 
+
+```python
+    comparator=pythemis.scomparator.scomparator(shared_secret);
+    while comparator.result == pythemis.scomparator.SCOMPARATOR_CODES.NOT_READY:
+         #receive comparation_message from client
+         comparation_message = scomparator.proceed_compare(comparation_message);
+         #send comparation_message to client
+``` 
 

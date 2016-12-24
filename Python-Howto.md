@@ -531,6 +531,8 @@ Secure Comparator has two parties - called client and server - they only differ 
          comparation_message = scomparator.proceed_compare(comparation_message);
 ``` 
 
+After the loop finishes, comparation is complete and result of comparation can be retestablished and is ready to be retrieved by call: `comparator.result()`.
+
 ##### Secure Comparator server 
 
 ```python
@@ -541,3 +543,4 @@ Secure Comparator has two parties - called client and server - they only differ 
          #send comparation_message to client
 ``` 
 
+After the loop finishes, comparation is complete and result of comparation can be retestablished and is ready to be retrieved by call: `comparator.result()`.

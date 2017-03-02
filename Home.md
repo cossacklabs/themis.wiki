@@ -6,9 +6,10 @@
 If you'd like to understand a thing or two about Themis: 
 
 - [What is Themis](What-is-Themis): a bird's eye look on Themis
-- [Architecture in depth](Themis-in-depth): Themis architecture and construction 
+- [Architecture in depth](Themis-in-depth): Themis architecture and construction.
   * [Soter: core crypto library](Soter): In-depth look into underlying cryptographic primitive layer in Themis, called Soter.
-  * [Cryptosystems](Cryptosystems): a general explanation what a cryptosystem is, and how cryptosystems create Themis Objects
+    * [On cryptographic donors](Cryptographic-donors): Understand how we utilize existing open-source cipher implementations to make sure our solutions are based only on high-quality verified code.
+  * [Cryptosystems](Cryptosystems): a general explanation what a cryptosystem is, and how cryptosystems create Themis Objects.
     * [Secure Message](Secure-Message-cryptosystem): cryptographic details of Secure Message object
     * [Secure Session](Secure-Session-cryptosystem): cryptographic details of Secure Session object
     * [Secure Cell](Secure-Cell-cryptosystem): cryptographic details of Secure Cell object

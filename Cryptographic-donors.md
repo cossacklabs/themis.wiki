@@ -1,5 +1,7 @@
 # Do you roll your own crypto? 
 
+> NOTE: This section is under construction. Come back frequently for changes.
+
 If you're reading this section, you might already know the short answer: no. 
 
 Themis relies on algorithm implementations coming from platform providers and open-source projects. We believe that anyone in clear state of mind should use well-known, audited implementations of well-known and proven cryptographic ciphers for their core security needs. 

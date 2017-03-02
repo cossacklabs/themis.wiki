@@ -17,6 +17,7 @@
 - **[Architecture in depth](Themis-in-depth)**
   * [Building and installing](Building-and-installing)
   * [Soter: core crypto library](Soter)
+    * [On cryptographic donors](Cryptographic-donors)
   * [Cryptosystems](Cryptosystems)
     * [Secure Message](Secure-Message-cryptosystem)
     * [Secure Session](Secure-Session-cryptosystem)

@@ -13,11 +13,8 @@
   
 >If you would like specific features, support for your language of choice, access to our knowledge base and expert team,- commercial licenses are planned somewhere along the way with nifty additional features. We're available to consult you how to use Themis to better protect you, just drop us a <a href="mail:info@cossacklabs.com">message</a> and we'll see where we can go.
 
-**Q: OpenSSL is broken and cluttered with wrong design choices, why are you relying on it?**
->A: We are using libcrypto, which is one of the most frequently used and audited open source implementation of cryptographic primitives from whichever distribution we have (LibreSSL / OpenSSL). We strongly suggest you use LibreSSL, which is free from lots of bad legacy code. One of our top priorities for next releases is adopting native crypto libraries for platforms which don't have LibreSSL easily available (like iOS).
-
-**Q: Why is your first release versioned 0.9?**
->A: Because it's mature enough to be first public version, but lacks one important component any cryptographic system must have - public verification and validation.
+**Q: Do you roll your own crypto?**
+>A: No. Themis relies on external cryptographic backends for implementation of cryptographic algorithms. Although some of us have implemented ciphers before in proprietary environment, and these implementations have successfully passed governmental certifications, we still think that using widely accepted implementations is much better: more eyes are looking hungrily at their faults every day, more hands are attempting every possible attacks on these implementations. As a basic choice for sourcing crypto primitives, we are using `libcrypto.so` from OpenSSL/LibreSSL, which is one of the most frequently used and audited open source implementation of cryptographic primitives. We strongly suggest you use LibreSSL version (now default build choice), which is free from lots of poor legacy code. 
 
 **Q: What sets Themis apart from other cryptographic libraries?**
 >We provide targeted cryptosystems instead of assorted variations of 'encrypt X with algorithm Y'. These cryptosystems are aimed at broad range of use-cases, and their implementation is specifically hardened against risks and threat vectors of those use cases.

@@ -60,6 +60,6 @@ This approach even has advantage over RSA encryption: ECDH keys may be random an
 
 ### Data integrity and authentication
 
-We use SHA-family of algorithms to check data integrity in our solutions. They have been out for a while in public and so far no significant attacks were developed. We prefer using SHA-2 in our schemes (SHA-256 or SHA-512) keeping SHA-1 for compability only.
+We use SHA-family of algorithms to check data integrity in our solutions. They have been out for a while in public and so far no significant attacks were developed. We use SHA-2 in our schemes (SHA-256 or SHA-512).
 
 For data authentication we use GCM mode were applicable (usually combined with encryption). In other cases we use hash-based message authentication code (HMAC). Security level of HMAC mostly depends on security level of underlying hash functions, so in our implementation it is high, since we mostly use SHA-2. Every supported hash function can be used in HMAC as well.

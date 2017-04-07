@@ -1,26 +1,26 @@
 # Secure Сell
 
-**Secure Сell** is a high-level cryptographic service, aimed to protect arbitrary data being stored in various types of storages (like databases, filesystem files, document archives, cloud storage etc). It provides a simple way to secure your data using strong encryption and data authentication mechanisms, with easy-to-use interfaces for broad range of use-cases.
+**Secure Сell** is a high-level cryptographic service, aimed at protecting arbitrary data stored in various types of storages (like databases, filesystem files, document archives, cloud storage etc). It provides a simple way to secure your data using strong encryption and data authentication mechanisms, with easy-to-use interfaces for a broad range of use-cases.
 
-Implementing secure storage is often constrained by various practical matters - ability to store keys, existence of length-sensitive code bound to database structure, requirements to preserve structure. To cover a broader range of usage scenarios and provide highest security level for systems with such constraints, we've designed several types of interfaces and implementations of secure data container, _Secure Cell_. They slightly differ in overall security level and ease of use: more complicated and slightly less secure ones can cover more constrained environments though. Interfaces below are prioritized by our preference, which takes only security and ease of use into account.
+Implementing secure storage is often constrained by various practical matters - the ability to store keys, existence of length-sensitive code bound to the database structure, requirements to preserve the structure. To cover a broader range of usage scenarios and to provide the highest security level possible for systems with such constraints, we've designed several types of interfaces and implementations of our secure data container, _Secure Cell_. They differ slightly in their overall security level and ease of use since more complicated and slightly less secure ones can cover more constrained environments. Interfaces below are prioritised by our preference, which takes only security and ease of use into account.
 
 **Secure Cell seal mode**
 
-This is the most secure and easy way to protect stored data. All one have to do is to provide some secret (password, secret key etc) to the API and the data itself. The data will be encrypted and an authentication tag will be appended to the data, so the size of the encrypted data will be larger than original. Also, users of this object mode can bind the data to some context (for example, database row number), so decryption of the data with incorrect context will fail (even if the secret will be correct). This allows establishing cryptographically secure associations between protected data and its context. In example with database row numbers, it will prevent encrypted data from tampering by attacker (for example, forcing the system to accept wrong hash to check credentials by displacing row numbers or primary key values).
+This is the most secure and easy way to protect stored data. All you need to do is provide some secret (password, secret key etc) and the data itself to the API. The data will be encrypted and an authentication tag will be appended to the data, so the size of the encrypted data will be larger than the original. The users of this object mode can also bind the data to some context (for example, database row number), so decryption of the data with incorrect context will fail (even if the secret is correct). This allows establishing cryptographically secure associations between protected data and its context. In the example with database row numbers, it will prevent encrypted data from tampering by an attacker (who, for example, is forcing the system to accept wrong hash to check credentials by displacing row numbers or primary key values).
 
 [[images/scell-seal.png]]
 
 **Secure Cell token protect mode**
 
-This object mode is designed for cases when underlying storage constraints do not allow the size of the data to grow (so _Secure cell seal_ described above cannot be used), however the user has access to a different storage location (ex. another table in the database) where he can store needed security parameters. The Secure Cell object puts authentication tag and other auxiliary information (aka data token) to a separate buffer, so user can store it elsewhere, while keeping the original encrypted data size. The same token has to be provided along with the correct secret for data to be decrypted successfully. Since the same security parameters are used (just stored in a different location) this object mode has same security level as _Secure cell seal_ but requires slightly more effort from the user. Also, user has the ability to bind the data to its context as before.
+This object mode is for cases when underlying storage constraints do not allow the size of the data to grow (so _Secure cell seal_ described above cannot be used). However, the user has access to a different storage location (i.e. another table in the database) where they can store needed security parameters. The Secure Cell object puts authentication tag and other auxiliary information (aka data token) to a separate buffer, so the user can store it elsewhere while keeping the original encrypted data size. The same token has to be provided along with the correct secret for the data to be decrypted successfully. Since the same security parameters are used (just stored in a different location) this object mode has the same security level as _Secure cell seal_ but requires slightly more effort from the user. In this mode the user has the ability to bind the data to its context, too.
 
 [[images/scell-token_protect.png]]
 
 **Secure Cell context imprint mode**
 
-This object mode is for environments where storage constraints do not allow the size of the data to grow and there is no auxiliary storage available. Secure Cell context imprint relies on the user to provide the data context along with the secret to protect the information. Also, no authentication tag is computed or verified. This means the integrity of the data is not enforced, so the overall security level is slightly lower than preceding two cases.
+This object mode is for environments where the storage constraints do not allow the size of the data to grow and where no auxiliary storage is available. Secure Cell context imprint relies on the user to provide the data context along with the secret to protect the information. Also, no authentication tag is computed or verified. This means the integrity of the data is not enforced, so the overall security level is slightly lower than in the two preceding cases.
 
-> NOTE: To ensure highest security level possible user has to supply different context for each encryption invocation of the object for the same secret.
+> NOTE: To ensure the highest security level possible, the user has to supply different context for each encryption invocation of the object for the same secret.
 
 [[images/scell-context_imprint.png]]
 
@@ -28,7 +28,7 @@ This object mode is for environments where storage constraints do not allow the 
 
 **Secure cell** works in three modes:
 
-**seal mode** - all output data (encrypted message, auth tag, iv etc.) will be generated by themis and packed in one output buffer
+**seal mode** - all output data (encrypted message, auth tag, iv etc.) will be generated by Themis and packed in one output buffer
 
 ```
     /* encrypt */
@@ -37,7 +37,7 @@ This object mode is for environments where storage constraints do not allow the 
     themis_secure_cell_decrypt_full(passwd, passwd_length, encrypted_message, encrypted_message_length, decrypted_message, &decrypted_message_length);
 ```
 
-**token-protect mode** - additional encrypting data (auth_tag, iv etc.) named as token is generated by themis and stored in separate buffer from encrypted message (preserving the length of the original message).
+**token-protect mode** - additional encrypting data (auth_tag, iv etc.) named as token is generated by Themis and stored in a buffer separate from the encrypted message (preserving the length of the original message).
 
 ```
     /* encrypt */
@@ -46,7 +46,7 @@ This object mode is for environments where storage constraints do not allow the 
     themis_secure_cell_decrypt_auto_split(passwd, passwd_length, encrypted_message, encrypted_message_length, additional_encrypting_data, additional_encrypting_data_length, decrypted_message, &decrypted_message_length);
 ```
 
-**context-imprint mode** - all necessary additional encrypting data is derived from user`s context data:
+**context-imprint mode** - all the necessary additional encryption data is derived from user`s context data:
 
 ```
     /* encrypt */

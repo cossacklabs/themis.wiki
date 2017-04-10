@@ -35,7 +35,7 @@ In _sign/verify mode_ message will be signed by the appropriate signature algori
 
 In _encrypt/decrypt_ mode message will be encrypted by a symmetric key randomly generated (in RSA) or derived by ECDH (in ECDSA). All the additional necessary data for encryption will be derived by Themis and packed into `THEMIS_ENCRYPTED_MESSAGE_CONTAINER`.
 
-Select the secure message mode by setting key parameters to themis_secure_message_wrap function. If peer_public_key parameter is set to NULL, secure message will work in sign/verify mode, and the message will be signed and packed ("wrapped") in the `THEMIS_SIGNED_MESSAGE_CONTAINER`:
+Select the secure message mode by setting key parameters to themis_secure_message_wrap function. If peer_public_key parameter is set to NULL, secure message will work in sign/verify mode, and the message will be signed and packed ("wrapped") into the `THEMIS_SIGNED_MESSAGE_CONTAINER`:
 
 ```
     themis_secure_message_wrap(
@@ -49,7 +49,7 @@ Select the secure message mode by setting key parameters to themis_secure_messag
                                &wrapped_message_length);
 ```
 
-If `peer_public_key` parameter is set to using peer's public key, secure message will work in encrypt/decrypt mode, and the message will be encrypted and packed ("wrapped") in the `THEMIS_ENCRYPTED_MESSAGE_CONTAINER`:
+If `peer_public_key` parameter is set to using peer's public key, secure message will work in encrypt/decrypt mode, and the message will be encrypted and packed ("wrapped") into the `THEMIS_ENCRYPTED_MESSAGE_CONTAINER`:
 
 ```
     themis_secure_message_wrap(

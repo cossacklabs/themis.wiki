@@ -15,7 +15,7 @@ Communication over secure session consists of 2 stages: negotiation (key agreeme
 **Negotiation stage**
 
 During the negotiation stage peers exchange their cryptographic material and authenticate each other. After successful mutual authentication, each peer derives session shared secret and other auxiliary info of the session (session id, initial vectors etc).
-> NOTE: session id is random and is derived from negotiated cryptographic material by each peer independently. There is no way a specific value can be enforced by one of the peers.
+> NOTE: Session id is random and is derived from negotiated cryptographic material by each peer independently. There is no way a specific value can be enforced by one of the peers.
 
 [[images/secure_session_negotiation.png]]
 
@@ -118,7 +118,7 @@ For sending and receiving data from communication channel, functions `send_proto
 
 Function `protocol_state_changed_callback` is an optional callback that delivers **secure_session** state transitions to client applications.
 
-**Secure session** object may be used in two modes:
+**Secure session** object may be used in three modes:
 
   - **send/receive** In this mode **secure session** object manages communication channel by itself with the help of `send_protocol_data_callback` and `receive_protocol_data_callback` methods.
 
@@ -150,4 +150,4 @@ Function `protocol_state_changed_callback` is an optional callback that delivers
                  size_t *message_length);
 ```
 
-  - mixed mode. Any combination of the above may work as well. For example, `send_protocol_data_callback` may be set while `secure_session_send` is used to send data, and `secure_session_unwrap` decrypts data in the application's "receive" path.
+  - **mixed mode** Any combination of the modes above may work as well. For example, `send_protocol_data_callback` may be set while `secure_session_send` is used to send data, and `secure_session_unwrap` decrypts data in the application's "receive" path.

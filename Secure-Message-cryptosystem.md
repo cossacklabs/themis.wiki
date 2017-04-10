@@ -1,26 +1,26 @@
 # Secure Message
 
-**Secure message** is a lightweight service which can help to deliver some message or data to your peer in a secure manner. It provides a simple way to protect your messages and bind them to credentials of communicating peers using strong cryptography. It adds data confidentiality, integrity and authenticity to your message in one shot (single function call). Some features are:
+**Secure message** is a lightweight service that can help deliver some message or data to your peer in a secure manner. It provides a simple way to protect your messages and bind them to the credentials of communicating peers through the use of strong cryptography. It adds data confidentiality, integrity, and authenticity to your message in one shot (single function call). Some of its features are:
 * strong data encryption
 * message integrity and authentication
 * key generation (both RSA and ECC)
 * stateless, easy-to-use API
 
-Secure message only assumes that peers have each other's public key which they trust. Then they can freely exchange any messages with high security level and little overhead.
+Secure message assumes that peers have each other's public key that they trust. Then they can freely exchange any messages with a high level of security and little overhead.
 
 [[images/secure_message.png]]
 
-Secure message comes in two flavors: **signed message** (integrity and authentity) and **encrypted message** (confidentiality, integrity and authentity).
+Secure message comes in two flavours: **signed message** (integrity and authenticity) and **encrypted message** (confidentiality, integrity and authenticity).
 
 ## Signed message
 
-**Signed** message is useful for cases where you do not need data confidentiality. It allows the receiver to verify the origin and integrity of the data while still allowing intermediate nodes to process it accordingly (for example, route data based on its type).
+**Signed** message is useful for cases where you don't need data confidentiality. It allows the receiver to verify the origin and integrity of the data while still allowing intermediate nodes to process it accordingly (for example, route data based on its type).
 
 [[images/signed_message.png]]
 
 ## Encrypted message
 
-**Encrypted** message is useful when you need full stack of protection for your data and in most cases you will use this flavor. Currently, internally, encrypted message uses [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) in **seal** mode for data protection.
+**Encrypted** message is useful when you need the full stack of protection for your data - in most cases, you will be using this flavour. The encrypted message currently uses [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) in **seal** mode for data protection.
 
 [[images/encrypted_message.png]]
 
@@ -31,11 +31,11 @@ Secure Message may be used in two modes:
 1. sign/verify (integrity and authenticity only)
 2. encrypt/decrypt (confidentiality, integrity and authenticity)
 
-In _sign/verify mode_ message will be signed by appropriate signature algorithm (ECDSA by default) and packed in `THEMIS_SIGNED_MESSAGE_CONTAINER`.
+In _sign/verify mode_ message will be signed by the appropriate signature algorithm (ECDSA by default) and packed in `THEMIS_SIGNED_MESSAGE_CONTAINER`.
 
-In _encrypt/decrypt_ mode message will be encrypted by randomly generated (in RSA) or derived by ECDH (in ECDSA) symmetric key. All additional necessary data for encryption will be derived by Themis and packed to `THEMIS_ENCRYPTED_MESSAGE_CONTAINER`.
+In _encrypt/decrypt_ mode message will be encrypted by a symmetric key randomly generated (in RSA) or derived by ECDH (in ECDSA). All the additional necessary data for encryption will be derived by Themis and packed into `THEMIS_ENCRYPTED_MESSAGE_CONTAINER`.
 
-Selection of secure message mode can be made by setting key parameters to themis_secure_message_wrap function. If peer_public_key parameter set to NULL secure message will work in sign/verify mode, message will be signed and packet in `THEMIS_SIGNED_MESSAGE_CONTAINER`:
+Select the secure message mode by setting key parameters to themis_secure_message_wrap function. If peer_public_key parameter is set to NULL, secure message will work in sign/verify mode, and the message will be signed and packed ("wrapped") in the `THEMIS_SIGNED_MESSAGE_CONTAINER`:
 
 ```
     themis_secure_message_wrap(
@@ -49,7 +49,7 @@ Selection of secure message mode can be made by setting key parameters to themis
                                &wrapped_message_length);
 ```
 
-If `peer_public_key` parameter is set to peer's public key secure message will work in encrypt/decrypt mode, message will be encrypted and packed in `THEMIS_ENCRYPTED_MESSAGE_CONTAINER`:
+If `peer_public_key` parameter is set to using peer's public key, secure message will work in encrypt/decrypt mode, and the message will be encrypted and packed ("wrapped") in the `THEMIS_ENCRYPTED_MESSAGE_CONTAINER`:
 
 ```
     themis_secure_message_wrap(
@@ -63,7 +63,7 @@ If `peer_public_key` parameter is set to peer's public key secure message will w
                                &wrapped_message_length);
 ```
 
-Unwrapping mode is selected by parsing `wrapped_message` header.
+Unwrapping mode is activated through parsing the `wrapped_message` header.
 
 ```
     themis_secure_message_unwrap(

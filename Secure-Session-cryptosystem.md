@@ -1,29 +1,29 @@
 # Secure Session
 
-**Secure session** is a lightweight mechanism to secure any network communications (both private and public networks including Internet). It is protocol agnostic and operates on the 5th layer of the network OSI model. Some features:
+**Secure session** is a lightweight mechanism for securing any kind of network communications (both private and public networks including the Internet). It is protocol-agnostic and operates on the 5th layer of the network OSI model. Some of its features:
 * secure end-to-end communication
 * perfect forward secrecy
 * strong mutual peer authentication
 * replay protection
 * low negotiation round-trip
-* uses strong cryptography (including ECC)
-* lightweight, easy to use
-* easy to integrate into existing applications
+* use of strong cryptography (including ECC)
+* simplicity, user-friendliness
+* ease of integration into existing applications
 
-Communications over secure session contains 2 stages: negotiation (key agreement) stage and actual data exchange.
+Communication over secure session consists of 2 stages: negotiation (key agreement) stage and actual data exchange.
 
 **Negotiation stage**
 
-During negotiation stage peers exchange their cryptographic material and authenticate each other. After successful mutual authentication each peer derives session shared secret and other session auxiliary info (session id, initial vectors etc).
-> NOTE: session id is random and derived from negotiated cryptographic material by each peer independently. There is no way specific value can be enforced by one of the peers.
+During the negotiation stage peers exchange their cryptographic material and authenticate each other. After successful mutual authentication, each peer derives session shared secret and other auxiliary info of the session (session id, initial vectors etc).
+> NOTE: session id is random and is derived from negotiated cryptographic material by each peer independently. There is no way a specific value can be enforced by one of the peers.
 
 [[images/secure_session_negotiation.png]]
 
 **Data exchange stage**
 
-During data exchange stage peers securely exchange data which is provided by higher layer protocols. Session parameters (state) can be saved and restored in any time, so the lifetime of the session expand the underlying environment's powercycle.
+During the data exchange stage peers securely exchange data, which is provided by higher layer protocols. Session parameters (state) can be saved and restored at any time, so the lifetime of the session expands the underlying environment's powercycle.
 
-> WARNING: session state contains sensitive information and should be stored and handled in a secure manner. For example, [Secure cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) may be used.
+> WARNING: Session state contains sensitive information and should be stored and handled in a secure manner. For example, [Secure cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) may be used.
 
 Here is how data is protected within the session:
 
@@ -31,32 +31,32 @@ Here is how data is protected within the session:
 
 ## Integration scenarios 
 
-Secure session only provides security services and does not do actual network communication. In fact, it is decoupled and independent from any networking implementation. So it's callers responsibility to provide actual network transport for it to use. For easy integration and use there are two types of API available: _callback API_ and _buffer-aware API_.
+Secure session only provides security services and doesn't do actual network communication. In fact, it is decoupled and independent from any networking implementation. So it becomes the caller's responsibility to provide actual network transport for it to use. There are two types of API available for easy integration and implementation: _callback API_ and _buffer-aware API_.
 
 **Callback API**
 
-The easiest way to quickly leverage secure session in your solution is to implement a set of simple callback methods and register them within secure session framework. These callbacks are a little more than just simple send/receive methods, but this is the interface which will bind generic secure session communication with your actual networking implementation.
+The easiest way to quickly leverage secure session in your solution is to implement a set of simple callback methods and register them within secure session framework. These callbacks are a little more than just simple send/receive methods, but this is the interface that will bind generic secure session communication with your actual networking implementation.
 
 [[images/secure_session_callback_api.png]]
 
 **Buffer-aware API**
-This type of API is useful when integrating secure session in an application with sophisticated established network processing path. So it is more convenient to just add some calls to secure session somewhere in this path. These calls will operate on client-provided buffers rather than using callbacks.
+This type of API is useful for integrating secure session with an application that has its own sophisticated established network processing path. Just add some calls to secure session somewhere in this path. These calls will operate with client-provided buffers rather than using callbacks.
 
 [[images/secure_session_buffer_aware_api.png]]
 
 **Complex scenarios**
 
-With some care in mind it is possible to mix these APIs together and use them simultaneously when neither of the above simple cases is applicable to a specific solution. For example,
+With some care in mind, it is possible to mix these APIs together and use them simultaneously when neither of the above simple cases is applicable to a specific solution. For example,
 * use buffer-aware API for receiving data, but callback API for sending data
 * use callback API in negotiation stage, buffer-aware API in data exchange stage
 * switch from callback API to buffer-aware API and back in run-time based on some conditions
-* etc
+* et cetera
 
-> WARNING: invoking any secure session API on same secure session context should be **synchronized** with respect to that context.
+> WARNING: Invoking any secure session API in the same secure session context should be **synchronised** with respect to that context.
 
 # Implementation details
 
-**Secure Session** depends on transport object which must be set by `secure_session_create(init)` method:
+**Secure Session** depends on transport object that must be set by `secure_session_create(init)` method:
 
 ```
     themis_status_t secure_session_init(
@@ -74,7 +74,7 @@ With some care in mind it is possible to mix these APIs together and use them si
                     const secure_session_user_callbacks_t *user_callbacks);
 ```
 
-transport object is represented by following stucture:
+transport object is represented by the following structure:
 
 ```
     struct secure_session_user_callbacks_type
@@ -88,7 +88,7 @@ transport object is represented by following stucture:
     };
 ```
 
-with callbacks function pointers:
+with callbacks' function pointers:
 
 ```
      ssize_t (*send_protocol_data_callback)(
@@ -112,15 +112,15 @@ with callbacks function pointers:
                 void *user_data);
 ```
 
-Function `get_public_key_for_id_callback` is used to get public key for client id as necessary. This callback is mandatory, otherwise secure session will have no means to authenticate key exchange.
+Function `get_public_key_for_id_callback` is used to get public key for client id as necessary this callback is mandatory. Otherwise, secure session will have no means to authenticate key exchange.
 
-Functions `send_protocol_data_callback` and `receive_protocol_data_callback` used for sending and receiving data from communication channel respectively. `send_protocol_data_callback`, if set, may be triggered by key exchange on session establishment, both `send_protocol_data_callback` and `receive_protocol_data_callback` will be triggered by `secure_session_send` and `secure_session_receive` to communicate over actual communication channel. If these functions are not set **secure session** object can still be used in wrap/unwrap mode (see below).
+For sending and receiving data from communication channel, functions `send_protocol_data_callback` and `receive_protocol_data_callback` are used respectively. When set, `send_protocol_data_callback` may be triggered by key exchange on session establishment. Functions `send_protocol_data_callback` and `receive_protocol_data_callback` will both be triggered by `secure_session_send` and `secure_session_receive` to communicate over actual communication channel. If these functions are not set, **secure session** object can still be used in wrap/unwrap mode (see below).
 
-function `protocol_state_changed_callback` is an optional callback which delivers **secure_session** state transitions to client applications.
+Function `protocol_state_changed_callback` is an optional callback that delivers **secure_session** state transitions to client applications.
 
 **Secure session** object may be used in two modes:
 
-  - **send/receive** In this mode **secure session** object manage communication channel by itself with the help of `send_protocol_data_callback` and `receive_protocol_data_callback` methods.
+  - **send/receive** In this mode **secure session** object manages communication channel by itself with the help of `send_protocol_data_callback` and `receive_protocol_data_callback` methods.
 
 ```
     ssize_t secure_session_send(
@@ -150,4 +150,4 @@ function `protocol_state_changed_callback` is an optional callback which deliver
                  size_t *message_length);
 ```
 
-  - mixed mode. Any combination of the above may work as well. For example, `send_protocol_data_callback` may be set and `secure_session_send` may be used to send data, and `secure_session_unwrap` may be used to decrypt data in application receive path.
+  - mixed mode. Any combination of the above may work as well. For example, `send_protocol_data_callback` may be set while `secure_session_send` is used to send data, and `secure_session_unwrap` decrypts data in the application's "receive" path.

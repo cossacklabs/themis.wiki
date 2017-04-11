@@ -31,7 +31,7 @@ Secure Message may be used in two modes:
 1. sign/verify (integrity and authenticity only)
 2. encrypt/decrypt (confidentiality, integrity and authenticity)
 
-In _sign/verify mode_ message will be signed by the appropriate signature algorithm (ECDSA by default) and packed in `THEMIS_SIGNED_MESSAGE_CONTAINER`.
+In _sign/verify mode_ message will be signed by the appropriate signature algorithm (ECDSA by default) and packed into `THEMIS_SIGNED_MESSAGE_CONTAINER`.
 
 In _encrypt/decrypt_ mode message will be encrypted by a symmetric key randomly generated (in RSA) or derived by ECDH (in ECDSA). All the additional necessary data for encryption will be derived by Themis and packed into `THEMIS_ENCRYPTED_MESSAGE_CONTAINER`.
 

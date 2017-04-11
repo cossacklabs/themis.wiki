@@ -1,21 +1,21 @@
 # What is Secure Comparator
 
-Secure Comparator is Zero-Knowledge Proof based protocol, based on [OTR](https://otr.cypherpunks.ca/) [SMP](http://twistedoakstudios.com/blog/Post3724_explain-it-like-im-five-the-socialist-millionaire-problem-and-secure-multi-party-computation) implementation, but ported to ECC domain and hardened with additional checks and features. 
+Secure Comparator is Zero-Knowledge Proof based protocol, built around [OTR](https://otr.cypherpunks.ca/) [SMP](http://twistedoakstudios.com/blog/Post3724_explain-it-like-im-five-the-socialist-millionaire-problem-and-secure-multi-party-computation) implementation, but ported to ECC domain and hardened with additional checks and features. 
 
 Secure Comparator allows two parties to compare shared secret, without revealing it to potentially dishonest party. 
 
-To study security/cryptography details, you might want to consult our whitepaper on Comparator's development and cryptographic protocol, [here](https://cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
+You might want to consult our whitepaper on Comparator's development and cryptographic protocol [here](https://cossacklabs.com/files/secure-comparator-paper-rev12.pdf) to study the security/cryptography details. 
 
 ## Secure Comparator use-cases
 
 - **Login/password authentication**: by sending login, client allows server to allocate password (or secure derivative) and start comparing it. 
 - **OTP reinforcement**: authenticating action within already established communication/trust protocol.
 - **Request authentication**: authenticating data request by proving to know some significant part of data's  identification fields.
-- **Repeated authentication**: authenticating already established trust relationships using initial tokens and shared state data accumulated during session.
+- **Repeated authentication**: authenticating already established trust relationships using initial tokens and shared state data accumulated during the session.
 
 ## Secure Comparator availability in Themis
 
-Being recently introduced into mainline Themis code, Secure Comparator has yet to get all shine and polish other objects do have, however, it is already available in Go, C++, Ruby, Python, NodeJs, Java, Objective-C wrappers. Examples are coming closer to 0.9.5, which is considerably soon.
+Being recently introduced into mainline Themis code, Secure Comparator has yet to get all the shine and polish our other objects do have. However, Secure Comparator is already available in Go, C++, Ruby, Python, NodeJs, Java, Objective-C wrappers. Examples are coming closer to 0.9.5, which is considerably soon.
 
 # Protocol
 
@@ -57,6 +57,6 @@ _* (x - y) * G2_ is a random ECC point not known to any party, so no information
 
 # Secure Comparator usage examples
 
-Secure Comparator has two parties: initiator (client) and reponder (server). They both initialize Secure Comparator object, and upon receiving anything from communication channel, execute next protocol step until the protocol is either successful or failed. 
+Secure Comparator has two parties: initiator (client) and responder (server). They both initialize Secure Comparator object, and upon receiving anything from the communication channel, execute the next protocol step until the protocol is either successful or failed. 
 
 For example, you may look at Python [client](https://github.com/cossacklabs/themis/blob/master/docs/examples/python/scomparator_test_client.py) and [server](https://github.com/cossacklabs/themis/blob/master/docs/examples/python/scomparator_test_server.py).

@@ -1,4 +1,4 @@
-As we have planned to move away from OpenSSL everywhere but in Android (because mighty G provides their own, Google-approved hack of OpenSSL), here's a discussable table of all targets:
+As we're planning to move away from OpenSSL everywhere but on Android (because the mighty G provides their own, Google-approved hack of OpenSSL), here's a discussable table of all targets:
 
 Cipher     | Linux | Mac OS | Windows | iOS | Android |
 ---------- | ----- | ------ | ------- | --- | ------- |

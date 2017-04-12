@@ -1,25 +1,25 @@
 # Building and Installing
 
-First, download latest Themis version
+First, download the latest version of Themis:
 
     git clone https://github.com/cossacklabs/themis.git
 
-For common tasks and general usage, going to Themis source directory and typing
+Going to Themis source directory and typing:
 
     make install
 
-should work for you.
+should work for common tasks and general usage of Themis. 
 
 ### Makefile targets
 
-Themis comes with a makefile, which should serve you well for all typical usage goals. There is not enough specific interaction to do a ./configure scenario. Everything comes prepared in advance!
+Themis comes with a makefile that should serve you well for all the typical use cases and goals. There is not enough specific interaction to do a ./configure scenario. Everything comes prepared in advance!
 
-Makefile includes targets:
-- themis_shared: build only shared themis library
-- themis_static: build only static themis library
-- test_all: build test for themis
-- all: build both - shared and static themis libraries
-- install: build and install necessary headers and libraries in system.
+Makefile includes the following targets:
+- themis_shared: build only shared Themis library
+- themis_static: build only static Themis library
+- test_all: build test for Themis
+- all: build both - shared and static Themis libraries
+- install: build and install necessary headers and libraries in the system.
 
 ### Debugging
 

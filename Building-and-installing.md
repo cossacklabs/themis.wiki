@@ -4,11 +4,11 @@ First, download the latest version of Themis:
 
     git clone https://github.com/cossacklabs/themis.git
 
-Going to Themis source directory and typing:
+Go to the Themis source directory and type:
 
     make install
 
-should work for common tasks and general usage of Themis. 
+This should work for most common tasks you would want to use Themis for. 
 
 ### Makefile targets
 
@@ -23,15 +23,15 @@ Makefile includes the following targets:
 
 ### Debugging
 
-The default makefile is configured to build both static and shared libraries. Libraries build in release mode by default. To build THEMIS in debug mode with debug symbols on make stage you need to set variable DEBUG:
+The default makefile is configured to build both static and shared libraries. Libraries build in release mode by default. To build THEMIS in debug mode with debug symbols on make stage, you need to set variable DEBUG:
 
     make DEBUG=yes
 
 ### LibreSSL / OpenSSL 
 
-Themis uses LibreSSL/OpenSSL engine libcrypto as a dependency right now. In future, we plan to broaden the support of different crypto implementation libraries (and, in some rare cases, provide our own).
+Themis uses LibreSSL/OpenSSL engine libcrypto as a dependency right now. In future, we plan to broaden the support of different crypto implementation libraries (and provide our own in some rare cases).
 
-You need to install both engine and it's development header files. By default, Themis will build with system default libcrypto. If you need to use custom one, set two parameters: 
+You need to install both the engine and its development header files. By default, Themis will build with system default libcrypto. If you need to use a custom libcrypto, set these two parameters: 
 
 - CRYPTO_ENGINE_INCLUDE_PATH: headers of LibreSSL/OpenSSL
 - CRYPTO_ENGINE_LIB_PATH: compiled libcrypto from LibreSSL/OpenSSL
@@ -42,24 +42,24 @@ You can do this via:
 
 ### Choosing default algorithm parameters
 
-Themis is designed to be algorithm-agnostic through special abstraction layer, Soter. It could be built with custom ciphers or cipher implementations, that suit your regulatory needs or available implementations in your environment.  There are two ways you can alter these parameters: for symmetric algorithm, there is a variable which points libsoter to a specific function, which is picked at compilation point. 
+Themis is designed to be algorithm-agnostic thanks to its special abstraction layer, Soter. It could be built with custom ciphers or cipher implementations specific to your regulatory needs or to the available implementations in your environment. There are two ways you can alter these parameters: for the symmetric algorithm, there is a variable that points libsoter to a specific function picked at the compilation point. 
 
 
-Authenticated symmetric algorithm (only AES in GCM mode is available now):
+Authenticated symmetric algorithm (only AES in GCM mode is currently available):
 
     AUTH_SYM_ALG: THEMIS_AUTH_SYM_ALG_AES_256_GCM /* used by default */
                   THEMIS_AUTH_SYM_ALG_AES_128_GCM
                   THEMIS_AUTH_SYM_ALG_AES_192_GCM
 
-General symmetric algorithm (only AES in CTR mode is available now): 
+General symmetric algorithm (only AES in CTR mode is currently available): 
 
      SYM_ALG: THEMIS_SYM_ALG_AES_256_CTR /* used by default */
               THEMIS_SYM_ALG_AES_128_CTR
               THEMIS_SYM_ALG_AES_192_CTR
 
-As for asymmetric algorithms, we're still working on making them switchable in compilation. Right now, for most of asymmetric operations, algorithm is chosen by key type you feed into it (either RSA or EC key, defined at key generation point). 
+As for asymmetric algorithms, we're still working on making them switchable in compilation. Right now, for most of the asymmetric operations, the algorithm is chosen by the key type you feed into it (either RSA or EC key, defined during the key generation point). 
 
-However, for RSA you can change key length at compilation time (we strongly insist that using key length less than 2048 should be done only for performance considerations in safe environments):
+However, for RSA you can change the key length at compilation time (we strongly insist that using key length less than 2048 should be done only for performance considerations in safe environments):
 
       RSA_KEY_LENGTH: 1024
                      2048 /* used by default */
@@ -67,13 +67,13 @@ However, for RSA you can change key length at compilation time (we strongly insi
 
 ### Custom destinations
 
-By default THEMIS is installed to /usr/lib and /usr/include folder. To change prefix of target folders use parameter PREFIX:
+By default THEMIS is installed to /usr/lib and /usr/include folder. To change the prefix of target folders, use parameter PREFIX:
 
     make install PREFIX=/opt
 
 ### Directory Structure
 
-After the installation, a typical directory structure would look like:
+After the installation, a typical directory structure would look like this:
 
     - /usr/include/
     -- soter - THEMIS header files for soter subsystem
@@ -87,7 +87,7 @@ Installing language-specific wrappers is done after you've installed the main li
 
 ### Python
 
-Just type 
+Just type: 
 
     pip install pythemis
 
@@ -97,7 +97,7 @@ In Themis source directory, type:
 
     make phpthemis_install 
 
-this will build phpthemis.so extension for php. Now add 
+this will build phpthemis.so extension for php. Now add: 
 
     extension=phpthemis.so
 
@@ -109,7 +109,7 @@ If Themis is already installed, type in console:
 
      sudo gem install rubythemis
 
-in some enviromnets rubythemis will install the main Themis library itself, but, if it fails, or you don't have Themis installed yet, you can install both Themis and rubythemis wrapper via make, go to Themis root directory and type
+in some enviromnets rubythemis will install the main Themis library itself, but if it fails, or if Themis is not installed yet, you can install both Themis and rubythemis wrapper via make - just go to the Themis root directory and type:
 
     make rubythemis_install 
 
@@ -121,17 +121,17 @@ To install ThemisPP, type:
 
 ### Go
 
-Make sure Themis is installed, because Gothemis is a wrapper for Themis (uses CGO). Check you have a working [Go installation](https://golang.org/doc/install) and your $GOPATH is properly set. Then just "go get" the code
+Make sure that Themis is installed because Gothemis is a wrapper for Themis (uses CGO). Make sure that you have a working [Go installation](https://golang.org/doc/install) and your $GOPATH is set properly. Then just "go get" the code:
 
     go get github.com/cossacklabs/themis/gothemis/...
 
 ### Android
 
-Themis for Android uses Gradle build system. A gradle wrapper is included in the root directory of the project.
+Themis for Android uses Gradle build system. A Gradle wrapper is included in the root directory of the project.
 
-You should install latest [Android SDK](https://developer.android.com/sdk/index.html) and [Android NDK](https://developer.android.com/tools/sdk/ndk/index.html).
+You should install the latest [Android SDK](https://developer.android.com/sdk/index.html) and [Android NDK](https://developer.android.com/tools/sdk/ndk/index.html).
 
-Next, specify paths to your SDK and NDK for gradle:
+Next, specify paths to your SDK and NDK for Gradle:
 
     export ANDROID_HOME=/path/to/android/sdk
     export ANDROID_NDK_ROOT=/path/to/android/ndk
@@ -140,9 +140,9 @@ Finally, build Themis (both Java and Native part):
 
     ./gradlew build
 
-It will build AAR (Android library project) ready to be used in your application. If you want to use SecureSocket and SecureServerSocket classes, make sure you have declared INTERNET permission in your AndroidManifest.xml.
+It will build AAR (Android library project) ready for use in your application. If you want to use SecureSocket and SecureServerSocket classes, make sure you have declared INTERNET permission in your AndroidManifest.xml.
 
-To run Android tests connect your device(s) and run (make sure ADB is enabled in settings):
+To run Android tests, connect your device(s) and run (make sure ADB is enabled in settings):
 
     ./gradlew connectedAndroidTest
 
@@ -150,7 +150,7 @@ To run Android tests connect your device(s) and run (make sure ADB is enabled in
 
 Themis for iOS/OSX uses [Cocoapods](https://cocoapods.org/) dependency manager. 
 
-To add Themis support to your XCode project just add next line to Podfile
+To add Themis support to your XCode project, just add the next line to Podfile:
 
     pod 'themis'
 

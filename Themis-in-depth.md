@@ -1,6 +1,6 @@
 Themis consists of two large parts: 
 
-* **Soter** library: the backbone of all Themis operations, Soter is a cryptographic abstractions library, interfacing the crypto-primitives implementations with the main code.
+* **Soter** library: the backbone of all Themis operations, Soter is a cryptographic abstractions library that acts as an active interface between implementations of crypto-primitives and the main code.
 * **Themis** library: cryptographic procedures proper, built on top of the cryptographic abstractions.
 
 ## Under the hood

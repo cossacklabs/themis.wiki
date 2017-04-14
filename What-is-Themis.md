@@ -1,22 +1,24 @@
 # Introduction: What is Themis
 
-Themis is high-level cryptographic services library. 
+Themis is a high-level cryptographic services library. 
 
-Themis allows you to protect data at rest (in your database, files or wherever you store them in your application) and data in motion (e.g. traveling between client and server, server and server, application and application, intellectual coffee machine and vacuum cleaner). 
+Themis allows you to protect data at rest (in your database, files or wherever you store them in your application) and data in motion (e.g. travelling between client and server, server and server, application and application, smart coffee machine and a vacuum cleaner). 
 
 Themis is licensed as _Apache license 2.0_. 
 
 Themis is portable, cross-platform implementation of several cryptosystems:
 
-* *secure messaging*: general purpose cryptographic system aimed at securing communication of two parties.
-* *secure session-based messaging*: cryptographic system aimed at maintaining messaging session between two peers, with session-wise protection of their data exchange.
-* *secure record storage*: cryptographic system aimed at storing data encrypted with symmetric key, and additional security guarantees.
+* *Secure Message*: general purpose cryptographic system aimed at securing communication between two parties.
+* *Secure Session*: cryptographic system aimed at maintaining messaging session between two peers, with the session-wise protection of their data exchange.
+* *Secure Cell*: cryptographic system aimed at storing data encrypted with symmetric key, and additional security guarantees.
+* *Secure Comparator*: 
+Secure Comparator: Zero-Knowledge Proof based protocol built around SMP with ECC math and augmented with additional checks and features.
 
-... wrapped as nice high-level objects, easy to use in your favourite environment.
+... wrapped as nice high-level objects easy to use in your favourite environment.
 
 ### Availability
 
-Themis supports **Linux, Windows, Mac OS X, iOS, Android** on x86/x64, armv* and various android architectures.
+Themis supports **Linux, Windows, Mac OS X, iOS, Android** on x86/x64, armv* and various Android architectures.
 
 It is checked to compile on:
 
@@ -51,30 +53,30 @@ Themis is available as original C library and has Python, Objective-C, Ruby, PHP
 
 ### Dependencies
 
-Themis currently depends on **libcrypto** engine from LibreSSL / OpenSSL. We plan to change this in near future, replacing it with native libraries where possible. Some language-specific wrappers rely on ecosystem-specific tooling, it is described in corresponding high-level language reference.
+Themis currently depends on **libcrypto** engine from LibreSSL / OpenSSL. We plan to change this in near future, replacing it with native libraries where possible. Some language-specific wrappers rely on ecosystem-specific tools, which is described in the corresponding high-level language references.
 
 ### Getting Themis
 
-You can fetch Themis from github:
+You can fetch Themis from GitHub:
 
 	git clone https://github.com/cossacklabs/themis
 
-and follow [installation documentation](https://github.com/cossacklabs/themis/wiki/Building-and-installing) and [language-specific howtos](https://github.com/cossacklabs/themis/wiki/Using-Themis).
+then follow the [installation documentation](https://github.com/cossacklabs/themis/wiki/Building-and-installing) and [language-specific howtos](https://github.com/cossacklabs/themis/wiki/Using-Themis).
 
 ### Getting in touch
 
-* If you need help, read documentation once again and [write to our Google Group](https://groups.google.com/d/forum/devthemis).
-* If you found a bug, and can provide steps to reliably reproduce it, open an issue in [GitHub issues](https://github.com/cossacklabs/themis/issues).
-* If you have a feature request, open an issue in [GitHub issues](https://github.com/cossacklabs/themis/issues).
+* If you need help, read documentation once again and [write to our Google Group](https://groups.google.com/d/forum/devthemis) or use [email](mailto:info@cossacklabs.com).
+* If you find a bug, and can provide steps to reliably reproduce it, open an issue on [GitHub issues](https://github.com/cossacklabs/themis/issues).
+* If you have a feature request, open an issue on [GitHub issues](https://github.com/cossacklabs/themis/issues).
 * If you want to contribute, read [developer documentation](https://github.com/cossacklabs/themis/wiki/Contribute) and submit a pull request.
-* If you want to talk to business wing of the company, drop us an [e-mail](mailto:info@cossacklabs.com)
+* If you want to talk to the business wing of the company, drop us an [email](mailto:info@cossacklabs.com)
 
-### Credits and Honorable mentions
+### Credits and honourable mentions
 
-Themis is (c) 2014-2015 Cossack Labs Limited. 
+Themis is (c) 2014-2017 Cossack Labs Limited. 
 
 Significant contributions by Ignat Korchagin ([ignat1@github](https://www.github.com/ignat1)) and Andrey Mnazakanov ([mnaza@github](https://www.github.com/mnaza)). 
 
-Special thank you for help with iOS port goes to [vixentael@github](https://www.github.com/vixentael).
+A special thank you for the help with iOS port goes to [vixentael@github](https://www.github.com/vixentael).
 
-Reserve yourself name in history, do a pull request. 
+Reserve your place in history, do a pull request. 

@@ -12,7 +12,7 @@ We've built Themis to have easy-to-use large building blocks bound to precise se
 
 #### Current state of things
 
-Cryptographic algorithms mentioned in the main [Soter](Soter) page come from 3 cryptographic donors (all from one family of products), linked `librcrypto.so` from: 
+Cryptographic algorithms mentioned in the main [Soter](Soter) page come from 3 cryptographic donors (all from one family of products), linked `libcrypto.so` from: 
 
 * OpenSSL
 * LibreSSL 

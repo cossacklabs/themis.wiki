@@ -18,9 +18,9 @@ While selecting the necessary cryptographic building blocks for our solutions, w
 
 * all the basic cryptographic operations should be supported (symmetric cryptography, key agreement, digital signatures, data integrity and authentication)
 * all the used algorithms should be open and well established (such that underwent significant industry review)
-* algorithms should use/support the latest "state-of-the art" achievements and techniques in information protection
+* algorithms should use/support the latest "state-of-the art" achievements and techniques in information security protection
 * cryptographic modes of operation should be as transparent as possible for the user while imposing little additional overhead
-* combination of such primitives should allow information protection with a high level of security.
+* combination of such primitives should allow information security protection with a high level of security.
 
 ## Choices for cryptographic algorithms
 

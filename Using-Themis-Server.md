@@ -29,14 +29,14 @@ There are a few sections in the screenshot above that might be useful to people 
 - **Latest news** contains short one-liner announcements about Themis and Themis Server (anything long enough to be announced is usually a link to our [Blog](https://www.cossacklabs.com/blog/)).
 - **Releases** contains a list of recent releases with release notes.
 - **Commits** is a list of recent commits to the main [Themis repository](https://github.com/cossacklabs/themis/).
-- *Issues* is a list of open [GitHub issues](https://github.com/cossacklabs/themis/issues).
+- **Issues** is a list of open [GitHub issues](https://github.com/cossacklabs/themis/issues).
 - **Recent builds** is the information on the latest build from our Continuous Integration system - whether it passes all tests or not. Most of the time you're likely to see just one line - “Success”, but if not, don't worry, somebody must be working on that problem already.
 
 Top menu leads you to the three different features Themis Server has right now: (replace with anchors)
-- Interactive Simulator for [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) and [Secure Message] (https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem)
+- Interactive Simulator for [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) and [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem)
 - Data Simulator:
 -- for [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem),
--- for [Secure Message] (https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
+-- for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
 
 For every screen of Themis Server there is a help mode, which provides extra verbosity for any field: 
 

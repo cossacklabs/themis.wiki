@@ -1,6 +1,6 @@
 # Secure Session
 
-**Secure session** is a lightweight mechanism for securing any kind of network communications (both private and public networks including the Internet). It is protocol-agnostic and operates on the 5th layer of the network OSI model. Some of its features:
+**Secure Session** is a lightweight mechanism for securing any kind of network communications (both private and public networks including the Internet). It is protocol-agnostic and operates on the 5th layer of the network OSI model. Some of its features:
 * secure end-to-end communication
 * perfect forward secrecy
 * strong mutual peer authentication
@@ -10,7 +10,7 @@
 * simplicity, user-friendliness
 * ease of integration into existing applications
 
-Communication over secure session consists of 2 stages: negotiation (key agreement) stage and actual data exchange.
+Communication over Secure Session consists of 2 stages: negotiation (key agreement) stage and actual data exchange.
 
 **Negotiation stage**
 
@@ -31,16 +31,16 @@ Here is how data is protected within the session:
 
 ## Integration scenarios 
 
-Secure session only provides security services and doesn't do actual network communication. In fact, it is decoupled and independent from any networking implementation. So it becomes the caller's responsibility to provide actual network transport for it to use. There are two types of API available for easy integration and implementation: _callback API_ and _buffer-aware API_.
+Secure Session only provides security services and doesn't do actual network communication. In fact, it is decoupled and independent from any networking implementation. So it becomes the caller's responsibility to provide actual network transport for it to use. There are two types of API available for easy integration and implementation: _callback API_ and _buffer-aware API_.
 
 **Callback API**
 
-The easiest way to quickly leverage secure session in your solution is to implement a set of simple callback methods and register them within secure session framework. These callbacks are a little more than just simple send/receive methods, but this is the interface that will bind generic secure session communication with your actual networking implementation.
+The easiest way to quickly leverage Secure Session in your solution is to implement a set of simple callback methods and register them within Secure Session framework. These callbacks are a little more than just simple send/receive methods, but this is the interface that will bind generic Secure Session communication with your actual networking implementation.
 
 [[images/secure_session_callback_api.png]]
 
 **Buffer-aware API**
-This type of API is useful for integrating secure session with an application that has its own sophisticated established network processing path. Just add some calls to secure session somewhere in this path. These calls will operate with client-provided buffers rather than using callbacks.
+This type of API is useful for integrating Secure Session with an application that has its own sophisticated established network processing path. Just add some calls to Secure Session somewhere in this path. These calls will operate with client-provided buffers rather than using callbacks.
 
 [[images/secure_session_buffer_aware_api.png]]
 
@@ -52,7 +52,7 @@ With some care in mind, it is possible to mix these APIs together and use them s
 * switch from callback API to buffer-aware API and back in run-time based on some conditions
 * et cetera
 
-> WARNING: Invoking any secure session API in the same secure session context should be **synchronised** with respect to that context.
+> WARNING: Invoking any Secure Session API in the same Secure Session context should be **synchronised** with respect to that context.
 
 # Implementation details
 
@@ -112,15 +112,15 @@ with callbacks' function pointers:
                 void *user_data);
 ```
 
-Function `get_public_key_for_id_callback` is used to get public key for client id as necessary this callback is mandatory. Otherwise, secure session will have no means to authenticate key exchange.
+Function `get_public_key_for_id_callback` is used to get public key for client id as necessary this callback is mandatory. Otherwise, Secure Session will have no means to authenticate key exchange.
 
-For sending and receiving data from communication channel, functions `send_protocol_data_callback` and `receive_protocol_data_callback` are used respectively. When set, `send_protocol_data_callback` may be triggered by key exchange on session establishment. Functions `send_protocol_data_callback` and `receive_protocol_data_callback` will both be triggered by `secure_session_send` and `secure_session_receive` to communicate over actual communication channel. If these functions are not set, **secure session** object can still be used in wrap/unwrap mode (see below).
+For sending and receiving data from communication channel, functions `send_protocol_data_callback` and `receive_protocol_data_callback` are used respectively. When set, `send_protocol_data_callback` may be triggered by key exchange on session establishment. Functions `send_protocol_data_callback` and `receive_protocol_data_callback` will both be triggered by `secure_session_send` and `secure_session_receive` to communicate over actual communication channel. If these functions are not set, **Secure Session** object can still be used in wrap/unwrap mode (see below).
 
 Function `protocol_state_changed_callback` is an optional callback that delivers **secure_session** state transitions to client applications.
 
-**Secure session** object may be used in three modes:
+**Secure Session** object may be used in three modes:
 
-  - **send/receive** In this mode **secure session** object manages communication channel by itself with the help of `send_protocol_data_callback` and `receive_protocol_data_callback` methods.
+  - **send/receive** In this mode **Secure Session** object manages communication channel by itself with the help of `send_protocol_data_callback` and `receive_protocol_data_callback` methods.
 
 ```
     ssize_t secure_session_send(

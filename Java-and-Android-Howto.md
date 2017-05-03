@@ -21,7 +21,7 @@ In addition to the common set of build tools, Themis currently requires either t
 
 ##### Installing Themis and Themis JNI wrapper
 
-Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis)
+Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
 
 ```bash
 git clone https://github.com/cossacklabs/themis.git
@@ -46,7 +46,7 @@ make install
 
 To build JNI code for Java, the build system needs to know the location of `jni.h` header. By default, it will be looking for the file in `$(JAVA_HOME)/include` directory. You may specify a different location by setting `JDK_INCLUDE_PATH` environment variable before running above `make` commands.
 
-To build/run tests, you can:
+To build/run tests, you can use:
 
 ```bash
 make test
@@ -127,7 +127,7 @@ The Secure Message functions offer two modes of operation:
 
 In **Sign/Verify** mode, the message is signed using the sender's private key and is verified by the receiver using the sender's public key. The message is packed in a suitable container and ECDSA is used by default to sign the message (when RSA key is used, RSA+PSS+PKCS8 digital signature is used).
 
-In **Encrypt/Decrypt** mode, message will be encrypted with a randomly generated key (in RSA) or a key derived by ECDH (in ECDSA), via symmetric algorithm with Secure Cell in seal mode (keys are 256 bits long).
+In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly generated key (in RSA) or a key derived by ECDH (in ECDSA), via symmetric algorithm with Secure Cell in seal mode (keys are 256 bits long).
 
 The mode is selected by the sender supplying a valid public key of the receiver (encrypt/decrypt) or setting this parameter to NULL, or an empty string to use sign/verify. 
 
@@ -212,11 +212,11 @@ The **Secure Сell** functions provide the means of protection for arbitrary dat
 The general approach is that given:
 - _input_: some source data to protect
 - _key_: a password
-- _context_: plus an optional "context information"
+- _context_: plus an optional "context information".
 
 Secure Cell functions will produce:
 - _cell_: the encrypted data
-- _authentication tag_: some authentication data
+- _authentication tag_: some authentication data.
 
 The purpose of the optional "context information" (i.e. a database row number or file name) is to establish a secure association between this context and the protected data. In short, even when the password is known, if the context is incorrect, then decryption will fail.
 
@@ -229,7 +229,7 @@ The encryption algorithm used by Secure Cell (by default) is AES-256. The genera
 Secure Cell is available in 3 modes: 
 
 - **[Seal mode](#secure-cell-seal-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
-- **[Token protect mode](#secure-cell-token-protect-mode)**: length-preserving version of Secure Cell, where some additional chunks of data require separate storage.
+- **[Token protect mode](#secure-cell-token-protect-mode)**: a length-preserving version of Secure Cell, where some additional chunks of data require separate storage.
 - **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used carefully.
 
 You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).

@@ -77,9 +77,9 @@ into your code.
 
 #### Keypair generation
 
-Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to key type generated. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
+Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
-> WARNING: When you distribute private keys to your users, make sure they are sufficiently protected. You can find guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
+> WARNING: When you distribute private keys to your users, make sure they are sufficiently protected. You can find the guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
@@ -98,10 +98,10 @@ class themispp::secure_key_pair_generator_t{
 
 _Description_: 
 
-- `alg_t_p` - template argument that sets algorithm to use. Value **themispp::EC** for Elliptic Curve  or **themispp::RSA** for RSA
+- `alg_t_p` - template argument that sets the algorithm to be used. Value **themispp::EC** for Elliptic Curve  or **themispp::RSA** for RSA
 - `gen()` - Generates key pair.
-- `get_priv()` - Returns generated private key
-- `get_pub()` - Returns generated public key
+- `get_priv()` - Returns generated private key.
+- `get_pub()` - Returns generated public key.
 
 ##### Example
 
@@ -113,17 +113,17 @@ std::vector<uint8_t> pub_key = g.get_pub();
 
 #### Secure Message
 
-The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases cases which don't require frequent sequential message exchange and/or in low-bandwidth contexts. This is secure enough to exchange messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
+The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases that don't require frequent sequential message exchange and/or in low-bandwidth contexts. This is secure enough to exchange messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
 
 The Secure Message functions offer two modes of operation:
 
-In **Sign/Verify** mode, the message is signed using the sender's private key and verified by the receiver using the sender's public key. The message is packed in a suitable container and ECDSA is used by default to sign the message (when RSA key is used, RSA+PSS+PKCS8 digital signature is used)
+In **Sign/Verify** mode, the message is signed using the sender's private key and is verified by the receiver using the sender's public key. The message is packed in a suitable container and ECDSA is used by default to sign the message (when RSA key is used, RSA+PSS+PKCS8 digital signature is used).
 
-In **Encrypt/Decrypt** mode, message will be encrypted with randomly generated key (in RSA) or key derived by ECDH (in ECDSA), via symmetric algorithm with secure cell in seal mode, keys are 256 bits long.
+In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly generated key (in RSA) or a key derived by ECDH (in ECDSA), via symmetric algorithm with Secure Cell in seal mode (keys are 256 bits long).
 
-The mode is selected by the sender supplying a valid public key of the receiver (encrypt/decrypt) or setting this parameter to NULL or an empty string to use sign/verify. 
+The mode is selected by the sender supplying a valid public key of the receiver (encrypt/decrypt) or setting this parameter to NULL, or an empty string to use sign/verify. 
 
-Read more about Secure Message cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem)
+Read more about Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem)
 
 ##### Secure Message interface
 
@@ -138,10 +138,10 @@ class themispp::secure_message_t{
 
 _Description_:
 
-- `secure_message_t(const std::vector<uint8_t>& private_key, const std::vector<uint8_t>& peer_public_key)` - initialize secure message object with private_key and peer_public_key. Throws **themispp::exception** on failure.
-- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data)` - encrypt message. Returns encrypted secure message container as binary vector. Throws **themispp::exception** on failure.
-- `const std::vector<uint8_t>& decrypt(const std::vector<uint8_t>& data)` - decrypt encrypted secure message container passed as binary vector. Returns decrypted data. Throws **themispp::exception** on failure.
-- `const std::vector<uint8_t>& sign(const std::vector<uint8_t>& data)` - Sign message with private_key. Returns signed secure message container as binary vector. Throws **themispp::exception** on failure.
+- `secure_message_t(const std::vector<uint8_t>& private_key, const std::vector<uint8_t>& peer_public_key)` - initialize Secure Message object with private_key and peer_public_key. Throws **themispp::exception** on failure.
+- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data)` - encrypt message. Returns encrypted Secure Message container as binary vector. Throws **themispp::exception** on failure.
+- `const std::vector<uint8_t>& decrypt(const std::vector<uint8_t>& data)` - decrypt encrypted Secure Message container passed as binary vector. Returns decrypted data. Throws **themispp::exception** on failure.
+- `const std::vector<uint8_t>& sign(const std::vector<uint8_t>& data)` - Sign message with private_key. Returns signed Secure Message container as binary vector. Throws **themispp::exception** on failure.
 - `const std::vector<uint8_t>& verify(const std::vector<uint8_t>& data)` - Verify binary vector contained signed secure message container with public_key. Return verified data. Throws **themispp::exception** on failure.
 
 ##### Example
@@ -194,32 +194,32 @@ try{
 
 #### Secure Cell
 
-The **Secure Сell** functions provide the means to protect arbitrary data contained in stores, such as database records or filesystem files. The functions provide both strong symmetric encryption and data authentication mechanisms.
+The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, such as database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
 
 The general approach is that given:
 - _input_: some source data to protect
 - _key_: a password
 - _context_: plus an optional "context information"
 
-Secure cell functions will produce:
+Secure Cell functions will produce:
 - _cell_: the encrypted data
 - _authentication tag_: some authentication data
 
-The purpose of the optional "context information" (for example a database row number or file name) is to establish a secure association between this context and the protected data. In short, even if the password is known, if the context is incorrect, then decryption will fail.
+The purpose of the optional "context information" (i.e. a database row number or file name) is to establish a secure association between this context and the protected data. In short, even when the password is known, if the context is incorrect, then decryption will fail.
 
-The purpose of the authentication data is to validate that given a correct password (and context) the decrypted data is indeed the same as the original source data.
+The purpose of the authentication data is to validate that given a correct password (and context), the decrypted data is indeed the same as the original source data.
 
-The authentication data must of course be stored somewhere. The most convenient case is where it can simply be appended to the encrypted data but this is not always possible due to storage architecture of your application. The Secure Cell functions offer variants that address this issue in different ways.
+The authentication data must be stored somewhere. The most convenient way is to simply be appended it to the encrypted data, but this is not always possible due to the storage architecture of your application. The Secure Cell functions offer variants that address this issue in different ways.
 
-The encryption algorithm used (by default) by Secure Cell is AES-256 and the authentication data generated is 16 bytes long. 
+The encryption algorithm used by Secure Cell (by default) is AES-256. The generated authentication data is 16 bytes long. 
 
 Secure Cell is available in 3 modes: 
 
-- **[Seal mode](#secure-cell-seal-mode)**: most secure and easy to use mode, you're best with it most of the time.
-- **[Token protect mode](#secure-cell-token-protect-mode)**: length-preserving version of Secure Cell, where some additional chunks of data require separate storage.
+- **[Seal mode](#secure-cell-seal-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
+- **[Token protect mode](#secure-cell-token-protect-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
 - **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used carefully.
 
-You can learn more about underlying considerations, limitations and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
+You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
  
 ##### Secure Cell Seal mode
 
@@ -284,7 +284,7 @@ class themispp::secure_cell_token_protect_t{
     void set_token(const std::vector<uint8_t>& token);
 ```
 Description:
-- `secure_cell_token_protect_t(const std::vector<uint8_t>& password)` - initialize scell token-protect mode object with password
+- `secure_cell_token_protect_t(const std::vector<uint8_t>& password)` - initialize scell token-protect mode object with password.
 - `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)` - encrypt message with context. Return encrypted message. Throws **themispp::exception** on failure.
 - `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data)` - encrypt message without context. Return encrypted message. Throws **themispp::exception** on failure.
 - `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)` - decrypt message with context. Return decrypted message. Throws **themispp::exception** on failure.
@@ -294,7 +294,7 @@ Description:
 
 ###### Example
 
-Initialize encrypter/decrypter
+Initialize encrypter/decrypter:
 
 ```cpp
 themispp::secure_cell_token_protect_t sm(password);
@@ -333,7 +333,7 @@ class themispp::secure_cell_context_imprint_t{
 }
 ```
 Description:
-- `secure_cell_context_imprint_t(const std::vector<uint8_t>& password)` - initialize scell context_imprint mode object with password
+- `secure_cell_context_imprint_t(const std::vector<uint8_t>& password)` - initialize scell context_imprint mode object with password.
 - `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)` - encrypt message with context. Return encrypted message. Throws **themispp::exception** on failure.
 - `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)` - decrypt message with context. Return decrypted message. Throws **themispp::exception** on failure.
 
@@ -367,22 +367,22 @@ try{
 
 #### Secure Session
 
-Secure Session is a sequence and session dependent, stateful messaging system. It is appropriate for protecting long-lived peer-to-peer message exchange where secure data exchange is bound to a specific session context.
+Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is bound to a specific session context.
 
-Secure Session operates in two stages: **session negotiation** where keys are established and cryptographic material is exchanged to generate ephemeral keys and **data exchange** where messages can be exchanging between peers.
+Secure Session operates in two stages: **session negotiation** where the keys are established and cryptographic material is exchanged to generate ephemeral keys and **data exchange** the where exchanging of messages can be carried out between peers.
 
-To appreciate the full details of this process you may wish to review more detailed description [here](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)
+You can read a more detailed description of the process [here](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem).
 
-In overview, Secure Session takes the following form:
+Put simply, Secure Session takes the following form:
 
-- Both clients and servers, construct a Secure Session object, providing 
+- Both clients and server construct a Secure Session object, providing 
     - an arbitrary identifier, 
-    - a private key and 
-    - a call back function that enables it to acquire the public key of peers with which they may establish communication.
-- A client will generate a "connect request" and by whatever means despatch that to the server.
-- A server will enter a negotiation phase in response to a clients "connect request" 
+    - a private key, and 
+    - a callback function that enables it to acquire the public key of the peers with which they may establish communication.
+- A client will generate a "connect request" and by whatever means it will dispatch that to the server.
+- A server will enter a negotiation phase in response to a client's "connect request" 
 - Clients and servers will exchange messages until a "connection" is established.
-- Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol the designer wishes.
+- Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
 ##### Secure Session interface:
 ```cpp
@@ -397,9 +397,9 @@ class themispp::secure_session_t:
    void send(const std::vector<uint8_t>& data);
 };
 ```
-- `secure_session_t(const std::vector<uint8_t>& id, const std::vector<uint8_t>& private_key, secure_session_transport_interface_t* transport)` - initialize secure session object with id, private_key and transport. Throws **themispp::exception** on failure. 
-- `const std::vector<uint8_t>& init()` - return a secure session initialisation message. Throws **themispp::exception** on failure. 
-- `void connect()` - create and send to peer a secure session initialisation message. Return nothing. Throws **themispp::exception** on failure.
+- `secure_session_t(const std::vector<uint8_t>& id, const std::vector<uint8_t>& private_key, secure_session_transport_interface_t* transport)` - initialize Secure Session object with id, private_key and transport. Throws **themispp::exception** on failure. 
+- `const std::vector<uint8_t>& init()` - return a Secure Session initialisation message. Throws **themispp::exception** on failure. 
+- `void connect()` - create and send to peer a Secure Session initialisation message. Return nothing. Throws **themispp::exception** on failure.
 - `const std::vector<uint8_t>& wrap(const std::vector<uint8_t>& data)` - return wrapped message. Throws **themispp::exception** on failure.
 - `void send(const std::vector<uint8_t>& data)` - create wrapped message and send it to peer. Return nothing. Throws **themispp::exception** on failure. 
 - `const std::vector<uint8_t>& unwrap(const std::vector<uint8_t>& data)` - return unwrapped message. If `is_established()` call return `false` the unwrapped message must be send to peer without any corrections. Throws **themispp::exception** on failure. 
@@ -408,12 +408,12 @@ class themispp::secure_session_t:
 ##### Secure Session Workflow
 
 Secure Session can be used in two ways: 
- - send/recieve - when communication flow is fully controled by secure session object
- - wrap/unwrap  - when communication controled by user
+ - send/receive - when communication flow is fully controlled by secure session object.
+ - wrap/unwrap  - when communication is controlled by the user.
 
-Secure Session has two parties - called client and server for simplicity, but they could more precisely be called initiator and acceptor - they only differ in who starts the communication. 
+Secure Session has two parties that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication. 
 
-Secure Session relies on user passing a number of callback functions to send/receive messages, retrieve keys from local storage (see more at [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
+Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
 
 ##### Send/Receive 
 
@@ -453,13 +453,13 @@ while !(session.is_established()):
 
 After the loop finishes, Secure Session is established and is ready to be used.
 
-To send message over established session, use: 
+To send a message over established session, use: 
 
 ```cpp
 session.send(message);
 ```
 
-To receive message from session: 
+To receive the message from session: 
 
 ```cpp
 std::vector<uint8_t> message=ssession.receive()
@@ -477,7 +477,7 @@ while !(session.is_established()):
  session.receive();
 ```
 
-Sending/receiving message works same as in client
+Sending/receiving message works in a manner similar to the client side.
 
 ##### Secure Session wrap/unwrap 
 
@@ -512,14 +512,14 @@ do{
 
 After the loop finishes, Secure Session is established and is ready to be used.
  
-To encrypt outgoing message use:
+To encrypt the outgoing message, use:
  
 ```cpp
 std::vector<uint8_t> encrypted_message = session.wrap(message);
 #send encrypted_message to peer by any prefered method
 ```
 
-To decrypt received message use: 
+To decrypt the received message, use: 
 
 ```cpp
 #receive encrypted_message from peer 
@@ -541,6 +541,5 @@ while(!session.is_established()){
 }
 ```
 
-Secure session is ready.
-
-Send/receive works same way as client's example above.
+Secure Session is ready.
+Send/receive works in the same way as the client's example above.

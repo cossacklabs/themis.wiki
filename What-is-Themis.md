@@ -69,7 +69,7 @@ then follow the [installation documentation](https://github.com/cossacklabs/them
 * If you find a bug, and can provide steps to reliably reproduce it, open an issue on [GitHub issues](https://github.com/cossacklabs/themis/issues).
 * If you have a feature request, open an issue on [GitHub issues](https://github.com/cossacklabs/themis/issues).
 * If you want to contribute, read [developer documentation](https://github.com/cossacklabs/themis/wiki/Contribute) and submit a pull request.
-* If you want to talk to the business wing of the company, drop us an [email](mailto:info@cossacklabs.com)
+* If you want to talk to the business wing of the company, drop us an [email](mailto:info@cossacklabs.com).
 
 ### Credits and honourable mentions
 

@@ -28,7 +28,7 @@ At the lowest level, there are bindings to popular cryptographic libraries and A
 
 So far, we have 4 services with separate cryptosystems available in Themis:
 
-[[themis/docs/images/themis_4.png]]
+[[https://github.com/cossacklabs/themis/blob/master/docs/images/themis_4.png]]
 
 - [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem),
 - [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem),

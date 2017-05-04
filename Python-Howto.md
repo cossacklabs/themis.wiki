@@ -102,7 +102,7 @@ class GenerateKeyPair(object):
 
 _Description_: 
 
-- `__init__(self, alg)` - Generates key pair. Parameter **alg** sets an algorithm to use: **KEY_PAIR_TYPE.EC** - for Elliptic Curve  or **KEY_PAIR_TYPE.RSA** for RSA. Throws **ThemisError** on failure.
+- `__init__(self, alg)` - Generates key pair. Parameter **alg** sets the algorithm to be used: **KEY_PAIR_TYPE.EC** - for Elliptic Curve  or **KEY_PAIR_TYPE.RSA** for RSA. Throws **ThemisError** on failure.
 - `export_private_key(self)` - Return bytes with generated private key.
 - `export_public_key(self)` - Return bytes with generated public key.
 
@@ -147,11 +147,11 @@ _Description_:
 
 - `class SMessage` - encrypted secure message
   - `__init__(self, private_key: bytes, peer_public_key: bytes)` - initialize Secure Message object with private_key and peer_public_key. Throws **ThemisError** on failure.
-  - `wrap(self, message: bytes) -> bytes` - encrypt message. Return encrypted Secure Message container as binary string. Throws **ThemisError** on failure.. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/the
+  - `wrap(self, message: bytes) -> bytes` - encrypt message. Return encrypted Secure Message container as binary string. Throws **ThemisError** on failure. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/the
   - `unwrap(self, message: bytes) -> bytes` - decrypt encrypted Secure Message container passed as binary string (message). Return decrypted string. Throws **ThemisError** on failure.
 - signed Secure Message
   - `ssign(private_key: bytes, message: bytes) -> bytes` - Sign message with private_key. Return signed Secure Message container as binary string. Throws **ThemisError** on failure.
-  - `sverify(public_key: bytes, message: bytes) -> bytes` - Verify binary string containing Secure Message container signed with public_key. Return binary string. Throws **ThemisError** on failure.
+  - `sverify(public_key: bytes, message: bytes) -> bytes` - Verify binary vector contained signed secure message container with public_key. Return binary string. Throws **ThemisError** on failure.
 
 ##### Example
 
@@ -279,7 +279,7 @@ class SCellTokenProtect(object)
    def decrypt(self, message: bytes, additional_auth_data: bytes, context=None: bytes) -> bytes
 ```
 Description:
-- `__init__(self, key)` - initialize scell token-protect mode object with key
+- `__init__(self, key)` - initialize scell token-protect mode object with key.
 - `encrypt(self, message: bytes, context=None: bytes) -> (bytes, bytes)` - encrypt message with an optional context. Return two binary strings containing encrypted message and token. Throws **ThemisError** on failure.
 - `decrypt(self, message: bytes, additional_auth_data: bytes, context=None: bytes) -> bytes` - decrypt message with additional_auth_data (aka token) and an optional context. Return plain message. Throws **ThemisError** on failure. 
 
@@ -384,7 +384,7 @@ Description:
 ##### Secure Session Workflow
 
 Secure Session can be used in two ways: 
- - send/recieve - when communication flow is fully controlled by secure session object.
+ - send/receive - when communication flow is fully controlled by secure session object.
  - wrap/unwrap  - when communication is controlled by the user.
 
 Secure Session has two parties that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication. 
@@ -428,13 +428,13 @@ while not session.is_established():
 
 After the loop finishes, Secure Session is established and is ready to be used.
 
-To send message over the established session, use: 
+To send a message over the established session, use: 
 
 ```python
 session.send(message)
 ```
 
-To receive message from session: 
+To receive the message from session: 
 
 ```python
 message = ssession.receive()

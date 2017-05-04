@@ -12,7 +12,7 @@ Currently, we're using LibreSSL / OpenSSL's libcrypto, but plan to replace it in
 
 ## Soter cryptostack
 
-[[images/soter.png]]
+[[https://github.com/cossacklabs/themis/blob/master/docs/images/soter_2.png]]
 
 While selecting the necessary cryptographic building blocks for our solutions, we had following concepts in mind:
 

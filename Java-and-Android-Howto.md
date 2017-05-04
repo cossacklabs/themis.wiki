@@ -17,7 +17,7 @@ You can learn more about the Themis library in our [general documentation](https
 
 ##### Requirements
 
-In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with developer version of the package (as it provides header files). JDK is also required for building a Java project. More information on getting and installing JDK is [here](https://docs.oracle.com/cd/E19182-01/820-7851/inst_cli_jdk_javahome_t/).
+In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). JDK is also required for building a Java project. More information on getting and installing JDK is [here](https://docs.oracle.com/cd/E19182-01/820-7851/inst_cli_jdk_javahome_t/).
 
 ##### Installing Themis and Themis JNI wrapper
 

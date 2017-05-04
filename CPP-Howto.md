@@ -6,16 +6,16 @@ The **Themispp** extension provides access to the features and functions of the 
 
 - **[Key generation](#keypair-generation)**: the creation of public/private key pairs, used in Secure Message and Secure Session.
 - **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#8 or ECC + ECDSA (based on key choice), AES GCM container.
-- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record based data using symmetric encryption and data authentication. AES GCM / AES CTR containers.
-- **[Secure Session](#secure-session)**: the establishment of a session between two peers, within which data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
+- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record based data through symmetric encryption and data authentication. AES GCM / AES CTR containers.
+- **[Secure Session](#secure-session)**: the establishment of a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
 
-You can learn more about the Themis library in [general documentation](https://www.github.com/cossacklabs/themis/wiki)
+You can learn more about the Themis library in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
 
 ## Quickstart
 
 ##### Requirements
 
-In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with developer version of the package (so that header files are provided). In either case, you are **strongly** recommended to use the most recent version of these packages. 
+In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages.  
 
 ##### Installing Themis
 
@@ -27,14 +27,14 @@ git clone https://github.com/cossacklabs/themis.git
 
 Note that the default installation assumes the use of the standard LibreSSL/OpenSSL library and will install Themis to the standard /usr/lib and /usr/include locations.
 
-If this is correct, all that is required is to (depending on your rights, sudo might be necessary):
+In a typical case, all you need to do is (depending on your rights, sudo might be necessary):
 ```bash
 make install
 ```
 
-If your path is different, please refer to [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
+If your path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
 
-To build/run tests, you can:
+To build/run tests, you can use:
 
 ```bash
 make test
@@ -42,7 +42,7 @@ build/tests/soter_test
 build/tests/themis_test
 ```
 
-and verify that all tests pass with no errors.
+and make sure that all the tests are passed with no errors.
 
 ### Building Themis for C++
 
@@ -71,7 +71,7 @@ Insert
 #include <themispp/secure_rand.hpp>
 ```
 
-to your code.
+into your code.
 
 ### Using Themis
 

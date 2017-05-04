@@ -5,7 +5,7 @@
 The **objc-themis** wrapper provides access to the features and functions of the Themis cryptographic library:
 
 - **[Key generation](#key-pair-generation)**: the creation of public/private key pairs, used in Secure Message and Secure Session.
-- **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#8 or ECC + ECDSA (based on key choice), AES GCM container.
+- **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
 - **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record based data using symmetric encryption and data authentication. AES GCM / AES CTR containers.
 - **[Secure Session](#secure-session)**: the establishment of a session between two peers, within which data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
 

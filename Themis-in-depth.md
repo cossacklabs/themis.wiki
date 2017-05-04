@@ -26,13 +26,14 @@ At the lowest level, there are bindings to popular cryptographic libraries and A
 ### Themis
 **Themis** provides a set of high-level cryptographic operations wrapped into full cryptosystem. Each operation is a carefully selected combination of cryptographic primitives for providing security for different scenarios and use-cases. We believe there is no best generic solution to every security problem. Instead, we've picked common scenarios for a set of use cases Themis's users (including us) are likely to stumble upon, and polished cryptosystems to support a broad range of similar use-cases. 
 
-So far, we have 3 services with separate cryptosystems available in Themis:
+So far, we have 4 services with separate cryptosystems available in Themis:
 
-[[images/themis.png]]
+[[images/themis_4.png]]
 
 - [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem),
-- [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem), and
-- [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
+- [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem),
+- [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem), and
+- [Secure Comparator](https://github.com/cossacklabs/themis/wiki/Secure-Comparator-cryptosystem).
 
 ### High-level language bindings
 

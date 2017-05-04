@@ -16,7 +16,7 @@ You can learn more about the Themis library in our [general documentation].(http
 
 ##### Requirements
 
-In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with developer version of the package (as it provides header files). In either case, it is **strongly** recommended that you use the most recent version of these packages. 
+In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages. 
 
 ##### Installing Themis
 
@@ -61,7 +61,7 @@ Insert:
 import pythemis
 ```
 
-to your code.
+into your code.
 
 To import a certain module (skeygen for example): 
 
@@ -79,7 +79,7 @@ from pythemis import skeygen
 
 #### Keypair generation
 
-Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to key type generated. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
+Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
 > WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
@@ -147,7 +147,7 @@ _Description_:
 
 - `class SMessage` - encrypted secure message
   - `__init__(self, private_key: bytes, peer_public_key: bytes)` - initialize Secure Message object with private_key and peer_public_key. Throws **ThemisError** on failure.
-  - `wrap(self, message: bytes) -> bytes` - encrypt message. Return encrypted Secure Message container as binary string. Throws **ThemisError** on failure.
+  - `wrap(self, message: bytes) -> bytes` - encrypt message. Return encrypted Secure Message container as binary string. Throws **ThemisError** on failure.. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/the
   - `unwrap(self, message: bytes) -> bytes` - decrypt encrypted Secure Message container passed as binary string (message). Return decrypted string. Throws **ThemisError** on failure.
 - signed Secure Message
   - `ssign(private_key: bytes, message: bytes) -> bytes` - Sign message with private_key. Return signed Secure Message container as binary string. Throws **ThemisError** on failure.

@@ -4,12 +4,13 @@
 
 The **objc-themis** library provides access to the features and functions of the Themis cryptographic library:
 
-- **[Key generation](#key-pair-generation)**: the creation of public/private key pairs, used in Secure Message and Secure Session.
+- **[Key generation](#keypair-generation)**: the creation of public/private key pairs, used in Secure Message and Secure Session.
 - **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
-- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record based data using symmetric encryption and data authentication. AES GCM / AES CTR containers.
-- **[Secure Session](#secure-session)**: the establishment of a session between two peers, within which data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
+- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record based data through symmetric encryption and data authentication. AES GCM / AES CTR containers.
+- **[Secure Session](#secure-session)**: the establishment of a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
+- **[Secure Comparator](#secure-comparator)**: compare the secret between two parties without leaking anything related to the secret: Zero-Knowledge Proof-based authentication system. Hardened Socialist Millionaire Protocol + ed25519.
 
-You can learn more about the Themis library in [general documentation](https://www.github.com/cossacklabs/themis/wiki)
+You can learn more about the Themis library in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
 
 ## Quickstart
 
@@ -17,13 +18,13 @@ You can learn more about the Themis library in [general documentation](https://w
 
 #### Requirements
 
-In addition to the common set of build tools, Themis currently uses [OpenSSL](https://www.openssl.org) under the hood. It is already included in cocoapods dependencies so you don't have to worry about that!
+In addition to the common set of build tools, Themis currently uses [OpenSSL](https://www.openssl.org) under the hood. It is already included in CocoaPods dependencies so you don't have to worry about that!
 
 #### Installing Themis
 
 Themis for iOS/OSX uses [CocoaPods](https://cocoapods.org/) dependency manager. 
 
-Add to your `.podfile` following lines:
+Add the following lines to your `.podfile`:
 
 ```ruby
 source 'https://github.com/CocoaPods/Specs.git'
@@ -31,7 +32,7 @@ platform :ios, '8.0'
 pod 'themis'
 ```
 
-If you're using CP 1.0+ you may also need to add these to your Podfile:
+If you're using CP 1.0+, you may also need to add these to your Podfile:
 
 ```ruby
 pre_install do |installer|
@@ -42,7 +43,7 @@ end
 
 #### Using Secure Comparator
 
-If you want to enable [Secure Comparator](https://github.com/cossacklabs/themis/wiki/Advanced-features#secure-comparator), please add to your Podfile next:
+If you want to enable [Secure Comparator](https://github.com/cossacklabs/themis/wiki/Advanced-features#secure-comparator), please add the following to your Podfile:
 
 ```ruby
 post_install do |installer_representation|

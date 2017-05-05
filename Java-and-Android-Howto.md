@@ -54,7 +54,7 @@ build/tests/soter_test
 build/tests/themis_test
 ```
 
-and make sure that all the tests are passed with no errors.
+All the tests need to be passed with no errors.
 
 ##### Using Themis in your Java project
 

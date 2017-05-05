@@ -6,10 +6,11 @@ The **gothemis** package provides access to the features and functions of the Th
 
 - **[Key generation](#keypair-generation)**: the creation of public/private key pairs, used in Secure Message and Secure Session.
 - **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
-- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record based data using symmetric encryption and data authentication. AES GCM / AES CTR containers.
-- **[Secure Session](#secure-session)**: the establishment of a session between two peers, within which data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
+- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record based data through symmetric encryption and data authentication. AES GCM / AES CTR containers.
+- **[Secure Session](#secure-session)**: the establishment of a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
+- **[Secure Comparator](#secure-comparator)**: compare the secret between two parties without leaking anything related to the secret: Zero-Knowledge Proof-based authentication system. Hardened Socialist Millionaire Protocol + ed25519.
 
-You can learn more about the Themis library in [general documentation](https://www.github.com/cossacklabs/themis/wiki)
+You can learn more about the Themis library in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
 
 ## Quickstart
 
@@ -17,28 +18,26 @@ You can learn more about the Themis library in [general documentation](https://w
 
 ##### Requirements
 
-**gothemis** is wrapper for **Themis**. You have to install or build Themis before using **gothemis**. Building Themis 
-currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with developer version of the package (so that header files are provided) and common build tools.
+**gothemis** is a wrapper for **Themis**. You have to install or build Themis before using **gothemis**. In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages. 
 
 ##### Installing Themis
 
-Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis)
+Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
 
 ```bash
 git clone https://github.com/cossacklabs/themis.git
 ```
 
-Note that the default installation assumes the use of the standard LibreSSL/OpenSSL library and will install Themis to the standard /usr/lib and /usr/include locations.
+Note that the default installation process assumes the use of the standard LibreSSL/OpenSSL library and will install Themis to the standard /usr/lib and /usr/include locations.
 
-If this is correct, all that is required is to (depending on your rights, sudo might be necessary):
-
+In a typical case, all you need to do is (depending on your rights, sudo might be necessary):
 ```bash
 make install
 ```
 
-If your path is different, please refer to [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
+If your path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
 
-To build/run tests, you can:
+To build/run tests, you can use:
 
 ```bash
 make test
@@ -46,11 +45,11 @@ build/tests/soter_test
 build/tests/themis_test
 ```
 
-and verify that all tests pass with no errors.
+All the tests need to be passed with no errors.
 
 ##### Getting gothemis
 
-Suppose you have proper [GoLang installation](https://golang.org/doc/install) and *$GOPATH* set, to get **gothemis** and use it in your Go project just use *go get*
+If you have proper [GoLang installation](https://golang.org/doc/install) and *$GOPATH* set, just use *go get* to get **gothemis** and use it in your Go project: 
 
 ```bash
     go get github.com/cossacklabs/themis/gothemis/...
@@ -58,15 +57,15 @@ Suppose you have proper [GoLang installation](https://golang.org/doc/install) an
 
 ## Examples
 
-* gothemis test files are simple self-describing easy-to-understand examples of our APIs usage scenarios. Feel free to explore them a bit.
+* gothemis test files are simple self-describing and easy-to-understand examples of our APIs usage scenarios. Feel free to explore them.
 
 ## Using Themis 
 
 #### Keypair generation
 
-Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to key type generated. 
+Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
-You can generate keypairs easily for [secure message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [secure session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) like this:
+You can generate keypairs for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) like this:
 
 ```golang
     import "github.com/cossacklabs/themis/gothemis/keys"
@@ -76,21 +75,24 @@ You can generate keypairs easily for [secure message](https://github.com/cossack
     pub := keyPair.Public
 ```
 
-> WARNING: When you distribute private keys to your users, make sure they are sufficiently protected. You can find guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
+> WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
 #### Secure Message
 
-The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases cases which don't require frequent sequential message exchange and/or in low-bandwidth contexts. This is secure enough to exchange messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
+The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases that don't require frequent sequential message exchange and/or in low-bandwidth contexts. This is secure enough to exchange messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
 
 The Secure Message functions offer two modes of operation:
 
-In **Sign/Verify** mode, the message is signed using the sender's private key and verified by the receiver using the sender's public key. The message is packed in a suitable container and ECDSA is used by default to sign the message (when RSA key is used, RSA+PSS+PKCS#7 digital signature is used)
+In **Sign/Verify** mode, the message is signed using the sender's private key and is verified by the receiver using the sender's public key. The message is packed in a suitable container and ECDSA is used by default to sign the message (when RSA key is used, RSA+PSS+PKCS#7 digital signature is used).
 
-In **Encrypt/Decrypt** mode, message will be encrypted with randomly generated key (in RSA) or key derived by ECDH (in ECDSA), via symmetric algorithm with secure cell in seal mode, keys are 256 bits long.
+In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly generated key (in RSA) or a key derived by ECDH (in ECDSA), via symmetric algorithm with Secure Cell in seal mode (keys are 256 bits long).
 
-Read more about Secure Message cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem)
+The mode is selected by the sender supplying a valid public key of the receiver (encrypt/decrypt) or setting this parameter to NULL, or an empty string to use sign/verify. 
+
+Read more about Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
+
 
 ##### Processing messages
 
@@ -121,11 +123,11 @@ Read more about Secure Message cryptographic internals [here](https://github.com
     verifiedMessage, err := verifier.Verify(signedMessage)
 ```
 
-> NOTE: You may use *encryptor* here to sign/verify messages as well, but not the opposite
+> NOTE: You may use *encryptor* here to sign/verify messages as well, but not vice versa.
 
 #### Secure Cell
 
-The **Secure Сell** functions provide the means to protect arbitrary data contained in stores, such as database records or filesystem files. The functions provide both strong symmetric encryption and data authentication mechanisms.
+The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, such as database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
 
 The general approach is that given:
 - _input_: some source data to protect
@@ -140,20 +142,25 @@ The purpose of the optional "context information" (for example a database row nu
 
 The purpose of the authentication data is to validate that given a correct password (and context) the decrypted data is indeed the same as the original source data.
 
-The authentication data must of course be stored somewhere. The most convenient case is where it can simply be appended to the encrypted data but this is not always possible due to storage architecture of your application. The Secure Cell functions offer variants that address this issue in different ways.
+The purpose of the optional "context information" (i.e. a database row number or file name) is to establish a secure association between this context and the protected data. In short, even when the password is known, if the context is incorrect, then decryption will fail.
 
-The encryption algorithm used (by default) by Secure Cell is AES-256 and the authentication data generated is 16 bytes long. 
+The purpose of the authentication data is to validate that given a correct password (and context), the decrypted data is indeed the same as the original source data.
+
+The authentication data must be stored somewhere. The most convenient way is to simply be appended it to the encrypted data, but this is not always possible due to the storage architecture of your application. The Secure Cell functions offer variants that address this issue in different ways.
+
+The encryption algorithm used by Secure Cell (by default) is AES-256. The generated authentication data is 16 bytes long.
+
 Secure Cell is available in 3 modes: 
 
-- **[Seal mode](#secure-cell-seal-mode)**: most secure and easy to use mode, you're best with it most of the time.
-- **[Token protect mode](#secure-cell-token-protect-mode)**: length-preserving version of Secure Cell, where some additional chunks of data require separate storage.
+- **[Seal mode](#secure-cell-seal-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
+- **[Token protect mode](#secure-cell-token-protect-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
 - **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used carefully.
 
-You can learn more about underlying considerations, limitations and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
+You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
 ##### Using Secure Cell
 
-1. Create `SecureCell` object to protect your data
+1. Create `SecureCell` object to protect your data:
 
 ```golang
     import "github.com/cossacklabs/themis/gothemis/cell"
@@ -168,7 +175,7 @@ You can learn more about underlying considerations, limitations and features [he
 ```golang
     protectedData, additionalData, err := secureCell.Protect(data, context)
 ```
->NOTE: `context` is optional. Depending on the selected mode `additionalData` may be `nil`
+>NOTE: `context` is optional. Depending on the selected mode, `additionalData` may be `nil`
 
 3. Recover your data:
 
@@ -180,22 +187,22 @@ You can learn more about underlying considerations, limitations and features [he
 
 #### Secure Session
 
-Secure Session is a sequence and session dependent, stateful messaging system. It is appropriate for protecting long-lived peer-to-peer message exchange where secure data exchange is bound to a specific session context.
+Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is bound to a specific session context.
 
-Secure Session operates in two stages: **session negotiation** where keys are established and cryptographic material is exchanged to generate ephemeral keys and **data exchange** where messages can be exchanging between peers.
+Secure Session operates in two stages: **session negotiation** where the keys are established and cryptographic material is exchanged to generate ephemeral keys and **data exchange** the where exchanging of messages can be carried out between peers.
 
-To appreciate the full details of this process you may wish to review more detailed description [here](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)
+You can read a more detailed description of the process [here](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem).
 
-In overview, Secure Session takes the following form:
+Put simply, Secure Session takes the following form:
 
-- Both clients and servers, construct a Secure Session object, providing 
+- Both clients and server construct a Secure Session object, providing 
     - an arbitrary identifier, 
-    - a private key and 
-    - a call back function that enables it to acquire the public key of peers with which they may establish communication.
-- A client will generate a "connect request" and by whatever means despatch that to the server.
-- A server will enter a negotiation phase in response to a clients "connect request" 
+    - a private key, and 
+    - a callback function that enables it to acquire the public key of the peers with which they may establish communication.
+- A client will generate a "connect request" and by whatever means it will dispatch that to the server.
+- A server will enter a negotiation phase in response to a client's "connect request" 
 - Clients and servers will exchange messages until a "connection" is established.
-- Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol the designer wishes.
+- Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
 ##### Using Secure Session
 
@@ -228,14 +235,14 @@ In overview, Secure Session takes the following form:
     session, err := session.New(yourId, yourPrivateKey, callbacks)
 ```
 
-3. On client side, initiate secure session negotiation by generating and sending connect request:
+3. On the client side, initiate Secure Session negotiation by generating and sending connection request:
 
 ```golang
     connectRequest, err = session.ConnectRequest();
     // send connectRequest to the server
 ```
 
-4. On both sides begin receiving and parsing incoming data:
+4. Start receiving and parsing incoming data on both sides:
 
 ```golang
     // receive some data and store it in receiveBuffer
@@ -243,13 +250,13 @@ In overview, Secure Session takes the following form:
     // check err
     
     if sendPeer {
-        // receiveBuffer was part of negotiation protocol,
+        // receiveBuffer was part of the negotiation protocol,
         // so data contains the response to this protocol,
-        // which needs to be forwarder to your peer
+        // which needs to be forwarded to your peer.
         
         // just send data to your peer
     } else {
-        // data may be nil on the client once secure session completes negotiation
+        // data may be nil on the client when the Secure Session completes the negotiation
         if data != nil {
             // receiveBuffer contained encrypted data from your peer
             // now data contains decrypted data
@@ -266,4 +273,4 @@ In overview, Secure Session takes the following form:
     // send wrappedData to your peer
 ```
 
->NOTE: [Secure session test](https://github.com/cossacklabs/themis/blob/master/gothemis/session/session_test.go) is an illustrative example on how to use Secure Session. It emulates client and server, each running in a separate goroutine and communicating over go channel.
+>NOTE: [Secure Session test](https://github.com/cossacklabs/themis/blob/master/gothemis/session/session_test.go) is an illustrative example on how to use Secure Session. It emulates client and server, each running in a separate goroutine and communicating over go channel.

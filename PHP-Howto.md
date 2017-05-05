@@ -10,7 +10,7 @@ The **phpthemis** extension provides PHP access to the features and functions of
 - **[Secure Session](#secure-session)**: the establishment of a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
 - **[Secure Comparator](#secure-comparator)**: compare the secret between two parties without leaking anything related to the secret: Zero-Knowledge Proof-based authentication system. Hardened Socialist Millionaire Protocol + ed25519.
 
-You can learn more about the Themis library in our [general documentation].(https://www.github.com/cossacklabs/themis/wiki)
+You can learn more about the Themis library in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
 
 ## Quickstart
 

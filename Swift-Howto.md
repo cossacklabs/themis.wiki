@@ -4,14 +4,15 @@
 
 The **objc-themis** wrapper provides access to the features and functions of the Themis cryptographic library:
 
-- **[Key generation](#key-pair-generation)**: the creation of public/private key pairs, used in Secure Message and Secure Session.
+- **[Key generation](#keypair-generation)**: the creation of public/private key pairs, used in Secure Message and Secure Session.
 - **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
-- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record based data using symmetric encryption and data authentication. AES GCM / AES CTR containers.
-- **[Secure Session](#secure-session)**: the establishment of a session between two peers, within which data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
+- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record based data through symmetric encryption and data authentication. AES GCM / AES CTR containers.
+- **[Secure Session](#secure-session)**: the establishment of a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
+- **[Secure Comparator](#secure-comparator)**: compare the secret between two parties without leaking anything related to the secret: Zero-Knowledge Proof-based authentication system. Hardened Socialist Millionaire Protocol + ed25519.
 
-You can learn more about the Themis library in [general documentation](https://www.github.com/cossacklabs/themis/wiki).
+You can learn more about the Themis library in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
 
-Now it's easy to use it in Swift!
+Now using Themis in Swift is easy!
 
 
 ## Quickstart
@@ -20,13 +21,13 @@ Now it's easy to use it in Swift!
 
 #### Requirements
 
-In addition to the common set of build tools, Themis currently uses [OpenSSL](https://www.openssl.org) under the hood. It is already included in cocoapods dependencies so you don't have to worry about that!
+In addition to the common set of build tools, Themis currently uses [OpenSSL](https://www.openssl.org) under the hood. It is already included in Cocoapods' dependencies so you don't have to worry about that!
 
 #### Installing Themis
 
 Themis for iOS/OSX uses [CocoaPods](https://cocoapods.org/) dependency manager. 
 
-Add to your `.podfile` following lines:
+Add the following lines to your `.podfile`:
 
 ```ruby
 source 'https://github.com/CocoaPods/Specs.git'
@@ -34,7 +35,7 @@ platform :ios, '8.0'
 pod 'themis'
 ```
 
-If you're using CP 1.0+ you may also need to add these to your Podfile:
+If you're using CP 1.0+, you may also need to add these to your Podfile:
 
 ```ruby
 pre_install do |installer|
@@ -45,7 +46,7 @@ end
 
 #### Using Secure Comparator
 
-If you want to enable [Secure Comparator](https://github.com/cossacklabs/themis/wiki/Advanced-features#secure-comparator), please add to your Podfile next:
+If you want to enable [Secure Comparator](https://github.com/cossacklabs/themis/wiki/Advanced-features#secure-comparator), please add the following to your Podfile:
 
 ```ruby
 post_install do |installer_representation|
@@ -58,7 +59,7 @@ post_install do |installer_representation|
 end
 ```
 
-.. and add to Bridging Header file:
+And add this to the Bridging Header file:
 
 ```objc
 #define SECURE_COMPARATOR_ENABLED
@@ -67,22 +68,22 @@ end
 
 ## Examples
 
-* Really lots of code samples for Themis objects available in [docs/examples/swift](https://github.com/cossacklabs/themis/tree/master/docs/examples/swift) folder.
+* Tons of code samples for Themis objects are available in the [docs/examples/swift](https://github.com/cossacklabs/themis/tree/master/docs/examples/swift) folder.
 
-..More Swift examples are coming soon :)
+And more Swift examples are on the way and coming soon!
 
 
 ## Using Themis
 
 #### Bridging Header
 
-Please add `#import <objcthemis/objcthemis.h>` into your project's bridging headers (looks like `ProjectName-Bridging-Header.h`). Now you can use Themis from any Swift file! ([How to create bridging header file?](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/BuildingCocoaApps/MixandMatch.html))
+Please add `#import <objcthemis/objcthemis.h>` into your project's Bridging Headers (something that looks like `ProjectName-Bridging-Header.h`). Now you can use Themis from any Swift file! ([How to create a Bridging Header file?](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/BuildingCocoaApps/MixandMatch.html))
 
-#### Key Pair Generation
+#### Keypair Generation
 
-Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to key type generated. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
+Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
-To generate a pair of keys, `objcthemis` has class `TSKeyGen`. Method `init` has one parameter - type of algorithm (Elliptic Curve (EC) or RSA algorithms).
+To generate a pair of keys, `objcthemis` has a class `TSKeyGen`. Method `init` has one parameter - the algorithm type (Elliptic Curve (EC) or RSA algorithms).
 
 ```swift
 /*EC or RSA can be used*/
@@ -94,21 +95,23 @@ let privateKeyRSA: NSData = keyGeneratorRSA.privateKey
 let publicKeyRSA: NSData = keyGeneratorRSA.publicKey
 ```
 
-> WARNING: When you distribute private keys to your users, make sure they are sufficiently protected. You can find guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
+> WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
 #### Secure Message
 
-The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases cases which don't require frequent sequential message exchange and/or in low-bandwidth contexts. This is secure enough to exchange messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
+The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases that don't require frequent sequential message exchange and/or in low-bandwidth contexts. This is secure enough to exchange messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
 
 The Secure Message functions offer two modes of operation:
 
-In **Sign/Verify** mode, the message is signed using the sender's private key and verified by the receiver using the sender's public key. The message is packed in a suitable container and ECDSA is used by default to sign the message (when RSA key is used, RSA+PSS+PKCS8 digital signature is used)
+In **Sign/Verify** mode, the message is signed using the sender's private key and is verified by the receiver using the sender's public key. The message is packed in a suitable container and ECDSA is used by default to sign the message (when RSA key is used, RSA+PSS+PKCS#7 digital signature is used).
 
-In **Encrypt/Decrypt** mode, message will be encrypted with randomly generated key (in RSA) or key derived by ECDH (in ECDSA), via symmetric algorithm with secure cell in seal mode, keys are 256 bits long.
+In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly generated key (in RSA) or a key derived by ECDH (in ECDSA), via symmetric algorithm with Secure Cell in seal mode (keys are 256 bits long).
 
-The mode is selected by the sender supplying a valid public key of the receiver (encrypt/decrypt) or setting this parameter to NULL or an empty string to use sign/verify. 
+The mode is selected by the sender supplying a valid public key of the receiver (encrypt/decrypt) or setting this parameter to NULL, or an empty string to use sign/verify. 
+
+Read more about Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem). 
 
 ##### Encryption
 
@@ -128,7 +131,7 @@ guard let serverPublicKey: NSData = NSData(base64EncodedString: serverPublicKeyS
 }   
 ```
 
-Initialize encrypter: 
+Initialise encrypter: 
 
 ```swift
 let encrypter: TSMessage = TSMessage.init(inEncryptModeWithPrivateKey: clientPrivateKey,
@@ -151,7 +154,7 @@ do {
 }
 ```
 
-Result (the encryption result on same data chunk is different every time and can't be used as test):
+Result (the encryption result for the same data chunk is different every time and can't be used as a test):
 
 ```swift
 $ <20270426 53000000 00010140 0c000000 10000000 1f000000 ad443c21 d6d7df98 a101e48b b3757b04 c5710e04 5720b3c2 fe674f54 73e10ad4 ee722d3e 42244b6d c5099ac4 89dfda90 75fae62a aa733872 c8180d>
@@ -175,7 +178,7 @@ guard let serverPublicKey: NSData = NSData(base64EncodedString: serverPublicKeyS
 } 
 ```
 
-Initialize decrypter:
+Initialise decrypter:
 
 ```swift
 let decrypter: TSMessage = TSMessage.init(inEncryptModeWithPrivateKey: serverPrivateKey,
@@ -204,7 +207,7 @@ $ - Knock, knock.\n- Who’s there?\n*very long pause...*\n- Java.!
 
 ##### Sign / verify 
 
-The only code difference from encrypt/decrypt mode is the initializer methods.
+The only code difference from encrypt/decrypt modes is the initializer methods.
 
 ```swift
 let encrypter: TSMessage = TSMessage.init(inSignVerifyModeWithPrivateKey: clientPrivateKey,
@@ -216,32 +219,32 @@ let decrypter: TSMessage = TSMessage.init(inSignVerifyModeWithPrivateKey: server
 
 #### Secure Cell 
 
-The **Secure Сell** functions provide the means to protect arbitrary data contained in stores, such as database records or filesystem files. The functions provide both strong symmetric encryption and data authentication mechanisms.
+The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, such as database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
 
 The general approach is that given:
 - _input_: some source data to protect
 - _key_: a password
 - _context_: plus an optional "context information"
 
-Secure cell functions will produce:
+Secure Cell functions will produce:
 - _cell_: the encrypted data
 - _authentication tag_: some authentication data
 
-The purpose of the optional "context information" (for example a database row number or file name) is to establish a secure association between this context and the protected data. In short, even if the password is known, if the context is incorrect, then decryption will fail.
+The purpose of the optional "context information" (i.e. a database row number or file name) is to establish a secure association between this context and the protected data. In short, even when the password is known, if the context is incorrect, then decryption will fail.
 
-The purpose of the authentication data is to validate that given a correct password (and context) the decrypted data is indeed the same as the original source data.
+The purpose of the authentication data is to validate that given a correct password (and context), the decrypted data is indeed the same as the original source data.
 
-The authentication data must of course be stored somewhere. The most convenient case is where it can simply be appended to the encrypted data but this is not always possible due to storage architecture of your application. The Secure Cell functions offer variants that address this issue in different ways.
+The authentication data must be stored somewhere. The most convenient way is to simply be appended it to the encrypted data, but this is not always possible due to the storage architecture of your application. The Secure Cell functions offer variants that address this issue in different ways.
 
-The encryption algorithm used (by default) by Secure Cell is AES-256 and the authentication data generated is 16 bytes long. 
+The encryption algorithm used by Secure Cell (by default) is AES-256. The generated authentication data is 16 bytes long. 
 
 Secure Cell is available in 3 modes: 
 
-- **[Seal mode](#secure-cell-seal-mode)**: most secure and easy to use mode, you're best with it most of the time.
-- **[Token protect mode](#secure-cell-token-protect-mode)**: length-preserving version of Secure Cell, where some additional chunks of data require separate storage.
+- **[Seal mode](#secure-cell-seal-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
+- **[Token protect mode](#secure-cell-token-protect-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
 - **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used carefully.
 
-You can learn more about underlying considerations, limitations and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
+You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
 ##### Initializing Secure Cell
 
@@ -254,7 +257,7 @@ let masterKeyData: NSData = NSData(base64EncodedString: masterKeyString, options
 
 ##### Secure Cell Seal Mode
 
-Initialize encrypter/decrypter:
+Initialise encrypter/decrypter:
 
 ```swift
 guard let cellSeal: TSCellSeal = TSCellSeal(key: masterKeyData) else {
@@ -271,7 +274,7 @@ let context: String = "For great justice"
 
 var encryptedMessage: NSData = NSData()
 do {
-    // context is optional parameter and may be ignored
+    // context is an optional parameter and it may be ignored
     encryptedMessage = try cellSeal.wrapData(message.dataUsingEncoding(NSUTF8StringEncoding),
                                              context: context.dataUsingEncoding(NSUTF8StringEncoding))
     print("decryptedMessagez = \(encryptedMessage)")
@@ -301,7 +304,7 @@ do {
 
 ##### Secure Cell Token-protect Mode
 
-Initialize encrypter/decrypter
+Initialise encrypter/decrypter
 
 ```swift
 guard let cellToken: TSCellToken = TSCellToken(key: masterKeyData) else {
@@ -318,7 +321,7 @@ let context: String = "I'm a dog"
 
 var encryptedMessage: TSCellTokenEncryptedData = TSCellTokenEncryptedData()
 do {
-    // context is optional parameter and may be ignored
+    // context is an optional parameter and may be ignored
     encryptedMessage = try cellToken.wrapData(message.dataUsingEncoding(NSUTF8StringEncoding),
                                               context: context.dataUsingEncoding(NSUTF8StringEncoding))
     print("encryptedMessage.cipher = \(encryptedMessage.cipherText)")
@@ -348,7 +351,7 @@ do {
 
 ##### Secure Cell Context-Imprint Mode
 
-Initialize encrypter/decrypter
+Initialise encrypter/decrypter
 
 ```swift
 guard let contextImprint: TSCellContextImprint = TSCellContextImprint(key: masterKeyData) else {
@@ -365,7 +368,7 @@ let context: String = "Microwave"
 
 var encryptedMessage: NSData = NSData()
 do {
-    // context is NOT optional parameter here
+    // context is NOT an optional parameter here
     encryptedMessage = try contextImprint.wrapData(message.dataUsingEncoding(NSUTF8StringEncoding),
                                                    context: context.dataUsingEncoding(NSUTF8StringEncoding))
     print("encryptedMessage = \(encryptedMessage)")
@@ -395,37 +398,36 @@ do {
 
 #### Secure Session
 
-Secure Session is a sequence and session dependent, stateful messaging system. It is appropriate for protecting long-lived peer-to-peer message exchange where secure data exchange is bound to a specific session context.
+Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is bound to a specific session context.
 
-Secure Session operates in two stages: **session negotiation** where keys are established and cryptographic material is exchanged to generate ephemeral keys and **data exchange** where messages can be exchanging between peers.
+Secure Session operates in two stages: **session negotiation** where the keys are established and cryptographic material is exchanged to generate ephemeral keys and **data exchange** the where exchanging of messages can be carried out between peers.
 
-To appreciate the full details of this process you may wish to review more detailed description [here](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)
+You can read a more detailed description of the process [here](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem).
 
-In overview, Secure Session takes the following form:
+Put simply, Secure Session takes the following form:
 
-- Both clients and servers, construct a Secure Session object, providing 
+- Both clients and server construct a Secure Session object, providing 
     - an arbitrary identifier, 
-    - a private key and 
-    - a call back function that enables it to acquire the public key of peers with which they may establish communication.
-- A client will generate a "connect request" and by whatever means despatch that to the server.
-- A server will enter a negotiation phase in response to a clients "connect request" 
+    - a private key, and 
+    - a callback function that enables it to acquire the public key of the peers with which they may establish communication.
+- A client will generate a "connect request" and by whatever means it will dispatch that to the server.
+- A server will enter a negotiation phase in response to a client's "connect request" 
 - Clients and servers will exchange messages until a "connection" is established.
-- Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol the designer wishes.
+- Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
 ##### Secure Session workflow
 
-Secure Session can be used in two ways:
+Secure Session can be used in two ways: 
+ - send/receive - when communication flow is fully controlled by secure session object.
+ - wrap/unwrap  - when communication is controlled by the user.
 
-- send/receive - when communication flow is fully controlled by secure session object
-- wrap/unwrap - when communication controlled by user
+Secure Session has two parties that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication. 
 
-Secure Session has two parties - called client and server for simplicity, but they could more precisely be called initiator and acceptor - they only differ in who starts the communication.
-
-Secure Session relies on user passing a number of callback functions to send/receive messages, retrieve keys from local storage (see more at [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
+Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
 
 ##### Generate keys
 
-Generate client public and private key. Public key should be send to the server, private key is used to initialize Session.
+Generate client public and private key. Public key should be sent to the server, private key is used to initialise Session.
 
 ```swift
 guard let keyGeneratorEC: TSKeyGen = TSKeyGen(algorithm: .EC) else {
@@ -436,9 +438,9 @@ let clientPrivateKey: NSData = keyGeneratorEC.privateKey
 let clientPublicKey: NSData = keyGeneratorEC.publicKey
 ```
 
-##### Initialize Secure Session
+##### Initialise Secure Session
 
-ClientId can be obtained from server or generated by client. You play with [Themis Interactive Simulator](https://themis.cossacklabs.com/interactive-simulator/setup/) to get keys and simulate whole client-server communication.  
+ClientId can be obtained from the server or is generated by the client. You can play with [Themis Interactive Simulator](https://themis.cossacklabs.com/interactive-simulator/setup/) to get the keys and simulate whole client-server communication.  
 
 ```swift
 guard let clientId: NSData = kClientIdString.dataUsingEncoding(NSUTF8StringEncoding)) else {
@@ -453,7 +455,7 @@ self.session = TSSession(userId: clientId, privateKey: clientPrivateKey, callbac
 
 ##### Transport callback
 
-Implement transport callback to return server's public key. Transport layer returns server public key only for requests pointed on serverId.
+Implement transport callback to return server's public key. Transport layer only returns server public key for requests pointed on serverId.
 
 ```swift
 final class Transport: TSSessionTransportInterface {
@@ -523,4 +525,4 @@ do {
 }
 ```
 
-The end. See the full example available in [docs/examples/Themis-server/swift](https://github.com/cossacklabs/themis/tree/master/docs/examples/Themis-server/swift)
+This is it. See the full example available in [docs/examples/Themis-server/swift](https://github.com/cossacklabs/themis/tree/master/docs/examples/Themis-server/swift)

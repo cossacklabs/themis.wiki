@@ -155,7 +155,7 @@ _Description_:
 
 ##### Example
 
-Initialize encrypter:
+Initialise encrypter:
 
 ```python
 from pythemis.skeygen import KEY_PAIR_TYPE, GenerateKeyPair
@@ -384,7 +384,7 @@ Description:
 ##### Secure Session Workflow
 
 Secure Session can be used in two ways: 
- - send/receive - when communication flow is fully controlled by secure session object.
+ - send/receive - when communication flow is fully controlled by the Secure Session object.
  - wrap/unwrap  - when communication is controlled by the user.
 
 Secure Session has two parties that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication. 

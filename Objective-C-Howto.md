@@ -65,20 +65,20 @@ end
 
 ## Examples
 
-* Really lots of code samples for Themis objects available in [docs/examples/objc](https://github.com/cossacklabs/themis/tree/master/docs/examples/objc) folder.
+* Tons of code samples for Themis objects are available in [docs/examples/objc](https://github.com/cossacklabs/themis/tree/master/docs/examples/objc) folder.
 
-* [Building encrypted chat service with Themis and mobile websocket example](https://www.cossacklabs.com/building-secure-chat), which outlines stages necessary to build encrypted chat service around Ruby websocket server, with clients in iOS and Android. [Github repository](https://github.com/cossacklabs/mobile-websocket-example) with code for the post. It covers Secure Session / Secure Cell usage.
+* [Building encrypted chat service with Themis and mobile websocket example](https://www.cossacklabs.com/building-secure-chat), which outlines stages necessary for building an encrypted chat service around a Ruby websocket server, with clients in iOS and Android. [Github repository](https://github.com/cossacklabs/mobile-websocket-example) with code for the post. It covers Secure Session / Secure Cell usage.
 
-* [Secure client-server communication example](https://www.cossacklabs.com/02-usability-testing.html), which goes a bit into how to use Secure Message for iOS and Python. Go directly into [corresponding github repository](https://github.com/cossacklabs/themis-ux-testing) to play with code. 
+* [Secure client-server communication example](https://www.cossacklabs.com/02-usability-testing.html), which goes a bit into how to use Secure Message for iOS and Python. Go directly into [corresponding GitHub repository](https://github.com/cossacklabs/themis-ux-testing) to play with the code. 
 
 
 ## Using Themis
 
-#### Key Pair Generation
+#### Keypair generation
 
-Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to key type generated. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
+Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
-To generate a pair of keys, `objcthemis` has class `TSKeyGen`. Method `init` has one parameter - type of algorithm (Elliptic Curve (EC) or RSA algorithms).
+To generate a pair of keys, `objcthemis` has a class `TSKeyGen`. Method `init` has one parameter - the algorithm type (Elliptic Curve (EC) or RSA algorithms).
 
 ```objc
 #import <objcthemis/skeygen.h>
@@ -94,21 +94,23 @@ NSData * privateKey = keygenRSA.privateKey;
 NSData * publicKey = keygenRSA.publicKey;
 ```
 
-> WARNING: When you distribute private keys to your users, make sure they are sufficiently protected. You can find guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
+> WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
 #### Secure Message
 
-The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases cases which don't require frequent sequential message exchange and/or in low-bandwidth contexts. This is secure enough to exchange messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
+The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases that don't require frequent sequential message exchange and/or in low-bandwidth contexts. This is secure enough to exchange messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
 
 The Secure Message functions offer two modes of operation:
 
-In **Sign/Verify** mode, the message is signed using the sender's private key and verified by the receiver using the sender's public key. The message is packed in a suitable container and ECDSA is used by default to sign the message (when RSA key is used, RSA+PSS+PKCS8 digital signature is used)
+In **Sign/Verify** mode, the message is signed using the sender's private key and is verified by the receiver using the sender's public key. The message is packed in a suitable container and ECDSA is used by default to sign the message (when RSA key is used, RSA+PSS+PKCS#7 digital signature is used).
 
-In **Encrypt/Decrypt** mode, message will be encrypted with randomly generated key (in RSA) or key derived by ECDH (in ECDSA), via symmetric algorithm with secure cell in seal mode, keys are 256 bits long.
+In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly generated key (in RSA) or a key derived by ECDH (in ECDSA), via symmetric algorithm with Secure Cell in seal mode (keys are 256 bits long).
 
-The mode is selected by the sender supplying a valid public key of the receiver (encrypt/decrypt) or setting this parameter to NULL or an empty string to use sign/verify. 
+The mode is selected by the sender supplying a valid public key of the receiver (encrypt/decrypt) or setting this parameter to NULL, or an empty string to use sign/verify. 
+
+Read more about Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem). 
 
 ##### Encryption
 
@@ -126,7 +128,7 @@ NSData * clientPrivateKey = [[NSData alloc] initWithBase64EncodedString:clientPr
                                                                 options:NSDataBase64DecodingIgnoreUnknownCharacters];    
 ```
 
-Initialize encrypter: 
+Initialise encrypter: 
 
 ```objc
 #import <objcthemis/smessage.h>
@@ -150,7 +152,7 @@ if (themisError) {
 NSLog(@"%@", encryptedMessage);
 ```
 
-Result (the encryption result on same data chunk is different every time and can't be used as test):
+Result (the encryption result on the same data chunk is different every time and can't be used as a test):
 
 ```obj
 $ <20270426 53000000 00010140 0c000000 10000000 1f000000 ad443c21 d6d7df98 a101e48b b3757b04 c5710e04 5720b3c2 fe674f54 73e10ad4 ee722d3e 42244b6d c5099ac4 89dfda90 75fae62a aa733872 c8180d>
@@ -171,7 +173,7 @@ NSData * clientPublicKey = [[NSData alloc] initWithBase64EncodedString:clientPub
                                                                options:NSDataBase64DecodingIgnoreUnknownCharacters];
 ```
 
-Initialize decrypter:
+Initialise decrypter:
 
 ```objc
 #import "smessage.h"
@@ -216,36 +218,36 @@ TSMessage * decrypter = [[TSMessage alloc] initInSignVerifyModeWithPrivateKey:se
 
 #### Secure Cell 
 
-The **Secure Сell** functions provide the means to protect arbitrary data contained in stores, such as database records or filesystem files. The functions provide both strong symmetric encryption and data authentication mechanisms.
+The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, such as database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
 
 The general approach is that given:
 - _input_: some source data to protect
 - _key_: a password
 - _context_: plus an optional "context information"
 
-Secure cell functions will produce:
+Secure Cell functions will produce:
 - _cell_: the encrypted data
 - _authentication tag_: some authentication data
 
-The purpose of the optional "context information" (for example a database row number or file name) is to establish a secure association between this context and the protected data. In short, even if the password is known, if the context is incorrect, then decryption will fail.
+The purpose of the optional "context information" (i.e. a database row number or file name) is to establish a secure association between this context and the protected data. In short, even when the password is known, if the context is incorrect, then decryption will fail.
 
-The purpose of the authentication data is to validate that given a correct password (and context) the decrypted data is indeed the same as the original source data.
+The purpose of the authentication data is to validate that given a correct password (and context), the decrypted data is indeed the same as the original source data.
 
-The authentication data must of course be stored somewhere. The most convenient case is where it can simply be appended to the encrypted data but this is not always possible due to storage architecture of your application. The Secure Cell functions offer variants that address this issue in different ways.
+The authentication data must be stored somewhere. The most convenient way is to simply be appended it to the encrypted data, but this is not always possible due to the storage architecture of your application. The Secure Cell functions offer variants that address this issue in different ways.
 
-The encryption algorithm used (by default) by Secure Cell is AES-256 and the authentication data generated is 16 bytes long. 
+The encryption algorithm used by Secure Cell (by default) is AES-256. The generated authentication data is 16 bytes long.
 
 Secure Cell is available in 3 modes: 
 
-- **[Seal mode](#secure-cell-seal-mode)**: most secure and easy to use mode, you're best with it most of the time.
-- **[Token protect mode](#secure-cell-token-protect-mode)**: length-preserving version of Secure Cell, where some additional chunks of data require separate storage.
+- **[Seal mode](#secure-cell-seal-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
+- **[Token protect mode](#secure-cell-token-protect-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
 - **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used carefully.
 
-You can learn more about underlying considerations, limitations and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
+You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
-##### Initializing Secure Cell
+##### Initialising Secure Cell
 
-To initialize secure cell object, use master key in NSData format:
+To initialise a Secure Cell object, use the master key in NSData format:
 
 ```objc
 NSString * masterKeyString = @"UkVDMgAAAC13PCVZAKOczZXUpvkhsC+xvwWnv3CLmlG0Wzy8ZBMnT+2yx/dg";
@@ -255,7 +257,7 @@ NSData * masterKeyData = [[NSData alloc] initWithBase64EncodedString:masterKeySt
 
 ##### Secure Cell Seal Mode
 
-Initialize encrypter/decrypter:
+Initialise encrypter/decrypter:
 
 ```objc
 #import <objcthemis/scell_seal.h>
@@ -270,7 +272,7 @@ NSString * message = @"All your base are belong to us!";
 NSString * context = @"For great justice";
 NSError * themisError;
 
-// context is optional parameter and may be ignored
+// context is an optional parameter and may be ignored
 NSData * encryptedMessage = [cellSeal wrapData:[message dataUsingEncoding:NSUTF8StringEncoding]
                                        context:[context dataUsingEncoding:NSUTF8StringEncoding]
                                          error:&themisError];
@@ -303,7 +305,7 @@ NSLog(@"%s resultString = %@", sel_getName(_cmd), resultString);
 
 ##### Secure Cell Token-protect Mode
 
-Initialize encrypter/decrypter
+Initialise encrypter/decrypter
 
 ```objc
 #import <objcthemis/scell_token.h>
@@ -318,7 +320,7 @@ NSString * message = @"Roses are grey. Violets are grey.";
 NSString * context = @"I'm a dog";
 NSError * themisError;
 
-// context is optional parameter and may be ignored
+// context is an optional parameter and may be ignored
 TSCellTokenEncryptedData * encryptedMessage = [cellToken wrapData:[message dataUsingEncoding:NSUTF8StringEncoding]
                                                           context:[context dataUsingEncoding:NSUTF8StringEncoding]
                                                             error:&themisError];
@@ -349,7 +351,7 @@ NSLog(@"%s resultString = %@", sel_getName(_cmd), resultString);
 
 ##### Secure Cell Context-Imprint Mode
 
-Initialize encrypter/decrypter
+Initialise encrypter/decrypter
 
 ```objc
 #import <objcthemis/scell_context_imprint.h> 
@@ -364,7 +366,7 @@ NSString * message = @"Roses are red. My name is Dave. This poem have no sense";
 NSString * context = @"Microwave";
 NSError * themisError;
 
-// context is not optional parameter here
+// context is NOT an optional parameter here
 NSData * encryptedMessage = [contextImprint wrapData:[message dataUsingEncoding:NSUTF8StringEncoding]
                                              context:[context dataUsingEncoding:NSUTF8StringEncoding]
                                                error:&themisError];
@@ -381,7 +383,7 @@ Decrypt
 NSString * context = @"Microwave";
 NSError * themisError;
 
-// context is not optional parameter here
+// context is NOT an optional parameter here
 NSData * decryptedMessage = [contextImprint unwrapData:encryptedMessage
                                                context:[context dataUsingEncoding:NSUTF8StringEncoding]
                                                  error:&themisError];
@@ -396,37 +398,36 @@ NSLog(@"%s resultString = %@", sel_getName(_cmd), resultString);
 
 #### Secure Session
 
-Secure Session is a sequence and session dependent, stateful messaging system. It is appropriate for protecting long-lived peer-to-peer message exchange where secure data exchange is bound to a specific session context.
+Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is bound to a specific session context.
 
-Secure Session operates in two stages: **session negotiation** where keys are established and cryptographic material is exchanged to generate ephemeral keys and **data exchange** where messages can be exchanging between peers.
+Secure Session operates in two stages: **session negotiation** where the keys are established and cryptographic material is exchanged to generate ephemeral keys and **data exchange** the where exchanging of messages can be carried out between peers.
 
-To appreciate the full details of this process you may wish to review more detailed description [here](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)
+You can read a more detailed description of the process [here](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem).
 
-In overview, Secure Session takes the following form:
+Put simply, Secure Session takes the following form:
 
-- Both clients and servers, construct a Secure Session object, providing 
+- Both clients and server construct a Secure Session object, providing 
     - an arbitrary identifier, 
-    - a private key and 
-    - a call back function that enables it to acquire the public key of peers with which they may establish communication.
-- A client will generate a "connect request" and by whatever means despatch that to the server.
-- A server will enter a negotiation phase in response to a clients "connect request" 
+    - a private key, and 
+    - a callback function that enables it to acquire the public key of the peers with which they may establish communication.
+- A client will generate a "connect request" and by whatever means it will dispatch that to the server.
+- A server will enter a negotiation phase in response to a client's "connect request" 
 - Clients and servers will exchange messages until a "connection" is established.
-- Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol the designer wishes.
+- Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
 ##### Secure Session workflow
 
-Secure Session can be used in two ways:
+Secure Session can be used in two ways: 
+ - send/receive - when communication flow is fully controlled by the Secure Session object.
+ - wrap/unwrap  - when communication is controlled by the user.
 
-- send/recieve - when communication flow is fully controled by secure session object
-- wrap/unwrap - when communication controled by user
+Secure Session has two parties that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication. 
 
-Secure Session has two parties - called client and server for simplicity, but they could more precisely be called initiator and acceptor - they only differ in who starts the communication.
-
-Secure Session relies on user passing a number of callback functions to send/receive messages, retrieve keys from local storage (see more at [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
+Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
 
 ##### Generate keys
 
-Generate client public and private key. Public key should be send to the server, private key is used to initialize Session.
+Generate client public and private key. Public key should be sent to the server, and private key is used to initialize Session.
 
 ```objc
 TSKeyGen * keygenEC = [[TSKeyGen alloc] initWithAlgorithm:TSKeyGenAsymmetricAlgorithmEC];
@@ -434,9 +435,9 @@ NSData * privateKey = keygenEC.privateKey;
 NSData * publicKey = keygenEC.publicKey;
 ```
 
-##### Initialize Secure Session
+##### Initialise Secure Session
 
-UserId can be obtained from server or generated by client.
+UserId can be obtained from the server or generated by the client.
 
 ```objc
 NSString * userId = [UIDevice currentDevice].name;
@@ -448,7 +449,7 @@ self.session = [[TSSession alloc] initWithUserId:[userId dataUsingEncoding:NSUTF
 
 ##### Transport callback
 
-Implement transport callback to return server's public key.
+Implement transport callback to return the server's public key.
 
 ```objc
 NSString * const kServerKey = @"VUVDMgAAAC11WDPUAhLfH+nqSBHh+XGOJBHL/cCjbtasiLZEwpokhO5QTD6g";
@@ -489,5 +490,4 @@ NSData * receivedData = [[NSData alloc] initWithBase64EncodedString:message
                                                             options:NSDataBase64DecodingIgnoreUnknownCharacters];
 NSData * unwrappedMessage = [self.session unwrapData:receivedData error:&error];
 ```
-
-The end.
+That's it!

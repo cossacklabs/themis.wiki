@@ -395,7 +395,7 @@ Secure Session relies on the user's passing a number of callback functions to se
 
 ##### Send/Receive 
 
-Initialize callbacks class
+Initialise callbacks class
 
 ```python
 class CustomTransport(object):
@@ -442,7 +442,7 @@ message = ssession.receive()
 
 ###### Secure Session server
 
-First, initialize session:
+First, initialise session:
 
 ```python
 session = SSession(b'some server id', server_private_key, CustomTransport())

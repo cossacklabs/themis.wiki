@@ -129,7 +129,7 @@ def Sverify(public_key, message);
 
 Description:
 - `Smessage` - encrypted secure message
-  - `initialise(private_key, peer_public_key)` - initialize encrypted Secure Message object with _private_key_ and _peer_public_key_. Raises ThemisError on failure.
+  - `initialize(private_key, peer_public_key)` - initialise encrypted Secure Message object with _private_key_ and _peer_public_key_. Raises ThemisError on failure.
   - `wrap(message)` - wrap _message_. Return encrypted secure message container as binary string. Raises ThemisError on failure.
   - `unwrap(message)` - unwrap _message_. Return decrypted message. Raises ThemisError on failure.
 - signed secure message
@@ -140,7 +140,7 @@ Description:
 
 For a detailed explanation of Secure Message, see [Secure Message description](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
 
-Initialize encrypter:
+Initialise encrypter:
 
 ```ruby
 smessage = Themis::Smessage.new(private_key, peer_public_key)
@@ -211,7 +211,7 @@ You can learn more about the underlying considerations, limitations, and feature
 
 ```ruby
 class SCell
-   def initialise(key, mode)
+   def initialize(key, mode)
    def encrypt(message, context=nil)
    def decrypt(message, context=nil)
 end
@@ -219,7 +219,7 @@ end
 
 Description:
 
-- `initialize(key, mode)` - initialize Secure Cell object with _key_ and _mode_. _mode_ can be:
+- `initialize(key, mode)` - initialise Secure Cell object with _key_ and _mode_. _mode_ can be:
   - `FULL_MODE` - for Seal mode
   - `AUTO_SPLIT_MODE` - for Token-protect mode
   - `USER_SPLIT_MODE` - for Context-imprint mode
@@ -230,7 +230,7 @@ Description:
 
 ###### Secure Cell Seal Mode
 
-Initialize encrypter/decrypter
+Initialise encrypter/decrypter
 
 ```ruby
 scell_full = Themis::Scell.new(key, Themis::Scell::SEAL_MODE)
@@ -250,7 +250,7 @@ decrypted_message = scell_full.decrypt(encrypted_message, context)
 
 ###### Secure Cell Token-protect Mode
 
-Initialize encrypter/decrypter
+Initialise encrypter/decrypter
 
 ```ruby
 scell_auto_split = Themis::Scell.new(key, Themis::Scell::TOKEN_PROTECT_MODE)
@@ -270,7 +270,7 @@ decrypted_message = scell_auto_split.decrypt([encrypted_message, additional_auth
 
 ###### Secure Cell Context-Imprint Mode
 
-Initialize encrypter/decrypter
+Initialise encrypter/decrypter
 
 ```ruby
 scell_user_split = Themis::Scell.new(key, Themis::Scell::CONTEXT_IMPRINT_MODE)
@@ -319,7 +319,7 @@ class Ssession
 end
 ```
 Description:
-- `initialise(id, private_key, transport)` - initialize Secure Session object with _id_, _private_key_ and a _transport_ - refference to callback object with interface:
+- `initialize(id, private_key, transport)` - initialise Secure Session object with _id_, _private_key_ and a _transport_ - refference to callback object with interface:
 ```ruby
 class transport < Themis::Callbacks
   def get_pub_key_by_id(id) #return public key string assosiated with id
@@ -329,7 +329,7 @@ end
 ```
 Raises ThemisError on failure.
 
-- `connect_request()` - Return connection initialization message;  Raises ThemisError on failure.
+- `connect_request()` - Return connection initialisation message;  Raises ThemisError on failure.
 - `connect()` - Create connection initialisation message and send it to peer.  Raises ThemisError on failure.
 - `wrap(message)` - return ready for sending encrypted message.  Raises ThemisError on failure.
 - `unwrap(message)` - return pair with unwrapped message status and unwrapped message. If unwrapped message status is equal to Themis::SEND_AS_IS unwrapped message must be sent to the peer without any corrections. In other case unwrapped message is a plain message received from the peer.  Raises ThemisError on failure. 
@@ -348,12 +348,12 @@ Secure Session relies on the user's passing a number of callback functions to se
 
 ##### Wrap/Unwrap 
 
-Initialize callbacks class:
+Initialise callbacks class:
 
 ```ruby
 class Callbacks_for_themis < Themis::Callbacks
    def get_pub_key_by_id(id)
-       # retrieve public_key for id from trusted storafe (file, db etc.)
+       # retrieve public_key for id from trusted storage (file, db, etc.)
         return public_key
    end
 end
@@ -394,7 +394,7 @@ message = session.unwrap(encrypted_message)
 
 ###### Secure Session server
 
-First, initialize everything.
+First, initialise everything.
 
 ```ruby
 @callbacks = Callbacks_for_themis.new

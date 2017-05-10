@@ -86,7 +86,7 @@ To generate a pair of keys, `objcthemis` has a class `TSKeyGen`. Method `init` h
 TSKeyGen * keygenRSA = [[TSKeyGen alloc] initWithAlgorithm:TSKeyGenAsymmetricAlgorithmRSA];
 
 if (!keygenRSA) {
-    NSLog(@"%s Error occured while initializing object keygenRSA", sel_getName(_cmd));
+    NSLog(@"%s Error occured while initialising object keygenRSA", sel_getName(_cmd));
     return;
 }
 NSData * privateKey = keygenRSA.privateKey;
@@ -202,7 +202,7 @@ $ All your base are belong to us!
 
 ##### Sign / verify 
 
-The only code difference from encrypt/decrypt mode is the initializer methods.
+The only code difference from encrypt/decrypt mode is the initialiser methods.
 
 ```objc
 #import <objcthemis/smessage.h>
@@ -426,7 +426,7 @@ Secure Session relies on the user's passing a number of callback functions to se
 
 ##### Generate keys
 
-Generate client public and private key. Public key should be sent to the server, and private key is used to initialize Session.
+Generate client public and private key. Public key should be sent to the server, and private key is used to initialise Session.
 
 ```objc
 TSKeyGen * keygenEC = [[TSKeyGen alloc] initWithAlgorithm:TSKeyGenAsymmetricAlgorithmEC];

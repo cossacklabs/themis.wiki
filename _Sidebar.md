@@ -1,7 +1,5 @@
 **[What is Themis](What-is-Themis)**
-
 - **[Using Themis with:](Using-Themis)**
-
     * [Java/Android](Java-and-Android-Howto)
     * [Swift](Swift-Howto)
     * [Objective-C](Objective-C-Howto)
@@ -21,13 +19,13 @@
   * [Building and Installing](Building-and-installing)
   * [Soter - Core Crypto Library](Soter)
   * [On Cryptographic Donors](Cryptographic-donors)
-    
-- **[Cryptosystems](Cryptosystems)**
 
+- **[Cryptosystems](Cryptosystems)**
   * [Secure Message](Secure-Message-cryptosystem)
   * [Secure Session](Secure-Session-cryptosystem)
   * [Secure Cell](Secure-Cell-cryptosystem)
   * [Secure Comparator](Secure-Comparator-cryptosystem)
+
 - **[Contributing to Themis](Contribute)**
   * [Development status](Development-status)
   * [Development quickstart](Development-quickstart)

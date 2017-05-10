@@ -87,7 +87,7 @@ To generate a pair of keys, `objcthemis` has a class `TSKeyGen`. Method `init` h
 ```swift
 /*EC or RSA can be used*/
 guard let keyGeneratorRSA: TSKeyGen = TSKeyGen(algorithm: .RSA) else {
-    print("Error occured while initializing object keyGeneratorRSA", #function)
+    print("Error occured while initialising object keyGeneratorRSA", #function)
     return
 }
 let privateKeyRSA: NSData = keyGeneratorRSA.privateKey
@@ -206,7 +206,7 @@ $ - Knock, knock.\n- Who’s there?\n*very long pause...*\n- Java.!
 
 ##### Sign / verify 
 
-The only code difference from encrypt/decrypt modes is the initializer methods.
+The only code difference from encrypt/decrypt modes is the initialiser methods.
 
 ```swift
 let encrypter: TSMessage = TSMessage.init(inSignVerifyModeWithPrivateKey: clientPrivateKey,
@@ -245,9 +245,9 @@ Secure Cell is available in 3 modes:
 
 You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
-##### Initializing Secure Cell
+##### Initialising Secure Cell
 
-To initialize secure cell object, use master key in NSData format:
+To initialise Secure Cell object, use master key in NSData format:
 
 ```swift
 let masterKeyString: String = "UkVDMgAAAC13PCVZAKOczZXUpvkhsC+xvwWnv3CLmlG0Wzy8ZBMnT+2yx/dg"
@@ -260,7 +260,7 @@ Initialise encrypter/decrypter:
 
 ```swift
 guard let cellSeal: TSCellSeal = TSCellSeal(key: masterKeyData) else {
-    print("Error occurred while initializing object cellSeal", #function)
+    print("Error occurred while initialising object cellSeal", #function)
     return
 }
 ```
@@ -307,7 +307,7 @@ Initialise encrypter/decrypter
 
 ```swift
 guard let cellToken: TSCellToken = TSCellToken(key: masterKeyData) else {
-    print("Error occurred while initializing object cellToken", #function)
+    print("Error occurred while initialising object cellToken", #function)
     return
 }
 ```
@@ -354,7 +354,7 @@ Initialise encrypter/decrypter
 
 ```swift
 guard let contextImprint: TSCellContextImprint = TSCellContextImprint(key: masterKeyData) else {
-    print("Error occurred while initializing object contextImprint", #function)
+    print("Error occurred while initialising object contextImprint", #function)
     return
 }
 ```
@@ -430,7 +430,7 @@ Generate client public and private key. Public key should be sent to the server,
 
 ```swift
 guard let keyGeneratorEC: TSKeyGen = TSKeyGen(algorithm: .EC) else {
-    print("Error occurred while initializing object keyGeneratorEC", #function)
+    print("Error occurred while initialising object keyGeneratorEC", #function)
     return
 }
 let clientPrivateKey: NSData = keyGeneratorEC.privateKey

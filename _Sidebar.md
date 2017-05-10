@@ -12,7 +12,7 @@
     * [Go](Go-HowTo)
     * [NodeJS](NodeJS-Howto)
 
-- Useful Info:
+- Usage Tips:
     * [Advice on Key Management](Key-management)
     * [Using Themis Server](Using-Themis-Server)
     * [FAQ](FAQ)

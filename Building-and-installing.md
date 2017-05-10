@@ -4,7 +4,7 @@ First, download the latest version of Themis:
 
     git clone https://github.com/cossacklabs/themis.git
 
-Go to the Themis source directory and type:
+Go to the Themis source directory and type (depending on your rights, sudo might be necessary):
 
     make install
 

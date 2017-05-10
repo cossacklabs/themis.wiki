@@ -146,7 +146,7 @@ def sverify(public_key: bytes, message: bytes) -> bytes
 _Description_:
 
 - `class SMessage` - encrypted secure message
-  - `__init__(self, private_key: bytes, peer_public_key: bytes)` - initialize Secure Message object with private_key and peer_public_key. Throws **ThemisError** on failure.
+  - `__init__(self, private_key: bytes, peer_public_key: bytes)` - initialise Secure Message object with private_key and peer_public_key. Throws **ThemisError** on failure.
   - `wrap(self, message: bytes) -> bytes` - encrypt message. Return encrypted Secure Message container as binary string. Throws **ThemisError** on failure. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/the
   - `unwrap(self, message: bytes) -> bytes` - decrypt encrypted Secure Message container passed as binary string (message). Return decrypted string. Throws **ThemisError** on failure.
 - signed Secure Message
@@ -244,13 +244,13 @@ class SCellSeal(object):
    def decrypt(self, message: bytes, context=None: bytes) -> bytes
 ```
 Description:
-- `__init__(self, key: bytes)` - initialize scell seal mode object with key.
+- `__init__(self, key: bytes)` - initialise scell seal mode object with key.
 - `encrypt(self, message: bytes, context=None: bytes) -> bytes` - encrypt message with an optional context. Return encrypted message. Throws **ThemisError** on failure.
 - `def decrypt(self, message: bytes, context=None: bytes) -> bytes` - decrypt message with an optional context. Return plain message. Throws **ThemisError** on failure. 
 
 ###### Example
 
-Initialize encrypter/decrypter:
+Initialise encrypter/decrypter:
 
 ```python
 from pythemis.scell import SCellSeal
@@ -279,13 +279,13 @@ class SCellTokenProtect(object)
    def decrypt(self, message: bytes, additional_auth_data: bytes, context=None: bytes) -> bytes
 ```
 Description:
-- `__init__(self, key)` - initialize scell token-protect mode object with key.
+- `__init__(self, key)` - initialise scell token-protect mode object with key.
 - `encrypt(self, message: bytes, context=None: bytes) -> (bytes, bytes)` - encrypt message with an optional context. Return two binary strings containing encrypted message and token. Throws **ThemisError** on failure.
 - `decrypt(self, message: bytes, additional_auth_data: bytes, context=None: bytes) -> bytes` - decrypt message with additional_auth_data (aka token) and an optional context. Return plain message. Throws **ThemisError** on failure. 
 
 ###### Example
 
-Initialize encrypter/decrypter:
+Initialise encrypter/decrypter:
 
 ```python
 from pythemis.scell import SCellTokenProtect
@@ -314,13 +314,13 @@ class SCellContextImprint(object):
    def decrypt(self, message: bytes, context: bytes) -> bytes
 ```
 Description:
-- `__init__(self, key: bytes)` - initialize scell context imprint mode object with key.
+- `__init__(self, key: bytes)` - initialise scell context imprint mode object with key.
 - `encrypt(self, message: bytes, context: bytes) -> bytes` - encrypt message with context. Return encrypted message. Throws **ThemisError** on failure.
 - `decrypt(self, message: bytes, context: bytes) -> bytes` - decrypt message with context. Return plain message. Throws **ThemisError** on failure. 
 
 ###### Example
 
-Initialize encrypter/decrypter
+Initialise encrypter/decrypter
 
 ```python
 from pythemis.scell import SCellContextImprint
@@ -471,7 +471,7 @@ message = session.unwrap(encrypted_message)
 
 ##### Secure Session wrap/unwrap 
 
-Initialize callbacks class:
+Initialise callback class:
 
 ```python
 from pythemis.ssession import MemoryTransport
@@ -489,7 +489,7 @@ class CustomSimpleTransport(MemoryTransport):
 
 ###### Secure Session client
 
-First, the initialization:
+First, the initialisation:
 
 ```python
 session = SSession(b'user_id2', client_private_key, CustomSimpleTransport())

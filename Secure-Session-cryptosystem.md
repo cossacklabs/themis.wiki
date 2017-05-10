@@ -23,7 +23,7 @@ During the negotiation stage peers exchange their cryptographic material and aut
 
 During the data exchange stage peers securely exchange data, which is provided by higher layer protocols. Session parameters (state) can be saved and restored at any time, so the lifetime of the session expands the underlying environment's powercycle.
 
-> WARNING: Session state contains sensitive information and should be stored and handled in a secure manner. For example, [Secure cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) may be used.
+> WARNING: Session state contains sensitive information and should be stored and handled in a secure manner. For example, [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) may be used.
 
 Here is how data is protected within the session:
 

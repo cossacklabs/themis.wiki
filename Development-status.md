@@ -1,4 +1,4 @@
-## v.0.9.5, correct as of 10.05.2016
+## v.0.9.5, correct as of 10.05.2017
 
 Here are the things we'll be putting effort into for the next releases, in order of priority:
 

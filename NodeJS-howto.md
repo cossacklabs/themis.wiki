@@ -133,7 +133,7 @@ Description:
 
 For detailed explanation of Secure Message, see [Secure Message description](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
 
-Initialize encrypter:
+Initialise encrypter:
 
 ```js
 smessage = themis.SecureMessage(private_key, peer_public_key)
@@ -234,7 +234,7 @@ Description:
 - `SecureCellTokenProtect(key)` - initialise Secure Cell Token Protect mode object with _key_.
   - `encrypt(message, context)` - encrypt _message_ with optional _context_. Return array of two Buffers: encrypted message and token. Raises Error on failure. 
   - `decrypt(message, token, context)` - decrypt _message_ with token and optional _context_. Return decrypted Buffer. Raises Error on failure. 
-- `SecureCellContextImprint(key)` - initialize Secure Cell Context Imprint mode object with _key_.
+- `SecureCellContextImprint(key)` - initialise Secure Cell Context Imprint mode object with _key_.
   - `encrypt(message, context)` - encrypt _message_ with _context_. Return encrypted Buffer. Raises Error on failure. 
   - `decrypt(message, context)` - decrypt _message_ with _context_. Return decrypted Buffer. Raises Error on failure. 
 
@@ -242,7 +242,7 @@ Description:
 
 ###### Secure Cell Seal Mode
 
-Initialize encrypter/decrypter
+Initialise encrypter/decrypter
 
 ```js
 scell_seal = new themis.SecureCellSeal(key);
@@ -262,7 +262,7 @@ decrypted_message = scell_seal.decrypt(encrypted_message, context)
 
 ###### Secure Cell Token-protect Mode
 
-Initialize encrypter/decrypter
+Initialise encrypter/decrypter
 
 ```js
 scell_token_protect = new SecureCellTokenProtect(key);
@@ -282,7 +282,7 @@ decrypted_message = scell_token_protect.decrypt(encrypted_array.data, encrypted_
 
 ###### Secure Cell Context-Imprint Mode
 
-Initialize encrypter/decrypter
+Initialise encrypter/decrypter
 
 ```js
 scell_context_imprint = new themis.SecureCellContextImprint(key);
@@ -334,7 +334,7 @@ function SecureSession(id, private_key, get_pub_key_by_id function(peer_id){
 Description:
 - `SecureSession(id, private_key, get_pub_key_by_id function(peer_id){})` - initialise Secure Session object with _id_, _private_key_ and a get_pub_key_by_id function(peer_id) - function that gets Buffer with peer identifier and returns public key for it. Raises Error on failure.
 
-- `connect_request()` - Return connection initialization message;  Raises Error on failure.
+- `connect_request()` - Return connection initialisation message;  Raises Error on failure.
 - `wrap(message)` - return ready for sending encrypted message.  Raises Error on failure.
 - `unwrap(message)` - return unwrapped message.  Raises Error on failure. 
 
@@ -383,7 +383,7 @@ message = client_session.unwrap(encrypted_message)
 
 ###### Secure Session server
 
-First, initialize everything.
+First, initialise everything.
 
 ```js
 server_session = new addon.SecureSession(server_id, server_keypair.private(), function(id){

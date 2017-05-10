@@ -2,7 +2,7 @@
 
 There are strict definitions of what a **cryptosystem** is, but in practice, the answer still varies a lot depending on the point of view.
 
-From [wikipedia](http://en.wikipedia.org/wiki/Cryptosystem), a **cryptosystem** refers to a suite of cryptographic algorithms needed to implement a particular security service, most commonly  - for achieving confidentiality. We agree that most of the time the term **cryptography** is associated with data encryption (confidentiality). Nowadays, however, driven by the continuously growing complexity of IT systems in use, and due to the enlargement of possible security attack vector space, **cryptography** is much more than that. Generally, **cryptography** is now associated with {confidentiality, integrity, authenticity} tuple.
+According to [Wikipedia](http://en.wikipedia.org/wiki/Cryptosystem), a **cryptosystem** refers to a suite of cryptographic algorithms needed to implement a particular security service, most commonly  - for achieving confidentiality. We agree that most of the time the term **cryptography** is associated with data encryption (confidentiality). Nowadays, however, driven by the continuously growing complexity of IT systems in use, and due to the enlargement of possible security attack vector space, **cryptography** is much more than that. Generally, **cryptography** is now associated with {confidentiality, integrity, authenticity} tuple.
 
 ## Cryptosystems and cryptoalgorithms
 

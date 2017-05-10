@@ -1,6 +1,7 @@
-- **[What is Themis](What-is-Themis)**
-- **[Using Themis](Using-Themis)**
-  * Languages: 
+**[What is Themis](What-is-Themis)**
+
+- **[Using Themis with:](Using-Themis)**
+
     * [Java/Android](Java-and-Android-Howto)
     * [Swift](Swift-Howto)
     * [Objective-C](Objective-C-Howto)
@@ -10,19 +11,23 @@
     * [C++](CPP-Howto)
     * [Go](Go-HowTo)
     * [NodeJS](NodeJS-Howto)
-  * Useful: 
-    * [Key management advice](Key-management)
+
+- Useful Info:
+    * [Advice on Key Management](Key-management)
     * [Using Themis Server](Using-Themis-Server)
     * [FAQ](FAQ)
-- **[Architecture in depth](Themis-in-depth)**
-  * [Building and installing](Building-and-installing)
-  * [Soter: core crypto library](Soter)
-    * [On cryptographic donors](Cryptographic-donors)
-  * [Cryptosystems](Cryptosystems)
-    * [Secure Message](Secure-Message-cryptosystem)
-    * [Secure Session](Secure-Session-cryptosystem)
-    * [Secure Cell](Secure-Cell-cryptosystem)
-    * [Secure Comparator](Secure-Comparator-cryptosystem)
+
+- **[Architecture in Depth](Themis-in-depth)**
+  * [Building and Installing](Building-and-installing)
+  * [Soter - Core Crypto Library](Soter)
+  * [On Cryptographic Donors](Cryptographic-donors)
+    
+- **[Cryptosystems](Cryptosystems)**
+
+  * [Secure Message](Secure-Message-cryptosystem)
+  * [Secure Session](Secure-Session-cryptosystem)
+  * [Secure Cell](Secure-Cell-cryptosystem)
+  * [Secure Comparator](Secure-Comparator-cryptosystem)
 - **[Contributing to Themis](Contribute)**
   * [Development status](Development-status)
   * [Development quickstart](Development-quickstart)

@@ -138,7 +138,7 @@ class themispp::secure_message_t{
 
 _Description_:
 
-- `secure_message_t(const std::vector<uint8_t>& private_key, const std::vector<uint8_t>& peer_public_key)` - initialize Secure Message object with private_key and peer_public_key. Throws **themispp::exception** on failure.
+- `secure_message_t(const std::vector<uint8_t>& private_key, const std::vector<uint8_t>& peer_public_key)` - initialise Secure Message object with private_key and peer_public_key. Throws **themispp::exception** on failure.
 - `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data)` - encrypt message. Returns encrypted Secure Message container as binary vector. Throws **themispp::exception** on failure.
 - `const std::vector<uint8_t>& decrypt(const std::vector<uint8_t>& data)` - decrypt encrypted Secure Message container passed as binary vector. Returns decrypted data. Throws **themispp::exception** on failure.
 - `const std::vector<uint8_t>& sign(const std::vector<uint8_t>& data)` - Sign message with private_key. Returns signed Secure Message container as binary vector. Throws **themispp::exception** on failure.
@@ -146,7 +146,7 @@ _Description_:
 
 ##### Example
 
-Initialize encrypter:
+Initialise encrypter:
 
 ```cppp
 themispp::secure_message_t b(private_key,peer_public_key);
@@ -236,7 +236,7 @@ class themispp::secure_cell_seal_t{
 ```
 _Description_:
 Description:
-- `secure_cell_seal_t(const std::vector<uint8_t>& password)` - initialize scell seal mode object with password
+- `secure_cell_seal_t(const std::vector<uint8_t>& password)` - initialise scell seal mode object with password
 - `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)` - encrypt message with context. Return encrypted message. Throws **themispp::exception** on failure.
 - `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data)` - encrypt message without context. Return encrypted message. Throws **themispp::exception** on failure.
 - `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)` - decrypt message with context. Return decrypted message. Throws **themispp::exception** on failure.
@@ -244,7 +244,7 @@ Description:
 
 ###### Example
 
-Initialize encrypter/decrypter
+Initialise encrypter/decrypter
 
 ```cpp
 themispp::secure_cell_seal_t sm(password);
@@ -284,7 +284,7 @@ class themispp::secure_cell_token_protect_t{
     void set_token(const std::vector<uint8_t>& token);
 ```
 Description:
-- `secure_cell_token_protect_t(const std::vector<uint8_t>& password)` - initialize scell token-protect mode object with password.
+- `secure_cell_token_protect_t(const std::vector<uint8_t>& password)` - initialise scell token-protect mode object with password.
 - `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)` - encrypt message with context. Return encrypted message. Throws **themispp::exception** on failure.
 - `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data)` - encrypt message without context. Return encrypted message. Throws **themispp::exception** on failure.
 - `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)` - decrypt message with context. Return decrypted message. Throws **themispp::exception** on failure.
@@ -294,7 +294,7 @@ Description:
 
 ###### Example
 
-Initialize encrypter/decrypter:
+Initialise encrypter/decrypter:
 
 ```cpp
 themispp::secure_cell_token_protect_t sm(password);
@@ -333,13 +333,13 @@ class themispp::secure_cell_context_imprint_t{
 }
 ```
 Description:
-- `secure_cell_context_imprint_t(const std::vector<uint8_t>& password)` - initialize scell context_imprint mode object with password.
+- `secure_cell_context_imprint_t(const std::vector<uint8_t>& password)` - initialise scell context_imprint mode object with password.
 - `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)` - encrypt message with context. Return encrypted message. Throws **themispp::exception** on failure.
 - `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)` - decrypt message with context. Return decrypted message. Throws **themispp::exception** on failure.
 
 ###### Example
 
-Initialize encrypter/decrypter
+Initialise encrypter/decrypter
 
 ```cpp
 themispp::secure_cell_context_imprint_t sm(password);
@@ -397,7 +397,7 @@ class themispp::secure_session_t:
    void send(const std::vector<uint8_t>& data);
 };
 ```
-- `secure_session_t(const std::vector<uint8_t>& id, const std::vector<uint8_t>& private_key, secure_session_transport_interface_t* transport)` - initialize Secure Session object with id, private_key and transport. Throws **themispp::exception** on failure. 
+- `secure_session_t(const std::vector<uint8_t>& id, const std::vector<uint8_t>& private_key, secure_session_transport_interface_t* transport)` - initialise Secure Session object with id, private_key and transport. Throws **themispp::exception** on failure. 
 - `const std::vector<uint8_t>& init()` - return a Secure Session initialisation message. Throws **themispp::exception** on failure. 
 - `void connect()` - create and send to peer a Secure Session initialisation message. Return nothing. Throws **themispp::exception** on failure.
 - `const std::vector<uint8_t>& wrap(const std::vector<uint8_t>& data)` - return wrapped message. Throws **themispp::exception** on failure.
@@ -417,7 +417,7 @@ Secure Session relies on the user's passing a number of callback functions to se
 
 ##### Send/Receive 
 
-Initialize callbacks class
+Initialise callbacks class
 
 ```cpp
 class transport: public themispp::secure_session_callback_itnterface_t{
@@ -441,7 +441,7 @@ class transport: public themispp::secure_session_callback_itnterface_t{
  
 ###### Secure Session client
 
-First, initialize session:
+First, initialise session:
 
 ```cpp
 transport t;
@@ -467,7 +467,7 @@ std::vector<uint8_t> message=ssession.receive()
 
 ###### Secure Session server
 
-First, initialize session:
+First, initialise session:
 
 ```cpp
 transport t;
@@ -481,7 +481,7 @@ Sending/receiving message works in a manner similar to the client side.
 
 ##### Secure Session wrap/unwrap 
 
-Initialize callbacks class:
+Initialise callbacks class:
 
 ```cpp
 class pub_key_storage: public themispp::secure_session_callback_itnterface_t{
@@ -497,7 +497,7 @@ class pub_key_storage: public themispp::secure_session_callback_itnterface_t{
 
 ###### Secure Session client
 
-First, initialization:
+First, initialisation:
 
 ```cpp
  pub_key_storage t;
@@ -528,7 +528,7 @@ std::vector<uint8_t> message = session.unwrap(encrypted_message)
 
 ###### Secure Session server
 
-First, initialize everything:
+First, initialise everything:
 
 ```cpp
  pub_key_storage t;

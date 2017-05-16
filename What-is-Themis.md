@@ -16,6 +16,8 @@ Secure Comparator: Zero-Knowledge Proof based protocol built around SMP with ECC
 
 ... wrapped as nice high-level objects easy to use in your favourite environment.
 
+Themis is (c) 2014-2017 Cossack Labs Limited.
+
 ### Availability
 
 Themis supports **Linux, Windows, Mac OS X, iOS, Android** on x86/x64, armv* and various Android architectures.
@@ -70,13 +72,3 @@ then follow the [installation documentation](https://github.com/cossacklabs/them
 * If you have a feature request, open an issue on [GitHub issues](https://github.com/cossacklabs/themis/issues).
 * If you want to contribute, read [developer documentation](https://github.com/cossacklabs/themis/wiki/Contribute) and submit a pull request.
 * If you want to talk to the business wing of the company, drop us an [email](mailto:sales@cossacklabs.com).
-
-### Credits and honourable mentions
-
-Themis is (c) 2014-2017 Cossack Labs Limited. 
-
-Significant contributions by Ignat Korchagin ([ignat1@github](https://www.github.com/ignat1)) and Andrey Mnazakanov ([mnaza@github](https://www.github.com/mnaza)). 
-
-A special thank you for the help with iOS port goes to [vixentael@github](https://www.github.com/vixentael).
-
-Reserve your place in history, do a pull request. 

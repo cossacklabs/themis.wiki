@@ -27,6 +27,7 @@
   * [Secure Comparator](Secure-Comparator-cryptosystem)
 
 - **[Contributing to Themis](Contribute)**
+  * [Credits and honourable mentions](Credits-and-honourable-mentions)
   * [Development status](Development-status)
   * [Development quickstart](Development-quickstart)
   * [Directory structure](Directory-structure)

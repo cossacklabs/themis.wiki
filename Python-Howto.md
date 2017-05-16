@@ -33,7 +33,7 @@ In a typical case, all you need to do is (depending on your rights, sudo might b
 make install
 ```
 
-If your path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
+If your path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it (but basically you'll just need to remember into which folder you directed Themis and navigate there).
 
 To build/run tests, you can use:
 

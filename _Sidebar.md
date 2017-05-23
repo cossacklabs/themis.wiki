@@ -19,6 +19,7 @@
   * [Building and Installing](Building-and-installing)
   * [Soter - Core Crypto Library](Soter)
   * [On Cryptographic Donors](Cryptographic-donors)
+  * [Themis Development Security Practices](https://github.com/cossacklabs/themis/wiki/Themis-Development-Security-Practices)
 
 - **[Cryptosystems](Cryptosystems)**
   * [Secure Message](Secure-Message-cryptosystem)

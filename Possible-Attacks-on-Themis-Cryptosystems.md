@@ -21,5 +21,12 @@ To evaluate the security of each cryptosystem against theoretical attacks, we fi
 |                       |       Mixed       | ECDH / ECDSA  or RSA-2048-PSS/  HMAC-SHA-256 /  AES-256-GCM |
 | Secure Comparator     |         -         |                        SMP + ed25519                        |
 
+## The Most Famous Known Attacks on the Cryptoalgorhitms Used in Themis 
 
+The most famous known attacks on the AES Cipher are:
+
+- **Timing attack** ([SCA](https://github.com/cossacklabs/themis/wiki/Attacks-on-Cryptosystems#various-techniques-of-cryptoanalysis));
+- **Biclique attack** ([Man-in-the-Middle](https://github.com/cossacklabs/themis/wiki/Attacks-on-Cryptosystems#known-active-and-passive-attacks));
+- **XSL attack** ([KPA](https://github.com/cossacklabs/themis/wiki/Attacks-on-Cryptosystems#known-theoretical-attack-models-on-cryptosystems));
+- **Gilbert-Peyrin distinguishing attack** ([OKMA](https://github.com/cossacklabs/themis/wiki/Attacks-on-Cryptosystems#known-theoretical-attack-models-on-cryptosystems)).
 

@@ -26,7 +26,7 @@
   * [Secure Session](Secure-Session-cryptosystem)
   * [Secure Cell](Secure-Cell-cryptosystem)
   * [Secure Comparator](Secure-Comparator-cryptosystem)
-  * [Attacks on Cryptisystems(Theory)](https://github.com/cossacklabs/themis/wiki/Attacks-on-Cryptosystems)
+  * [Attacks on Cryptosystems (Theory)](https://github.com/cossacklabs/themis/wiki/Attacks-on-Cryptosystems)
 
 - **[Contributing to Themis](Contribute)**
   * [Credits and honourable mentions](Credits-and-honourable-mentions)

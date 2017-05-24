@@ -27,25 +27,24 @@ The above-mentioned transition conditioned the arrival of different models of at
 ## Known theoretical attack models on cryptosystems
 
 – **Ciphertext-only attack** (COA) – the adversary only has access to a limited number of ciphertexts. The adversary doesn’t have an access to the encryption key.
-
 **Example:** _Eve steals a bunch of ciphertexts from Alice's purse, but has no idea what they mean._
 
-– **Known plaintext attack** (KPA) – the adversary has access to a limited number of plaintext/ciphertext pairs. The adversary doesn’t have access to the encryption key.
 
+– **Known plaintext attack** (KPA) – the adversary has access to a limited number of plaintext/ciphertext pairs. The adversary doesn’t have access to the encryption key.
 **Example:** _Eve overhears an encrypted communication between Bob and Alice, and later sees them meet at Fulton Street - Eve can now guess that the communication contained the words "Fulton Street" somewhere, a form of known plaintext attack._
 
-– **Chosen plaintext attack** (CPA) – the adversary is able to freely choose an arbitrary plaintext and get the encrypted ciphertext. The adversary doesn’t have the access to encryption key. 
 
+– **Chosen plaintext attack** (CPA) – the adversary is able to freely choose an arbitrary plaintext and get the encrypted ciphertext. The adversary doesn’t have the access to encryption key. 
 **Example:** _A poorly designed file storage system uses the same key to encrypt everyone's files and lets anyone see anyone's files (in encrypted form). Eve knows Bob uses the service, she registers, too, and starts encrypting arbitrary files (which she can choose), and looks at the resulting ciphertext. This is how she obtains the service's encryption key and decrypts Bob's stuff._
 
-– **Chosen ciphertext attack** (CCA) – the adversary is able to freely choose an arbitrary ciphertext and receive the matching decrypted plaintext. The adversary doesn’t have the access to the encryption key. 
 
+– **Chosen ciphertext attack** (CCA) – the adversary is able to freely choose an arbitrary ciphertext and receive the matching decrypted plaintext. The adversary doesn’t have the access to the encryption key. 
 **Example:** _Eve breaks into Bob's house while he is sleeping and replaces the ciphertext he was going to send to Alice tomorrow with a new one of her choosing. She then eavesdrops on their communications (encrypted or not) the next day to try and work out what Alice read when she decrypted the fake ciphertext (variants of this involve Eve not just creating a new ciphertext, but slightly modifying the existing one)._
 
+
 – **Open key model attack** (OKMA) – the adversary has some knowledge about the encryption key (that can range from some key bits to full freedom of knowing or even choosing the key). 
-
 **Examples:** _Related-key attack, Known-key distinguishing attack, Chosen-key distinguishing attack. The adversary doesn’t have the access to the encryption key._ 
-
 **Example of related-key attack:** _Bob uses his WEP-enabled wireless Internet connection. Eve analyses Bob’s connection and tries to decrypt his encrypted packets (unlimited amount of which is available for Eve). WEP protocol uses RC4 cipher with 24-bits initialization vector (IV) in each packet. RC4 encryption key is the IV concatenated with WEP long-term key. This key has been chosen by Bob manually (derived from the password) and remains unchanged. Because of Birthday paradox, for every 4096 packets, 2 will share the same IV and, consequently, the same RC4 key. Knowing that, Eve intercepts the necessary amount of Bob’s packets and receives an opportunity to attack them._
+
 
 ## Various Techniques of Cryptoanalysis

@@ -27,6 +27,7 @@
   * [Secure Cell](Secure-Cell-cryptosystem)
   * [Secure Comparator](Secure-Comparator-cryptosystem)
   * [Attacks on Cryptosystems (Theory)](https://github.com/cossacklabs/themis/wiki/Attacks-on-Cryptosystems)
+  * [Possible Attacks on Themis](https://github.com/cossacklabs/themis/wiki/Possible-Attacks-on-Themis-Cryptosystems)
 
 - **[Contributing to Themis](Contribute)**
   * [Credits and honourable mentions](Credits-and-honourable-mentions)

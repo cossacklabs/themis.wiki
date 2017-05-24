@@ -24,7 +24,7 @@ The impossibility of resolving these problems on the one hand, and the requireme
 
 The above-mentioned transition conditioned the arrival of different models of attacks on modern cryptosystems. Further in the text follow the examples of the most relevant of these attack models.
 
-## Known theoretical attack models on cryptosystems
+## Known Theoretical Attack Models on Cryptosystems
 
 – **Ciphertext-only attack** (COA) – the adversary only has access to a limited number of ciphertexts. The adversary doesn’t have an access to the encryption key.
 **Example:** _Eve steals a bunch of ciphertexts from Alice's purse, but has no idea what they mean._
@@ -56,4 +56,14 @@ The above-mentioned transition conditioned the arrival of different models of at
 
 Categorisation of concrete attacks on cryptosystems is typically based on the action performed by adversary meaning an attack can be active or passive.
  
-An **active attack** attempts to alter the system resources or affect their operation (i.e. modify the information, initiate unauthorised transmission of information, perform unauthorized deletion of data, deny the access to information to legitimate users. etc.). A **passive attack** attempts to learn or use the information from the system but doesn’t affect the system resources (i.e. intercepting and eavesdropping on the communication channel).
+An **active attack** attempts to alter the system resources or affect their operation (i.e. modify the information, initiate unauthorised transmission of information, perform unauthorised deletion of data, deny the access to information to legitimate users. etc.). A **passive attack** attempts to learn or use the information from the system but doesn’t affect the system resources (i.e. intercepting and eavesdropping on the communication channel).
+
+A typical scheme of an active attack looks like this (_Alice and Bob are the legitimate communication entities, Eve is an attacker_):
+
+[[https://github.com/cossacklabs/themis/blob/master/docs/images/Attacks_ill1.png]]
+
+### Known active attacks:
+
+- **Man-in-the-Middle** (Man-in-the-Browser / Meet-in-the-middle / Miss-in-the-middle / Replay attack, TCP hijacking, LogJam, FREAK, etc.);
+- **Denial-of-Service** (Ping flood / death, Smurf attack, LAND attack, etc.);
+- **Spoofing** (ARP / IP address / Referrer / CallerID / email / GPS / DNS / MAC spoofing, Poisoning of file-sharing networks, etc.).

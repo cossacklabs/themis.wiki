@@ -83,7 +83,7 @@ Known passive attacks:
 
 Since a cryptosystem is a component of the common computer system/technology, there are some additional security issues that require attention, such as vulnerabilities. Usage of strong cryptography DOES guarantee protection against all the known theoretical attacks, but it DOES NOT guarantee a high level of complex computer system security protection against all the possible threats. 
 
-We recommend taking some time to educate yourself about cryptographic vulnerabilities, for instance, look into these resources:
+We recommend taking some time to educate yourself about cryptographic vulnerabilities, for instance, look into these external resources:
 
 - [How To: Create a Threat Model for a Web Application](https://msdn.microsoft.com/en-us/library/ff647894.aspx)
 - [Cryptographic Storage Cheat Sheet](https://www.owasp.org/index.php/Cryptographic_Storage_Cheat_Sheet)

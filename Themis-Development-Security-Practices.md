@@ -31,5 +31,5 @@ We strive to build the most complete and explicit tests for Themis. They include
 On many important occasions, we run Themis through: 
 
 
-- Several source code analysis tools like cppcheck (after an issue [#130](https://github.com/cossacklabs/themis/issues/130) raised by awesome [briongloden](https://github.com/bryongloden)) to provide different static analysis output to verify against the output provided by Splint. [Cppcheck](http://cppcheck.sourceforge.net/) is particularly good with identifying undefined behaviour.
+- Several source code analysis tools like Сppcheck (after an issue [#130](https://github.com/cossacklabs/themis/issues/130) raised by awesome [briongloden](https://github.com/bryongloden)) to provide different static analysis output to verify against the output provided by Splint. [Cppcheck](http://cppcheck.sourceforge.net/) is particularly good with identifying undefined behaviour.
 - [GCC](https://gcc.gnu.org/) and [Clang](http://clang.org/) in maximum warning verbosity mode to see all the possible warnings. Two compilers used side by side return the most complete tests and bridge the majority of possible testing gaps.

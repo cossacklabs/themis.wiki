@@ -64,7 +64,7 @@ A typical scheme of an active attack looks like this (_Alice and Bob are the leg
 
 ### Known Active and Passive Attacks   
 
-**Known active attacks:**
+Known active attacks:
 
 - **Man-in-the-Middle** (Man-in-the-Browser / Meet-in-the-middle / Miss-in-the-middle / Replay attack, TCP hijacking, LogJam, FREAK, etc.);
 - **Denial-of-Service** (Ping flood / death, Smurf attack, LAND attack, etc.);
@@ -73,7 +73,7 @@ A typical scheme of an active attack looks like this (_Alice and Bob are the leg
 A typical scheme of a passive attack (_Alice and Bob are legitimate communication entities, Eve is an attacker_):
 [[https://github.com/cossacklabs/themis/blob/master/docs/images/Attacks_ill2.png]]
 
-**Known passive attacks:**
+Known passive attacks:
 
 - **Webtapping**
 - **Network scanning** (Port / Idle scanning)
@@ -85,8 +85,9 @@ Since a cryptosystem is a component of the common computer system/technology, th
 
 We recommend taking some time to educate yourself about cryptographic vulnerabilities, for instance, look into these resources:
 
-- How To: Create a Threat Model for a Web Application
-- Cryptographic Storage Cheat Sheet
-- Guide to Cryptography (How to determine if you are vulnerable) 
+- [How To: Create a Threat Model for a Web Application](https://msdn.microsoft.com/en-us/library/ff647894.aspx)
+- [Cryptographic Storage Cheat Sheet](https://www.owasp.org/index.php/Cryptographic_Storage_Cheat_Sheet)
+- [Guide to Cryptography (How to determine if you are vulnerable)](https://www.owasp.org/index.php/Guide_to_Cryptography#How_to_determine_if_you_are_vulnerable) 
 
 ## Possible Attacks on Cryptosystems in Themis
+

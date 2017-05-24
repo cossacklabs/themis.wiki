@@ -88,6 +88,3 @@ We recommend taking some time to educate yourself about cryptographic vulnerabil
 - [How To: Create a Threat Model for a Web Application](https://msdn.microsoft.com/en-us/library/ff647894.aspx)
 - [Cryptographic Storage Cheat Sheet](https://www.owasp.org/index.php/Cryptographic_Storage_Cheat_Sheet)
 - [Guide to Cryptography (How to determine if you are vulnerable)](https://www.owasp.org/index.php/Guide_to_Cryptography#How_to_determine_if_you_are_vulnerable) 
-
-## Possible Attacks on Cryptosystems in Themis
-

@@ -48,3 +48,12 @@ The above-mentioned transition conditioned the arrival of different models of at
 
 
 ## Various Techniques of Cryptoanalysis
+
+- **Side-channel attack** (SCA) – the adversary tries to access the information about the encryption key with a help of intelligence methods. This typically includes observation of physical implementation of a cryptosystem (analysis of the timing information/power consumption/electromagnetic leaks/system faults/recovering wiped data from storages, etc.). 
+- **Social engineering** – adversary uses psychological manipulation of the victim into performing actions or divulging confidential information;  
+- **Purchase-key attack** – adversary uses bribery for obtaining secret keys or other sensitive information;  
+- **Rubber-hose cryptanalysis** – adversary uses torture or coercion to extract some cryptographic secret from a person (key, password, etc.).  
+
+Categorisation of concrete attacks on cryptosystems is typically based on the action performed by adversary meaning an attack can be active or passive.
+ 
+An **active attack** attempts to alter the system resources or affect their operation (i.e. modify the information, initiate unauthorised transmission of information, perform unauthorized deletion of data, deny the access to information to legitimate users. etc.). A **passive attack** attempts to learn or use the information from the system but doesn’t affect the system resources (i.e. intercepting and eavesdropping on the communication channel).

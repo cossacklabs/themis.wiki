@@ -44,6 +44,7 @@ The above-mentioned transition conditioned the arrival of different models of at
 
 – **Open key model attack** (OKMA) – the adversary has some knowledge about the encryption key (that can range from some key bits to full freedom of knowing or even choosing the key). 
 **Examples:** _Related-key attack, Known-key distinguishing attack, Chosen-key distinguishing attack. The adversary doesn’t have the access to the encryption key._ 
+
 **Example of related-key attack:** _Bob uses his WEP-enabled wireless Internet connection. Eve analyses Bob’s connection and tries to decrypt his encrypted packets (unlimited amount of which is available for Eve). WEP protocol uses RC4 cipher with 24-bits initialization vector (IV) in each packet. RC4 encryption key is the IV concatenated with WEP long-term key. This key has been chosen by Bob manually (derived from the password) and remains unchanged. Because of Birthday paradox, for every 4096 packets, 2 will share the same IV and, consequently, the same RC4 key. Knowing that, Eve intercepts the necessary amount of Bob’s packets and receives an opportunity to attack them._
 
 

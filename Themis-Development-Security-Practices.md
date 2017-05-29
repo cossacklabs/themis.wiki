@@ -24,7 +24,7 @@ For Symmetric encryption, we run a selected set of NIST-recommended tests for AE
 
 The only cryptographic implementation hardcoded into Themis (ed25519-driven Socialist Millionaire Protocol used in [Secure Comparator](https://github.com/cossacklabs/themis/wiki/Secure-Comparator-cryptosystem)) is tested against known attacks via [a separate test](https://github.com/cossacklabs/themis/blob/master/tests/themis/themis_secure_comparator_security.c). 
 
-## Testing Performance 
+## Testing Builds and Major Changes 
 
 We strive to build the most complete and explicit tests for Themis. They include both the functional and the API tests (that also check if correct error messages are returned for unexpected/invalid values).
 

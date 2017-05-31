@@ -1,6 +1,6 @@
 # Contributing to Themis
 
-Though it's an inhouse-developed product by [Cossack Labs Limited](https://www.cossacklabs.com), Themis is an open-source, Apache 2 licensed software. This means you can hack it any way you want and contribute things back if you'd like to. As a development company, we focus on implementing features that are important to our products but would gladly spend some time to make Themis useful for everybody.
+Themis is an open-source, Apache 2 licensed software, maintained by [Cossack Labs](https://www.cossacklabs.com) for building reliable cryptography in our products: [Acra](https://www.github.com/cossacklabs/acra), [Hermes](https://www.cossacklabs.com/hermes) and [Toughbase](https://www.cossacklabs.com/toughbase). You can hack it any way you want and contribute things back if you need something more than what we provide. As a development company, we focus on implementing features that are important to our products but would gladly spend some time to make Themis useful for everybody.
 
 We highly encourage you to: 
 

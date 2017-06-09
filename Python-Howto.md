@@ -233,9 +233,8 @@ Secure Cell is available in 3 modes:
 
 You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
  
-##### Secure Cell Seal mode
+##### Secure Cell Seal mode interface
 
-###### Secure Cell Seal mode interface
 
 ```python
 class SCellSeal(object):

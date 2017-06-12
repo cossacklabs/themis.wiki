@@ -57,7 +57,7 @@ All the ECC algorithms rely on the elliptic curve discrete logarithm problem (EC
 |    192    | 409 |    7680    |
 |    256    | 571 |    15360   |
 
-The illustration above demonstrates the comparison of key sizes needed for achieving the same security level.
+The table above demonstrates the comparison of key sizes needed for achieving the same security level.
 
 **Analysis of Secure Comparator:**   
 The security of Secure Comparator is based on the security of Socialist millionaire problem Off-the-Record Messaging (OTR) solution (which in turn depends on the discrete logarithm problem - DLP). When moving OTR SMP to ECC domain (ed25519) - DLP becomes ECDLP, which is considered to be more secure, because for ECDLP solution there only exist exponential time algorithms (and sub-exponential algorithms exist for DLP). 

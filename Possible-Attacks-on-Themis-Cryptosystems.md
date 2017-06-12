@@ -49,7 +49,13 @@ There are no known attacks on the RSA-PSS signature algorithm, assuming that the
 **Security of ECC algorithms (ECDH, ECDSA):**   
 All the ECC algorithms rely on the elliptic curve discrete logarithm problem (ECDLP). The Mathematical community has not made any major progress in improving the algorithms for solving this problem since it was independently introduced by Koblitz and Miller in 1985. _This means that theoretically, ECDLP is intractable, and ECC algorithms are secure._ The great advantage of ECC algorithms is the key size:
 
-[[https://github.com/cossacklabs/themis/blob/master/docs/images/Attacks_ill3.png]]
+| Symmetric | ECC | DH/DSA/RSA |
+|:---------:|:---:|:----------:|
+|     80    | 163 |    1024    |
+|    112    | 233 |    2048    |
+|    128    | 283 |    3072    |
+|    192    | 409 |    7680    |
+|    256    | 571 |    15360   |
 
 The illustration above demonstrates the comparison of key sizes needed for achieving the same security level.
 

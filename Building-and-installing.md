@@ -31,7 +31,7 @@ The default makefile is configured to build both static and shared libraries. Li
 
 Themis uses LibreSSL/OpenSSL engine libcrypto as a dependency right now. In future, we plan to broaden the support of different crypto implementation libraries (and provide our own in some rare cases).
 
-> Note: Themis for Android uses BoringSSL, see specific instructions in the corresponding section below.
+> Note: Themis uses BoringSSL with Andorid, see specific instructions in the corresponding section below.
 
 You need to install both the engine and its development header files. By default, Themis will build with system default libcrypto. If you need to use a custom libcrypto, set these two parameters: 
 
@@ -129,7 +129,7 @@ Make sure that Themis is installed because Gothemis is a wrapper for Themis (use
 
 ### Android
 
-Themis for Android uses BoringSSL. To build BoringSSL for Android, use the following [commands](https://github.com/cossacklabs/themis/blob/master/circle.yml#L22-L25).
+Themis uses BoringSSL with Android. To build BoringSSL for Android, use the following [commands](https://github.com/cossacklabs/themis/blob/master/circle.yml#L22-L25).
 You might also have to install some of the tools listed [here](https://github.com/cossacklabs/themis/blob/master/circle.yml#L9), notably `cmake`, `build-essential`, `ninja-build`.    
 
 Themis for Android uses Gradle build system. A Gradle wrapper is included in the root directory of the project.

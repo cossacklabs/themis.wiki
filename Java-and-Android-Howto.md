@@ -92,6 +92,7 @@ cd build-x86
 cmake -DANDROID_ABI=x86 -DCMAKE_TOOLCHAIN_FILE=../third_party/android-cmake/android.toolchain.cmake -DANDROID_NATIVE_API_LEVEL=16 -GNinja .. 
 ninja 
 ```
+You might also have to install some of the tools listed [here](https://github.com/cossacklabs/themis/blob/master/circle.yml#L9), notably `cmake`, `build-essential`, `ninja-build`.  
 
 You should also install the latest [Android SDK](https://developer.android.com/sdk/index.html) and [Android NDK](https://developer.android.com/tools/sdk/ndk/index.html). 
 

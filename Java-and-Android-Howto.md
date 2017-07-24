@@ -66,12 +66,30 @@ Use reference `.java` files from [src/wrappers/themis/java/com/cossacklabs/themi
 
 Themis for Android uses Gradle build system. A gradle wrapper is included in the root directory of the project.
 
-You should install the latest [Android SDK](https://developer.android.com/sdk/index.html) and [Android NDK](https://developer.android.com/tools/sdk/ndk/index.html). Themis for Android uses BoringSSL. To build BoringSSL for Android, use:
+You should install the latest [Android SDK](https://developer.android.com/sdk/index.html) and [Android NDK](https://developer.android.com/tools/sdk/ndk/index.html). We used to have embedded OpenSSL for Android, but recently moved Themis to use BoringSSL. This is inline with the AOSP project, where newer Android versions also use BoringSSL. To build BoringSSL for Android, use:
 ```
-cd $HOME && git clone https://boringssl.googlesource.com/boringssl && cd boringssl && git checkout chromium-stable && mkdir build && cd build && cmake .. && make && cp decrepit/libdecrepit.a crypto/
-cd $HOME/boringssl && mkdir build-armeabi-v7a && cd build-armeabi-v7a && cmake -DANDROID_ABI=armeabi-v7a -DCMAKE_TOOLCHAIN_FILE=../third_party/android-cmake/android.toolchain.cmake -DANDROID_NATIVE_API_LEVEL=16 -GNinja .. && ninja 
-cd $HOME/boringssl && mkdir build-arm64-v8a && cd build-arm64-v8a && cmake -DANDROID_ABI=arm64-v8a -DCMAKE_TOOLCHAIN_FILE=../third_party/android-cmake/android.toolchain.cmake -DANDROID_NATIVE_API_LEVEL=16 -GNinja .. && ninja 
-cd $HOME/boringssl && mkdir build-x86 && cd build-x86 && cmake -DANDROID_ABI=x86 -DCMAKE_TOOLCHAIN_FILE=../third_party/android-cmake/android.toolchain.cmake -DANDROID_NATIVE_API_LEVEL=16 -GNinja .. && ninja 
+git clone https://boringssl.googlesource.com/boringssl 
+cd boringssl
+git checkout chromium-stable
+mkdir build
+cd build
+cmake ..
+make cp decrepit/libdecrepit.a crypto/
+cd $HOME/boringssl
+mkdir build-armeabi-v7a
+cd build-armeabi-v7a
+cmake -DANDROID_ABI=armeabi-v7a -DCMAKE_TOOLCHAIN_FILE=../third_party/android-cmake/android.toolchain.cmake -DANDROID_NATIVE_API_LEVEL=16 -GNinja ..
+ninja 
+cd $HOME/boringssl
+mkdir build-arm64-v8a 
+cd build-arm64-v8a 
+cmake -DANDROID_ABI=arm64-v8a -DCMAKE_TOOLCHAIN_FILE=../third_party/android-cmake/android.toolchain.cmake -DANDROID_NATIVE_API_LEVEL=16 -GNinja ..
+ninja 
+cd $HOME/boringssl
+mkdir build-x86
+cd build-x86
+cmake -DANDROID_ABI=x86 -DCMAKE_TOOLCHAIN_FILE=../third_party/android-cmake/android.toolchain.cmake -DANDROID_NATIVE_API_LEVEL=16 -GNinja .. 
+ninja 
 ```
 
 ##### Compile Themis AAR
@@ -83,7 +101,7 @@ Specify paths to your SDK and NDK for gradle:
     export ANDROID_NDK_ROOT=/path/to/android/ndk
 ```
 
-Build Themis (both Java and Native part):
+Build Themis with BoringSSL (both Java and Native part):
 
 ```bash
     ./gradlew --info -Pboringssl_path=$HOME/boringssl build

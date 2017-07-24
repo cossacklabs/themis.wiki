@@ -68,7 +68,7 @@ Themis for Android uses Gradle build system. A gradle wrapper is included in the
 
 We used to have embedded OpenSSL for Android, but recently moved Themis to use BoringSSL. This is inline with the AOSP project, where newer Android versions also use BoringSSL. To build BoringSSL for Android,  follow [these](https://boringssl.googlesource.com/boringssl/+/HEAD/BUILDING.md#Building-for-Android) instructions.
 
-FOr Deian, you might also have to install some of the tools listed [here](https://github.com/cossacklabs/themis/blob/master/circle.yml#L9), notably `cmake`, `build-essential`, `ninja-build`.  
+For Debian, you might also have to install some of the tools listed [here](https://github.com/cossacklabs/themis/blob/master/circle.yml#L9), notably `cmake`, `build-essential`, `ninja-build`.  
 
 You should also install the latest [Android SDK](https://developer.android.com/sdk/index.html) and [Android NDK](https://developer.android.com/tools/sdk/ndk/index.html). 
 

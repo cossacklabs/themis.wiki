@@ -31,6 +31,8 @@ The default makefile is configured to build both static and shared libraries. Li
 
 Themis uses LibreSSL/OpenSSL engine libcrypto as a dependency right now. In future, we plan to broaden the support of different crypto implementation libraries (and provide our own in some rare cases).
 
+> Note: Themis for Android uses BoringSSL, see specific instructions in the corresponding section below.
+
 You need to install both the engine and its development header files. By default, Themis will build with system default libcrypto. If you need to use a custom libcrypto, set these two parameters: 
 
 - CRYPTO_ENGINE_INCLUDE_PATH: headers of LibreSSL/OpenSSL
@@ -140,9 +142,11 @@ Next, specify paths to your SDK and NDK for Gradle:
     export ANDROID_NDK_ROOT=/path/to/android/ndk
 
 
-Finally, build Themis (both Java and Native part):
+Finally, build Themis with BoringSSL (both Java and Native part):
 
-    ./gradlew build
+```bash
+    ./gradlew --info -Pboringssl_path=$HOME/boringssl build
+```
 
 It will build AAR (Android library project) ready for use in your application. If you want to use SecureSocket and SecureServerSocket classes, make sure you have declared INTERNET permission in your AndroidManifest.xml.
 

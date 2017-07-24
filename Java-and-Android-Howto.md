@@ -66,7 +66,7 @@ Use reference `.java` files from [src/wrappers/themis/java/com/cossacklabs/themi
 
 Themis for Android uses Gradle build system. A gradle wrapper is included in the root directory of the project.
 
-You should install the latest [Android SDK](https://developer.android.com/sdk/index.html) and [Android NDK](https://developer.android.com/tools/sdk/ndk/index.html). We used to have embedded OpenSSL for Android, but recently moved Themis to use BoringSSL. This is inline with the AOSP project, where newer Android versions also use BoringSSL. To build BoringSSL for Android, use:
+We used to have embedded OpenSSL for Android, but recently moved Themis to use BoringSSL. This is inline with the AOSP project, where newer Android versions also use BoringSSL. To build BoringSSL for Android, use:
 ```
 git clone https://boringssl.googlesource.com/boringssl 
 cd boringssl
@@ -92,6 +92,8 @@ cd build-x86
 cmake -DANDROID_ABI=x86 -DCMAKE_TOOLCHAIN_FILE=../third_party/android-cmake/android.toolchain.cmake -DANDROID_NATIVE_API_LEVEL=16 -GNinja .. 
 ninja 
 ```
+
+You should also install the latest [Android SDK](https://developer.android.com/sdk/index.html) and [Android NDK](https://developer.android.com/tools/sdk/ndk/index.html). 
 
 ##### Compile Themis AAR
 

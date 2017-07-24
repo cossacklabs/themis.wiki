@@ -129,8 +129,8 @@ Make sure that Themis is installed because Gothemis is a wrapper for Themis (use
 
 ### Android
 
-Themis uses BoringSSL with Android. To build BoringSSL for Android, use the following [commands](https://github.com/cossacklabs/themis/blob/master/circle.yml#L22-L25).
-You might also have to install some of the tools listed [here](https://github.com/cossacklabs/themis/blob/master/circle.yml#L9), notably `cmake`, `build-essential`, `ninja-build`.    
+Themis uses BoringSSL with Android. To build BoringSSL for Android, use the following [instructions](https://boringssl.googlesource.com/boringssl/+/HEAD/BUILDING.md#Building-for-Android).
+When using Debian, you might also have to install some of the tools listed [here](https://github.com/cossacklabs/themis/blob/master/circle.yml#L9), notably `cmake`, `build-essential`, `ninja-build`.    
 
 Themis for Android uses Gradle build system. A Gradle wrapper is included in the root directory of the project.
 

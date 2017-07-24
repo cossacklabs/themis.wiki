@@ -74,7 +74,8 @@ git checkout chromium-stable
 mkdir build
 cd build
 cmake ..
-make cp decrepit/libdecrepit.a crypto/
+make 
+cp decrepit/libdecrepit.a crypto/
 cd $HOME/boringssl
 mkdir build-armeabi-v7a
 cd build-armeabi-v7a

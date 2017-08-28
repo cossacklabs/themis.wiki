@@ -34,7 +34,11 @@ platform :ios, '8.0'
 pod 'themis'
 ```
 
-If you're using CP 1.0+, you may also need to add these to your Podfile:
+##### Transitive dependencies error
+
+If you're using CocoaPods 1.0+, and you include dynamic frameworks to your podfile, you might see `transitive dependencies` error. There's a huge discussion happening (https://github.com/cossacklabs/themis/issues/128, https://github.com/cossacklabs/themis/issues/219). 
+
+The current workaround is to add these to your Podfile:
 
 ```ruby
 pre_install do |installer|

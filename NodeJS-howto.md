@@ -42,6 +42,13 @@ To build and run tests, you can use:
 make test_basic
 ```
 
+To build and run jsthemis test suit, you can use:
+
+```bash
+make prepare_tests_all
+./build/tests/node.sh
+```
+
 All the tests need to be passed with no errors.
 
 ##### Installing jsthemis

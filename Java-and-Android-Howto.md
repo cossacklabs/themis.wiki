@@ -46,12 +46,10 @@ make install
 
 To build JNI code for Java, the build system needs to know the location of `jni.h` header. By default, it will be looking for the file in `$(JAVA_HOME)/include` directory. You may specify a different location by setting `JDK_INCLUDE_PATH` environment variable before running above `make` commands.
 
-To build/run tests, you can use:
+To build and run tests, you can use:
 
 ```bash
-make test
-build/tests/soter_test
-build/tests/themis_test
+make test_basic
 ```
 
 All the tests need to be passed with no errors.

@@ -34,12 +34,10 @@ make install
 
 If your path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
 
-To build/run tests, you can use:
+To build and run tests, you can use:
 
 ```bash
-make test
-build/tests/soter_test
-build/tests/themis_test
+make test_basic
 ```
 
 All the tests need to be passed with no errors.
@@ -52,12 +50,14 @@ To install ThemisPP, type:
 make themispp_install
 ```
 
-To build/run tests, you can:
+To build and run exactly Themispp suit, you can:
 
 ```bash
 make themispp_test
 build/tests/themispp_test
 ```
+
+(However this test is included in `test_basic`)
 
 ### Using ThemisPP in your project
 

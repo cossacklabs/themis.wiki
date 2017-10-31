@@ -35,12 +35,10 @@ make install
 ```
 If your path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
 
-To build/run tests, you can use:
+To build and run tests, you can use:
 
 ```bash
-make test
-build/tests/soter_test
-build/tests/themis_test
+make test_basic
 ```
 
 All the tests need to be passed with no errors.
@@ -62,6 +60,13 @@ require 'rubythemis';
 ```
 
 to your code.
+
+To build and run exactly Ruby test suit, you can use:
+
+```bash
+make prepare_tests_all
+./build/tests/rubythemis_test.sh
+```
 
 ## Examples
 

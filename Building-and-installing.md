@@ -17,7 +17,8 @@ Themis comes with a makefile that should serve you well for all the typical use 
 Makefile includes the following targets:
 - themis_shared: build only shared Themis library
 - themis_static: build only static Themis library
-- test_all: build test for Themis
+- test_basic: build and run basic/core test suit for Themis 
+- test: build and run all tests for Themis, except Android/iOS
 - all: build both - shared and static Themis libraries
 - install: build and install necessary headers and libraries in the system.
 

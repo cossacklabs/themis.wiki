@@ -35,12 +35,10 @@ make install
 
 If your path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it (but basically you'll just need to remember into which folder you directed Themis and navigate there).
 
-To build/run tests, you can use:
+To build and run tests, you can use:
 
 ```bash
-make test
-build/tests/soter_test
-build/tests/themis_test
+make test_basic
 ```
 
 All the tests need to be passed with no errors.
@@ -51,6 +49,13 @@ To install Themis for Python, type:
 
 ```python
 pip install pythemis
+```
+
+To build and run exactly pythemis test suit, you can use:
+
+```bash
+make prepare_tests_all
+./build/tests/pythemis_test.sh
 ```
 
 ### Using Themis in your Python project

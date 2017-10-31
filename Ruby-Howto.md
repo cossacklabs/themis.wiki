@@ -51,6 +51,18 @@ To install Themis for ruby, type:
 gem install rubythemis
 ```
 
+You can install rubythemis from sources like this:
+
+```bash
+make rubythemis_install
+```
+
+If you want to install rubythemis in user folder, use `GEM_INSTALL_OPTIONS` options:
+
+```bash
+GEM_INSTALL_OPTIONS=--user-install make rubythemis_install
+```
+
 ### Importing Themis into your project
 
 Add:

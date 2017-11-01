@@ -37,7 +37,7 @@ If your path is different, please see [Building and installing](https://github.c
 To build and run tests, you can use:
 
 ```bash
-make test_basic
+make test
 ```
 
 All the tests need to be passed with no errors.
@@ -53,11 +53,8 @@ make themispp_install
 To build and run exactly Themispp suit, you can:
 
 ```bash
-make themispp_test
-build/tests/themispp_test
+make themispp_test test_spp
 ```
-
-(However this test is included in `test_basic`)
 
 ### Using ThemisPP in your project
 

@@ -39,14 +39,13 @@ If your path is different, please see [Building and installing](https://github.c
 To build and run tests, you can use:
 
 ```bash
-make test_basic
+make test
 ```
 
 To build and run jsthemis test suit, you can use:
 
 ```bash
-make prepare_tests_all
-./build/tests/node.sh
+make prepare_tests_all test_js
 ```
 
 All the tests need to be passed with no errors.

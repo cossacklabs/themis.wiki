@@ -39,7 +39,7 @@ If your path is different, please see [Building and installing](https://github.c
 To build and run tests, you can use:
 
 ```bash
-make test_basic
+make test
 ```
 
 All the tests need to be passed with no errors.
@@ -50,6 +50,12 @@ Once the Themis library is installed, do:
 
 ```bash
 make phpthemis_install
+```
+
+To run tests for php test suit, you can run:
+
+```bash
+make prepare_tests_all test_php
 ```
 
 This will build and install phpthemis.so to the standard zend extension directory. To enable the extension, you should add this to your `php.ini` file:

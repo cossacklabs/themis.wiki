@@ -38,7 +38,7 @@ If your path is different, please see [Building and installing](https://github.c
 To build and run tests, you can use:
 
 ```bash
-make test_basic
+make test
 ```
 
 All the tests need to be passed with no errors.
@@ -54,8 +54,7 @@ pip install pythemis
 To build and run exactly pythemis test suit, you can use:
 
 ```bash
-make prepare_tests_all
-./build/tests/pythemis_test.sh
+make prepare_tests_all test_python
 ```
 
 ### Using Themis in your Python project

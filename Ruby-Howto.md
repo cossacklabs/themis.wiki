@@ -38,7 +38,7 @@ If your path is different, please see [Building and installing](https://github.c
 To build and run tests, you can use:
 
 ```bash
-make test_basic
+make test
 ```
 
 All the tests need to be passed with no errors.
@@ -73,11 +73,10 @@ require 'rubythemis';
 
 to your code.
 
-To build and run exactly Ruby test suit, you can use:
+To build and run exactly Ruby test suit (after its installation), you can use:
 
 ```bash
-make prepare_tests_all
-./build/tests/rubythemis_test.sh
+make prepare_tests_all test_ruby
 ```
 
 ## Examples

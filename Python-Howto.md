@@ -51,7 +51,7 @@ To install Themis for Python, type:
 pip install pythemis
 ```
 
-To build and run exactly pythemis test suit, you can use:
+To build and run exactly pythemis test suit (after it's installation), you can use:
 
 ```bash
 make prepare_tests_all test_python

@@ -17,8 +17,8 @@ Themis comes with a makefile that should serve you well for all the typical use 
 Makefile includes the following targets:
 - themis_shared: build only shared Themis library
 - themis_static: build only static Themis library
-- test_basic: build and run basic/core test suit for Themis 
-- test: build and run all tests for Themis, except Android/iOS
+- test: build and run core tests suit for Themis 
+- test_all: build and run all tests for Themis, except Android/iOS
 - all: build both - shared and static Themis libraries
 - install: build and install necessary headers and libraries in the system.
 
@@ -28,20 +28,48 @@ The default makefile is configured to build both static and shared libraries. Li
 
     make DEBUG=yes
 
-### LibreSSL / OpenSSL 
+### LibreSSL / OpenSSL
 
 Themis uses LibreSSL/OpenSSL engine libcrypto as a dependency right now. In future, we plan to broaden the support of different crypto implementation libraries (and provide our own in some rare cases).
 
-> Note: Themis uses BoringSSL with Andorid, see specific instructions in the corresponding section below.
+> Note: Themis uses BoringSSL with Android, see specific instructions in the corresponding section below.
 
 You need to install both the engine and its development header files. By default, Themis will build with system default libcrypto. If you need to use a custom libcrypto, set these two parameters: 
 
-- CRYPTO_ENGINE_INCLUDE_PATH: headers of LibreSSL/OpenSSL
-- CRYPTO_ENGINE_LIB_PATH: compiled libcrypto from LibreSSL/OpenSSL
+- `CRYPTO_ENGINE_INCLUDE_PATH`: headers of LibreSSL/OpenSSL
+- `CRYPTO_ENGINE_LIB_PATH`: compiled libcrypto from LibreSSL/OpenSSL
 
 You can do this via:
 
     make CRYPTO_ENGINE_INCLUDE_PATH=/opt/include CRYPTO_ENGINE_LIB_PATH=/opt/lib
+    
+### BoringSSL
+
+Themis uses BoringSSL engine libcrypto as a dependency for Android wrapper now. 
+
+First of all, you need to install engine. Please see instructions at [boringssl.googlesource.com](https://boringssl.googlesource.com/boringssl/+/HEAD/BUILDING.md#building).
+
+You can clone and compile BoringSSL like this.
+
+Please notice copying of `build/decrepit/libdecrepit.a` into `build/crypto` folder. This is needed for correct themis compilation.
+
+```bash
+export BORINGSSL_HOME=$HOME/boringssl
+
+cd $BORINGSSL_HOME && git clone https://boringssl.googlesource.com/boringssl && mkdir build && cd build && cmake .. && make && cp decrepit/libdecrepit.a crypto/
+```
+
+You need to install both the engine and its development header files. By default, Themis will build with system default libcrypto. If you need to use a custom libcrypto, set these two parameters: 
+
+- `ENGINE`: set `boringssl`
+- `CRYPTO_ENGINE_INCLUDE_PATH`: headers of BoringSSL
+- `CRYPTO_ENGINE_LIB_PATH`: folder with compiled libcrypto and libdecrepit
+
+You can use this `make` command:
+
+```
+make ENGINE=boringssl ENGINE_INCLUDE_PATH=$BORINGSSL_HOME/boringssl/include ENGINE_LIB_PATH=$BORINGSSL_HOME/boringssl/build/crypto BUILD_PATH=build_with_boringssl all
+```
 
 ### Choosing default algorithm parameters
 
@@ -126,12 +154,30 @@ To install ThemisPP, type:
 
 Make sure that Themis is installed because Gothemis is a wrapper for Themis (uses CGO). Make sure that you have a working [Go installation](https://golang.org/doc/install) and your $GOPATH is set properly. Then just "go get" the code:
 
-    go get github.com/cossacklabs/themis/gothemis/...
+    go get -u github.com/cossacklabs/themis/gothemis/...
 
 ### Android
 
-Themis uses BoringSSL with Android. To build BoringSSL for Android, use the following [instructions](https://boringssl.googlesource.com/boringssl/+/HEAD/BUILDING.md#Building-for-Android).
+Themis uses BoringSSL with Android. 
+
+First of all, compile BoringSSL on your machine, as [mentioned above](#boringssl).
+
+> Note: don't forget to copy `$BORINGSSL_HOME/build/crypto/decrepit/libdecrepit.a` into `$BORINGSSL_HOME/build/crypto` folder.
+
+To build BoringSSL for Android, use the following [instructions](https://boringssl.googlesource.com/boringssl/+/HEAD/BUILDING.md#Building-for-Android).
+
 When using Debian, you might also have to install some of the tools listed [here](https://github.com/cossacklabs/themis/blob/master/circle.yml#L9), notably `cmake`, `build-essential`, `ninja-build`.    
+
+You might find set of instruction we use below, consider to check latest instruction we use in the [circle.yml](https://github.com/cossacklabs/themis/blob/master/circle.yml) file:
+
+```bash
+cd $BORINGSSL_HOME/boringssl && mkdir build-x86 && cd build-x86 && cmake -DANDROID_ABI=x86 -DCMAKE_TOOLCHAIN_FILE=../third_party/android-cmake/android.toolchain.cmake -DANDROID_NATIVE_API_LEVEL=26 -GNinja .. && ninja -j 20
+
+cd $BORINGSSL_HOME/boringssl && mkdir build-armeabi-v7a && cd build-armeabi-v7a && cmake -DANDROID_ABI=armeabi-v7a -DCMAKE_TOOLCHAIN_FILE=../third_party/android-cmake/android.toolchain.cmake -DANDROID_NATIVE_API_LEVEL=26 -GNinja .. && ninja -j 20
+
+cd $BORINGSSL_HOME/boringssl && mkdir build-arm64-v8a && cd build-arm64-v8a && cmake -DANDROID_ABI=arm64-v8a -DCMAKE_TOOLCHAIN_FILE=../third_party/android-cmake/android.toolchain.cmake -DANDROID_NATIVE_API_LEVEL=26 -GNinja .. && ninja -j 20
+```
+
 
 Themis for Android uses Gradle build system. A Gradle wrapper is included in the root directory of the project.
 
@@ -141,19 +187,22 @@ Next, specify paths to your SDK and NDK for Gradle:
 
     export ANDROID_HOME=/path/to/android/sdk
     export ANDROID_NDK_ROOT=/path/to/android/ndk
+    export ANDROID_NDK=$ANDROID_NDK_ROOT
 
 
 Finally, build Themis with BoringSSL (both Java and Native part):
 
 ```bash
-    ./gradlew --info -Pboringssl_path=$HOME/boringssl build
+    ./gradlew --info -Pboringssl_path=$BORINGSSL_HOME/boringssl build
 ```
 
-It will build AAR (Android library project) ready for use in your application. If you want to use SecureSocket and SecureServerSocket classes, make sure you have declared INTERNET permission in your AndroidManifest.xml.
+It will build AAR (Android library project) ready for use in your application. AAR libraries located in the `build/outputs/aar/` folder.
+
+If you want to use SecureSocket and SecureServerSocket classes, make sure you have declared INTERNET permission in your AndroidManifest.xml.
 
 To run Android tests, connect your device(s) and run (make sure ADB is enabled in settings):
 
-    ./gradlew connectedAndroidTest
+    ./gradlew --info -Pboringssl_path=$BORINGSSL_HOME/boringssl connectedAndroidTest
 
 ### iOS/OSX
 

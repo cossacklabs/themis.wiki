@@ -41,10 +41,16 @@ Install Themis JNI wrapper:
 
 ```bash
 make themis_jni
-make install
 ```
 
 To build JNI code for Java, the build system needs to know the location of `jni.h` header. By default, it will be looking for the file in `$(JAVA_HOME)/include` directory. You may specify a different location by setting `JDK_INCLUDE_PATH` environment variable before running above `make` commands.
+
+On Mac OS you might need to explicitly point on Java headers:
+
+```
+export CFLAGS=-I/System/Library/Frameworks/JavaVM.framework/Headers
+make themis_jni
+```
 
 To build and run core tests, you can use:
 

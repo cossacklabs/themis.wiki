@@ -70,7 +70,7 @@ Use reference `.java` files from [src/wrappers/themis/java/com/cossacklabs/themi
 
 Themis for Android uses Gradle build system. A gradle wrapper is included in the root directory of the project.
 
-We used to have embedded OpenSSL for Android, but recently moved Themis to use BoringSSL. This is inline with the AOSP project, where newer Android versions also use BoringSSL. To build BoringSSL for Android,  follow [these](https://boringssl.googlesource.com/boringssl/+/HEAD/BUILDING.md#Building-for-Android) instructions.
+We used to have embedded OpenSSL for Android, but recently moved Themis to use BoringSSL. This is inline with the AOSP project, where newer Android versions also use BoringSSL. To build BoringSSL for Android, follow instructions under [Building and Installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing/) section.
 
 For Debian, you might also have to install some of the tools listed [here](https://github.com/cossacklabs/themis/blob/master/circle.yml#L9), notably `cmake`, `build-essential`, `ninja-build`.  
 
@@ -83,6 +83,7 @@ Specify paths to your SDK and NDK for gradle:
 ```bash
     export ANDROID_HOME=/path/to/android/sdk
     export ANDROID_NDK_ROOT=/path/to/android/ndk
+    export ANDROID_NDK=$ANDROID_NDK_ROOT
 ```
 
 Build Themis with BoringSSL (both Java and Native part):
@@ -91,12 +92,14 @@ Build Themis with BoringSSL (both Java and Native part):
     ./gradlew --info -Pboringssl_path=$HOME/boringssl build
 ```
 
-It will create AAR (Android library project) ready to be used in your application. If you want to use SecureSocket and SecureServerSocket classes, make sure you have declared INTERNET permission in your AndroidManifest.xml.
+It will create AAR (Android library project) ready to be used in your application. It will build AAR (Android library project) ready for use in your application. AAR libraries located in the `build/outputs/aar/` folder.
+
+If you want to use SecureSocket and SecureServerSocket classes, make sure you have declared INTERNET permission in your AndroidManifest.xml.
 
 To run Android tests, connect your device(s) and run (make sure ADB is enabled in settings):
 
 ```bash
-    ./gradlew connectedAndroidTest
+    ./gradlew --info -Pboringssl_path=$BORINGSSL_HOME/boringssl connectedAndroidTest
 ```
 
 ##### Using Themis your Android project

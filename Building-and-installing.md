@@ -162,13 +162,13 @@ Themis uses BoringSSL with Android.
 
 First of all, compile BoringSSL on your machine, as [mentioned above](#boringssl).
 
-> Note: don't forget to copy `$BORINGSSL_HOME/build/crypto/decrepit/libdecrepit.a` into `$BORINGSSL_HOME/build/crypto` folder.
+> Note: don't forget to copy `$BORINGSSL_HOME/build/crypto/decrepit/libdecrepit.a` 
+> into `$BORINGSSL_HOME/build/crypto` folder.
 
-To build BoringSSL for Android, use the following [instructions](https://boringssl.googlesource.com/boringssl/+/HEAD/BUILDING.md#Building-for-Android).
+To build BoringSSL for Android, use the following [instructions](https://boringssl.googlesource.com/boringssl/+/HEAD/BUILDING.md#Building-for-Android). When using Debian, you might also have to install some of the tools listed [here](https://github.com/cossacklabs/themis/blob/master/circle.yml#L9), notably `cmake`, `build-essential`, `ninja-build`.    
 
-When using Debian, you might also have to install some of the tools listed [here](https://github.com/cossacklabs/themis/blob/master/circle.yml#L9), notably `cmake`, `build-essential`, `ninja-build`.    
-
-You might find set of instruction we use below, consider to check latest instruction we use in the [circle.yml](https://github.com/cossacklabs/themis/blob/master/circle.yml) file:
+> Note:
+> If you feel confused building BoringSSL, you might open details to check instructions we use.
 
 ```bash
 cd $BORINGSSL_HOME/boringssl && mkdir build-x86 && cd build-x86 && cmake -DANDROID_ABI=x86 -DCMAKE_TOOLCHAIN_FILE=../third_party/android-cmake/android.toolchain.cmake -DANDROID_NATIVE_API_LEVEL=26 -GNinja .. && ninja -j 20
@@ -177,6 +177,7 @@ cd $BORINGSSL_HOME/boringssl && mkdir build-armeabi-v7a && cd build-armeabi-v7a 
 
 cd $BORINGSSL_HOME/boringssl && mkdir build-arm64-v8a && cd build-arm64-v8a && cmake -DANDROID_ABI=arm64-v8a -DCMAKE_TOOLCHAIN_FILE=../third_party/android-cmake/android.toolchain.cmake -DANDROID_NATIVE_API_LEVEL=26 -GNinja .. && ninja -j 20
 ```
+However consider to check latest instruction we use in the [circle.yml](https://github.com/cossacklabs/themis/blob/master/circle.yml) file.
 
 
 Themis for Android uses Gradle build system. A Gradle wrapper is included in the root directory of the project.

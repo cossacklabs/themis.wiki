@@ -168,7 +168,7 @@ First of all, compile BoringSSL on your machine, as [mentioned above](#boringssl
 To build BoringSSL for Android, use the following [instructions](https://boringssl.googlesource.com/boringssl/+/HEAD/BUILDING.md#Building-for-Android). When using Debian, you might also have to install some of the tools listed [here](https://github.com/cossacklabs/themis/blob/master/circle.yml#L9), notably `cmake`, `build-essential`, `ninja-build`.    
 
 > Note:
-> If you feel confused building BoringSSL, you might open details to check instructions we use.
+> If you feel confused building BoringSSL, you might check below instructions we use.
 
 ```bash
 cd $BORINGSSL_HOME/boringssl && mkdir build-x86 && cd build-x86 && cmake -DANDROID_ABI=x86 -DCMAKE_TOOLCHAIN_FILE=../third_party/android-cmake/android.toolchain.cmake -DANDROID_NATIVE_API_LEVEL=26 -GNinja .. && ninja -j 20

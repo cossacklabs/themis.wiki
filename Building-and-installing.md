@@ -194,7 +194,7 @@ Next, specify paths to your SDK and NDK for Gradle:
 Finally, build Themis with BoringSSL (both Java and Native part):
 
 ```bash
-    ./gradlew --info -Pboringssl_path=$BORINGSSL_HOME/boringssl build
+./gradlew --info -Pboringssl_path=$BORINGSSL_HOME/boringssl build
 ```
 
 It will build AAR (Android library project) ready for use in your application. AAR libraries located in the `build/outputs/aar/` folder.
@@ -203,7 +203,10 @@ If you want to use SecureSocket and SecureServerSocket classes, make sure you ha
 
 To run Android tests, connect your device(s) and run (make sure ADB is enabled in settings):
 
-    ./gradlew --info -Pboringssl_path=$BORINGSSL_HOME/boringssl connectedAndroidTest
+```bash
+./gradlew --info -Pboringssl_path=$BORINGSSL_HOME/boringssl connectedAndroidTest
+```
+
 
 ### iOS/OSX
 

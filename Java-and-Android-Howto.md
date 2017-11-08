@@ -52,6 +52,14 @@ export CFLAGS=-I/System/Library/Frameworks/JavaVM.framework/Headers
 make themis_jni
 ```
 
+If you want to compile themis_jni with BoringSSL, make sure to install BoringSSL as described in (Building and installing section)[https://github.com/cossacklabs/themis/wiki/Building-and-installing#boringssl], then run 
+
+```bash
+make clean ENGINE=boringssl CRYPTO_ENGINE_PATH=boringssl ENGINE_INCLUDE_PATH=$BORINGSSL_HOME/boringssl/include ENGINE_LIB_PATH=$BORINGSSL_HOME/boringssl/build/crypto BUILD_PATH=build_with_boringssl_jni all install themis_jni
+```
+
+In output folder (`/build` you will see `libthemis_jni` shared library).
+
 To build and run core tests, you can use:
 
 ```bash

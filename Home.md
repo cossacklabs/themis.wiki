@@ -5,17 +5,17 @@
 
 Themis is an open-source high-level cryptographic services library for mobile and server platforms, which provides secure data exchange and storage.
 
-If you'd like to understand a thing or two about Themis: 
+If you'd like to understand a thing or two about Themis, see: 
 
 - [What is Themis](What-is-Themis): a bird's eye view of Themis.
-- [Going deeper](Themis-in-depth): In-depth look at the architecture and construction of Themis.
-  * [Soter: core crypto library](Soter): In-depth look into the underlying cryptographic primitive layer in Themis, called Soter.
-    * [On cryptographic donors](Cryptographic-donors): Understand how we utilize existing open-source cipher implementations to make sure our solutions are based only on high-quality verified code.
-  * [Cryptosystems](Cryptosystems): a general explanation what a cryptosystem is, and how cryptosystems create Themis Objects.
-    * [Secure Message](Secure-Message-cryptosystem): cryptographic details of Secure Message object
-    * [Secure Session](Secure-Session-cryptosystem): cryptographic details of Secure Session object
-    * [Secure Cell](Secure-Cell-cryptosystem): cryptographic details of Secure Cell object
-    * [Secure Comparator](Secure-Comparator-cryptosystem): cryptographic details of Secure Comparator object
+- [Going deeper](Themis-in-depth): in-depth look at the architecture and construction of Themis.
+  * [Soter: core crypto library](Soter): the underlying cryptographic primitive layer in Themis.
+    * [On cryptographic donors](Cryptographic-donors): how we utilize the existing open-source cipher implementations to make sure our solutions are based only on high-quality verified code.
+  * [Cryptosystems](Cryptosystems): what they are (a general explanation) and how they create Themis Objects.
+    * [Secure Message](Secure-Message-cryptosystem): cryptographic details of Secure Message object.
+    * [Secure Session](Secure-Session-cryptosystem): cryptographic details of Secure Session object.
+    * [Secure Cell](Secure-Cell-cryptosystem): cryptographic details of Secure Cell object.
+    * [Secure Comparator](Secure-Comparator-cryptosystem): cryptographic details of Secure Comparator object.
 
 
 # USE THEMIS

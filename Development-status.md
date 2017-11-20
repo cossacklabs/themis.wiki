@@ -1,3 +1,3 @@
-If you're looking for something to contribute and gain yourself eternal respect, just pick things in the [issues list](https://github.com/cossacklabs/themis/issues), and let us know in the mailing list / raise an issue to make sure nobody's on it yet.
+If you're looking for something to contribute to and gain eternal respect, just pick the things in the [list of issues](https://github.com/cossacklabs/themis/issues) and let us know via [email](dev@cossacklabs.com) / through [Gitter](https://gitter.im/cossacklabs/themis), or raise an [Issue](https://github.com/cossacklabs/themis/issues) to make sure nobody's on it yet.
 
 Issues marked as '[enhancement](https://github.com/cossacklabs/themis/issues?utf8=%E2%9C%93&q=is%3Aissue%20is%3Aopen%20label%3Aenhancement%20)' are a good place to start.

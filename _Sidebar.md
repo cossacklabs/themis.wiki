@@ -30,6 +30,7 @@
   * [Possible Attacks on Themis](https://github.com/cossacklabs/themis/wiki/Possible-Attacks-on-Themis-Cryptosystems)
 
 - **[Contributing to Themis](Contribute)**
+  * [Contact us](contact-us)
   * [Credits and honourable mentions](Credits-and-honourable-mentions)
   * [Development status](Development-status)
   * [Development quickstart](Development-quickstart)

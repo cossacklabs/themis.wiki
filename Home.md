@@ -31,6 +31,7 @@ Themis is an open-source high-level cryptographic services library for mobile an
 # CONTRIBUTE
 
 - [Contributing to Themis](Contribute): how to contribute to Themis.
+  * [Contact us](contact-us): our contacts and links.
   * [Development status](Development-status): (an incomplete list of) things we're working on.
   * [Development quickstart](Development-quickstart): what you need to know to extend Themis.
   * [Directory structure](Directory-structure): what is where.

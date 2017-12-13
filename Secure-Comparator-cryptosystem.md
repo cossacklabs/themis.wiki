@@ -15,7 +15,7 @@ You might want to consult our whitepaper on Comparator's development and cryptog
 
 ## Secure Comparator availability in Themis
 
-Being recently introduced into mainline Themis code, Secure Comparator has yet to get all the shine and polish our other objects do have. However, Secure Comparator is already available in Go, C++, Ruby, Python, NodeJs, Java, Objective-C wrappers. Examples are coming closer to 0.9.5, which is considerably soon.
+Being recently introduced into mainline Themis code, Secure Comparator has yet to get all the shine and polish our other objects do have. However, Secure Comparator is already available in Go, C++, Ruby, Python, NodeJs, Java, Objective-C/Swift wrappers. Examples are coming :)
 
 # Protocol
 

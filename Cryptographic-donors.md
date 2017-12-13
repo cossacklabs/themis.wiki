@@ -29,6 +29,6 @@ However:
 
 ## Controlling backends
 
-What to use as a default backend is a matter of taste and specific constraints of the task in question. So in 0.9.5 release, Themis' `make` system will enable you to build Themis based on different backends yourself. 
+What to use as a default backend is a matter of taste and specific constraints of the task in question. So in [0.9.5](https://github.com/cossacklabs/themis/releases/tag/0.9.5) release, Themis' `make` system will enable you to build Themis based on different backends yourself. 
 
 Our goal is not only to keep developing Themis with the best implementations of the best cryptographic algorithms available under the hood. Our goal lies as much in being able to consciously choose the optimal cryptographic algorithms for each use-case, on every Themis build.

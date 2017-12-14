@@ -1,6 +1,6 @@
 # Contributing to Themis
 
-Themis is an open-source, Apache 2 licensed software, maintained by [Cossack Labs](https://www.cossacklabs.com) for building reliable cryptography in our products: [Acra](https://www.github.com/cossacklabs/acra), [Hermes](https://www.cossacklabs.com/hermes) and [Toughbase](https://www.cossacklabs.com/toughbase). You can hack it any way you want and contribute things back if you need something more than what we provide. As a development company, we focus on implementing features that are important to our products but would gladly spend some time to make Themis useful for everybody.
+Themis is an open-source, Apache 2 licensed software, maintained by [Cossack Labs](https://www.cossacklabs.com) for building reliable cryptography in our products: [Acra](https://www.github.com/cossacklabs/acra), [Hermes](https://github.com/cossacklabs/hermes-core) and [Toughbase](https://www.cossacklabs.com/toughbase). You can hack it any way you want and contribute things back if you need something more than what we provide. As a development company, we focus on implementing features that are important to our products but would gladly spend some time to make Themis useful for everybody.
 
 We highly encourage you to: 
 
@@ -9,8 +9,7 @@ We highly encourage you to:
   - Participate in the theoretical development and design of Themis in the corresponding [Google Group](https://groups.google.com/d/forum/devthemis).
   - Add something new to Themis. There is a certain design scheme according to which we'd like to keep developing Themis, and if your contributions fall along with it, we'd be more than glad to accept some fundamental additions. It's better to discuss the subject using [email](mailto:dev@cossacklabs.com) or our Google Group before taking action.
 
-
-Every commit that goes into the master branch is audited and reviewed by somebody from Cossack Labs, so don't be surprised if it takes longer than you expect. 
+Every commit that goes into the master branch is audited and reviewed by somebody from Cossack Labs, don't be surprised if the review takes longer than you expect. 
 
 ## "I'd like to help somehow, but don't know what will be useful. What should I do?"
 

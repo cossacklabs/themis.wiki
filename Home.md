@@ -14,10 +14,10 @@ Themis is an open-source high-level cryptographic services library for mobile an
 * [Soter: core crypto library](Soter): the underlying cryptographic primitive layer in Themis.
 * [On cryptographic donors](Cryptographic-donors): making sure our solutions are based only on high-quality verified code through utilising the existing open-source cipher implementations.
 * [Cryptosystems](Cryptosystems): what they are and how they create Themis Objects (a general explanation).
-    * [Secure Message](Secure-Message-cryptosystem): cryptographic details of Secure Message object.
-    * [Secure Session](Secure-Session-cryptosystem): cryptographic details of Secure Session object.
-    * [Secure Cell](Secure-Cell-cryptosystem): cryptographic details of Secure Cell object.
-    * [Secure Comparator](Secure-Comparator-cryptosystem): cryptographic details of Secure Comparator object.
+    * [Secure Message](Secure-Message-cryptosystem): asymmetric encryption for data transfer.
+    * [Secure Session](Secure-Session-cryptosystem): asymmetric encryption based on ephemeral keys.
+    * [Secure Cell](Secure-Cell-cryptosystem): container for symmetric/storage encryption.
+    * [Secure Comparator](Secure-Comparator-cryptosystem): ZKP implementation (comparing shared secret, without revealing it to potentially dishonest party).
 
 # USE THEMIS
 

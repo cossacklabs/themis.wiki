@@ -1,5 +1,5 @@
 [[/images/logo.png]]
-#### Welcome to Themis 0.9.5 official documentation. 
+#### Welcome to Themis 0.9.6 official documentation. 
 
 # LEARN THEMIS
 

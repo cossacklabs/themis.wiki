@@ -5,11 +5,11 @@
 The **ruby** extension provides access to the features and functions of the Themis cryptographic library:
 
 - **[Key generation](#keypair-generation)**: the creation of public/private key pairs, used in Secure Message and Secure Session.
-- **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
-- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record based data through symmetric encryption and data authentication. AES GCM / AES CTR containers.
-- **[Secure Session](#secure-session)**: the establishment of a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
+- **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on the key choice), AES GCM containers.
+- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record-based data through symmetric encryption and data authentication. AES GCM / AES CTR container.
+- **[Secure Session](#secure-session)**: establishing a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES containers.
 
-You can learn more about the Themis library in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
+You can learn more about Themis in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
 
 ## Quickstart
 
@@ -17,23 +17,23 @@ You can learn more about the Themis library in our [general documentation](https
 
 ##### Requirements
 
-In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages.
+In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (because it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages.
 
 ##### Installing Themis
 
-Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
+Get the source code of Themis from [GitHub](https://www.github.com/cossacklabs/themis):
 
 ```console
 git clone https://github.com/cossacklabs/themis.git
 ```
 
-Note that the default installation process assumes the use of the standard LibreSSL/OpenSSL library and will install Themis to the standard /usr/lib and /usr/include locations.
+Note that the default installation process assumes the use of the standard LibreSSL/OpenSSL library and will install Themis to the standard `/usr/lib` and `/usr/include` locations.
 
 In a typical case, all you need to do is:
 ```console
 make && sudo make install
 ```
-If your path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
+If your installation path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
 
 To build and run tests, you can use:
 
@@ -45,19 +45,19 @@ All the tests need to be passed with no errors.
 
 ##### Installing Rubythemis
 
-To install Themis for ruby, type:
+To install Themis for Ruby, type:
 
 ```console
 gem install rubythemis
 ```
 
-You can install rubythemis from sources like this:
+You can install `rubythemis` from the following source:
 
 ```console
 make rubythemis_install
 ```
 
-If you want to install rubythemis in user folder, use `GEM_INSTALL_OPTIONS` options:
+If you want to install rubythemis in the user folder, use `GEM_INSTALL_OPTIONS` options:
 
 ```console
 GEM_INSTALL_OPTIONS=--user-install make rubythemis_install
@@ -65,15 +65,13 @@ GEM_INSTALL_OPTIONS=--user-install make rubythemis_install
 
 ### Importing Themis into your project
 
-Add:
+Add the following to your code:
 
 ```ruby
 require 'rubythemis'
 ```
 
-to your code.
-
-To build and run exactly Ruby test suit (after its installation), you can use:
+To build and run the Ruby test suit (after its installation), you can use:
 
 ```console
 make prepare_tests_all test_ruby
@@ -83,7 +81,7 @@ make prepare_tests_all test_ruby
 
 * You can see Themis in action with Ruby in our [Building Secure Chat](https://www.cossacklabs.com/building-secure-chat) blog post and its accompanying [github repo](https://github.com/cossacklabs/mobile-websocket-example).
 
-* Some code samples for Themis objects available in [docs/examples/ruby](https://github.com/cossacklabs/themis/tree/master/docs/examples/ruby) folder.
+* Some code samples for Themis objects are available in [docs/examples/ruby](https://github.com/cossacklabs/themis/tree/master/docs/examples/ruby) folder.
 
 
 ## Using Themis
@@ -92,9 +90,9 @@ make prepare_tests_all test_ruby
 
 ##### Private/public keypair generation
 
-Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosyst)
+Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the key type that is being generated. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosyst)
 
-> WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
+> WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the protection guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
@@ -119,11 +117,11 @@ private_key, public_key generator.ec # or generator.rsa
 
 #### Secure Message
 
-The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases that don't require frequent sequential message exchange and/or in low-bandwidth contexts. This is secure enough to exchange messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
+The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases that don't require frequent sequential message exchange and/or in low-bandwidth contexts. It is secure enough for exchanging messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
 
 The Secure Message functions offer two modes of operation:
 
-In **Sign/Verify** mode, the message is signed using the sender's private key and is verified by the receiver using the sender's public key. The message is packed in a suitable container and ECDSA is used by default to sign the message (when RSA key is used, RSA+PSS+PKCS#7 digital signature is used).
+In **Sign/Verify** mode, the message is signed using the sender's private key and is verified by the receiver using the sender's public key. The message is packed into a suitable container and ECDSA is used by default to sign the message (when RSA key is used, RSA+PSS+PKCS#7 digital signature is used).
 
 In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly generated key (in RSA) or a key derived by ECDH (in ECDSA), via symmetric algorithm with Secure Cell in seal mode (keys are 256 bits long).
 
@@ -145,13 +143,13 @@ def s_verify(public_key, message)
 ```
 
 Description:
-- `Smessage` - encrypted secure message
+- `Smessage` - encrypted secure message.
   - `initialize(private_key, peer_public_key)` - initialise encrypted Secure Message object with _private_key_ and _peer_public_key_. Raises ThemisError on failure.
-  - `wrap(message)` - wrap _message_. Return encrypted secure message container as binary string. Raises ThemisError on failure.
+  - `wrap(message)` - wrap _message_. Return encrypted Secure Message container as a binary string. Raises ThemisError on failure.
   - `unwrap(message)` - unwrap _message_. Return decrypted message. Raises ThemisError on failure.
 - signed secure message
-  - s_sign(private_key, message) - Sign message with private_key. Return signed Secure Message container as binary string. Raises ThemisError on failure.
-  - s_verify(public_key, message) - Verify binary string contained signed Secure Message container with public_key. Return plain string. Raises ThemisError on failure.
+  - s_sign(private_key, message) - Sign message with private_key. Return signed Secure Message container as a binary string. Raises ThemisError on failure.
+  - s_verify(public_key, message) - Verify binary string containing signed Secure Message container with public_key. Return plain string. Raises ThemisError on failure.
 
 ##### Example
 

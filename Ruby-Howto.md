@@ -125,8 +125,6 @@ In **Sign/Verify** mode, the message is signed using the sender's private key an
 
 In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly generated key (in RSA) or a key derived by ECDH (in ECDSA), via symmetric algorithm with Secure Cell in seal mode (keys are 256 bits long).
 
-The mode is selected by the sender supplying a valid public key of the receiver (encrypt/decrypt) or setting this parameter to NULL, or an empty string to use sign/verify.
-
 You can [read more](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) about Secure Message's cryptographic internals.
 
 ##### Secure Message interface:
@@ -214,18 +212,18 @@ Secure Cell functions will produce:
 - _cell_: the encrypted data
 - _authentication tag_: some authentication data
 
-The purpose of the optional "context information" (i.e. a database row number or file name) is to establish a secure association between this context and the protected data. In short, even when the password is known, if the context is incorrect, then decryption will fail.
+The purpose of the optional "context information" (i.e. a database row number or filename) is to establish a secure association between this context and the protected data. In short, even when the password is known, if the context is incorrect, the decryption will fail.
 
-The purpose of the authentication data is to validate that given a correct password (and context), the decrypted data is indeed the same as the original source data.
+The purpose of using the authentication data is to validate that given a correct password (and context), the decrypted data is indeed the same as the original source data.
 
-The authentication data must be stored somewhere. The most convenient way is to simply be appended it to the encrypted data, but this is not always possible due to the storage architecture of your application. The Secure Cell functions offer variants that address this issue in different ways.
+The authentication data must be stored somewhere. The most convenient way is to simply append it to the encrypted data, but this is not always possible due to the storage architecture of your application. The Secure Cell functions offer variants that address this issue in different ways.
 
-The encryption algorithm used by Secure Cell (by default) is AES-256. The generated authentication data is 16 bytes long.
+The encryption algorithm used by Secure Cell (by default) is AES-256. The length of the generated authentication data is 16 bytes.
 
 Secure Cell is available in 3 modes:
 
-- **[Seal mode](#secure-cell-seal-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
-- **[Token protect mode](#secure-cell-token-protect-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
+- **[Seal mode](#secure-cell-seal-mode)**: the mode that is the most secure and easy to use. This is your best choice most of the time.
+- **[Token protect mode](#secure-cell-token-protect-mode)**: the mode that is the most secure and easy to use. Also your best choice most of the time.
 - **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used carefully.
 
 You can [learn more](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) about the underlying considerations, limitations, and features.
@@ -243,11 +241,11 @@ end
 Description:
 
 - `initialize(key, mode)` - initialise Secure Cell object with _key_ and _mode_. _mode_ can be:
-  - `FULL_MODE` - for Seal mode
-  - `AUTO_SPLIT_MODE` - for Token-protect mode
-  - `USER_SPLIT_MODE` - for Context-imprint mode
-- `encrypt(message, context = nil)` - encrypt _message_ with optional _context_. Return encrypted string in Seal and Context_imprint modes and an array of two strings (encrypted string and token) in Token-protect mode. Raise ThemisError on failure.
-- `decrypt(message, context = nil)` - decrypt _message_ with optional _context_. Return decrypted string. Raise ThemisError on failure.
+  - `FULL_MODE` - for Seal mode.
+  - `AUTO_SPLIT_MODE` - for Token-protect mode.
+  - `USER_SPLIT_MODE` - for Context-imprint mode.
+- `encrypt(message, context = nil)` - encrypt _message_ with optional _context_. Return encrypted string in Seal and Context_imprint modes and an array of two strings (encrypted string and token) in Token-protect mode. Raises ThemisError on failure.
+- `decrypt(message, context = nil)` - decrypt _message_ with optional _context_. Return decrypted string. Raises ThemisError on failure.
 
 ##### Examples
 
@@ -313,20 +311,20 @@ decrypted_message = scell_user_split.decrypt(encrypted_message, context)
 
 #### Secure Session
 
-Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is bound to a specific session context.
+Secure Session is a sequence- and session-dependent, stateful messaging system. It is suitable for protecting long-lasting peer-to-peer message exchanges where the secure data exchange is bound to a specific session context.
 
 Secure Session operates in two stages: **session negotiation** where the keys are established and cryptographic material is exchanged to generate ephemeral keys and **data exchange** the where exchanging of messages can be carried out between peers.
 
 You can [read a more detailed description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) of the process.
 
-Put simply, Secure Session takes the following form:
+Put simply, Secure Session takes place as follows:
 
-- Both clients and server construct a Secure Session object, providing
+- Both clients and a server construct a Secure Session object, providing:
     - an arbitrary identifier,
     - a private key, and
     - a callback function that enables it to acquire the public key of the peers with which they may establish communication.
-- A client will generate a "connect request" and by whatever means it will dispatch that to the server.
-- A server will enter a negotiation phase in response to a client's "connect request"
+- The client will generate a "connection request" and will dispatch that to the server by whatever means available.
+- The server will enter a negotiation phase in response to the client's "connection request".
 - Clients and servers will exchange messages until a "connection" is established.
 - Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
@@ -355,19 +353,19 @@ Raises ThemisError on failure.
 - `connect_request` - Return connection initialisation message; Raises ThemisError on failure.
 - `connect` - Create connection initialisation message and send it to peer. Raises ThemisError on failure.
 - `wrap(message)` - return ready for sending encrypted message. Raises ThemisError on failure.
-- `unwrap(message)` - return pair with unwrapped message status and unwrapped message. If unwrapped message status is equal to Themis::SEND_AS_IS unwrapped message must be sent to the peer without any corrections. In other case unwrapped message is a plain message received from the peer. Raises ThemisError on failure.
+- `unwrap(message)` - return a pair with unwrapped message status and unwrapped message. If unwrapped message status is equal to Themis::SEND_AS_IS unwrapped message must be sent to the peer without any corrections. In other cases, an unwrapped message is a plain message received from the peer. Raises ThemisError on failure.
 
 ##### Secure Session Workflow
 
 Secure Session can be used in two ways:
- - send/receive - when communication flow is fully controlled by secure session object
- - wrap/unwrap - when communication controlled by the user.
+ - send/receive - when communication flow is fully controlled by a Secure Session object.
+ - wrap/unwrap - when communication is controlled by the user.
 
-> NOTE: We consider **wrap/unwrap** more fit for typical Ruby frameworks (we've looked into Ruby on Rails and Eventmachine), so present examples for wrap/unwrap only. However, if you find that a fully-automatic send/receive might be a good use case for anything, let us know.
+> NOTE: We consider **wrap/unwrap** more fit for typical Ruby frameworks (we've looked into Ruby on Rails and Eventmachine), so the present examples are for wrap/unwrap only. However, if you find that a fully-automatic send/receive might be a good use case for something, [let us know](https://github.com/cossacklabs/themis/wiki/contact-us).
 
-Secure Session has two parties that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication.
+Secure Session has two parts that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication.
 
-Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
+Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from a local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
 
 ##### Wrap/Unwrap
 

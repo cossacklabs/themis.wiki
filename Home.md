@@ -1,5 +1,5 @@
 [[/images/logo.png]]
-#### Welcome to Themis 0.9.6 official documentation. 
+#### Welcome to the official documentation of Themis 0.9.6  
 
 # LEARN THEMIS
 
@@ -22,10 +22,10 @@ Themis is an open-source high-level cryptographic services library for mobile an
 # USE THEMIS
 
 - [Building and installing](Building-and-installing): detailed instructions for when the default installation scenario fails (this is rare, but not impossible).
-- [Using Themis](Using-Themis) notes.
+- Notes on [using Themis](Using-Themis).
 - Language references: [Android](Java-and-Android-Howto), [Swift](Swift-Howto), [Objective-C](Objective-C-Howto), [Python](Python-Howto), [PHP](PHP-Howto), [Ruby](Ruby-Howto), [C++](CPP-Howto), [Go](Go-HowTo), [JavaScript](NodeJS-howto)
-- [Advice on key management](Key-management): a few notes you may find useful.
-- [Using Themis Server](Using-Themis-Server): a brief introduction to Themis Server, an interactive debugging environment for Themis.
+- [Advice on key management](Key-management): something you may find useful.
+- [Using Themis Server](Using-Themis-Server): a brief introduction to Themis Server — an interactive debugging environment for Themis.
 - [FAQ](FAQ): Frequently Asked Questions.
 
 # CONTRIBUTE
@@ -35,5 +35,5 @@ Themis is an open-source high-level cryptographic services library for mobile an
   * [Development status](Development-status): (an incomplete list of) things we're working on.
   * [Development quickstart](Development-quickstart): what you need to know to extend Themis.
   * [Directory structure](Directory-structure): what is where.
-  * [Leaving OpenSSL](Leaving-OpenSSL): what's wrong with OpenSSL, why we'd like to leave it.
+  * [Leaving OpenSSL](Leaving-OpenSSL): what's wrong with OpenSSL and why we'd like to leave it.
   * [Advanced features](Advanced-features): notes on introducing advanced and experimental features to Themis.

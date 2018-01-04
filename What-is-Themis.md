@@ -42,9 +42,9 @@ It is checked to compile on:
 
 * **Android**:
 
-     * Samsung Galaxy Note 2 (Korean, SHV-E250K), Android 4.4.2;
-     * Samsung Galaxy Gio (GT-S5660, Cyanogenmod 11), Android 4.4.4);
-     * Lenovo K920, Android 5.0.2.
+     * Android 4.4.2 (tested on Samsung Galaxy Note 2 (Korean, SHV-E250K);
+     * Android 4.4.4 (tested on Samsung Galaxy Gio (GT-S5660, Cyanogenmod 11);
+     * Android 5.0.2 (tested on Lenovo K920).
 
 * **iOS** 
      * iOS 8, iOS 9 on armv7, armv7s, arm64.

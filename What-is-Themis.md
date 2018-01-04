@@ -58,11 +58,76 @@ Themis currently depends on **libcrypto** engine from LibreSSL / OpenSSL. We pla
 
 ### Getting Themis
 
-You can fetch Themis from GitHub:
+You can **fetch Themis from GitHub**:
 
-	git clone https://github.com/cossacklabs/themis
+1. Fetch the repository: git clone https://github.com/cossacklabs/themis.git.
+2. Make sure OpenSSL/LibreSSL + OpenSSL/LibreSSL Dev package (libssl-dev) are installed at typical paths: `/usr/lib`, `/usr/include` (`/usr/local/*` for macOS). 
+3. Make sure the typical GCC/clang environment is installed.
+4. Type 'make install' and you're done (in most of the cases).
 
-then follow the [installation documentation](https://github.com/cossacklabs/themis/wiki/Building-and-installing) and [language-specific howtos](https://github.com/cossacklabs/themis/wiki/Using-Themis).
+Or you can **install Themis from the Cossack Labs own repository**.
+
+_For Ubuntu/Debian:_
+
+
+**1. Import the public key used by Cossack Labs to sign packages:**
+```console
+wget -qO - https://pkgs.cossacklabs.com/gpg | sudo apt-key add -
+```
+> Note: If you wish to validate key fingerprint, it is: `29CF C579 AD90 8838 3E37 A8FA CE53 BCCA C8FF FACB`.
+
+**2. You may need to install the apt-transport-https package before proceeding:**
+```console
+sudo apt-get install apt-transport-https
+```
+**3. Add Cossack Labs repository to your `sources.list`.**
+You should add a line that specifies your OS name and the release name:
+```console
+deb https://pkgs.cossacklabs.com/stable/$OS $RELEASE main
+```
+* `$OS` should be `debian` or `ubuntu`.
+* `$RELEASE` should be one of Debian or Ubuntu release names. You can determine this by running `lsb_release -cs`, if you have `lsb_release` installed.
+
+For example, if you are running *Debian 9 "Stretch"*, run:
+
+```console
+echo "deb https://pkgs.cossacklabs.com/stable/debian stretch main" | \
+  sudo tee /etc/apt/sources.list.d/cossacklabs.list
+```
+**4. Reload local package database:**
+```console
+sudo apt-get update
+```
+**5. Install the package**
+```console
+sudo apt-get install libthemis
+```
+
+_For CentOS / RHEL / OEL_
+
+> Note: We only build RPM packages for x86_64.
+
+**1. Import the public key used by Cossack Labs to sign packages:**
+
+```console
+sudo rpm --import https://pkgs.cossacklabs.com/gpg
+```
+> Note: If you wish to validate key fingerprint, it is: `29CF C579 AD90 8838 3E37 A8FA CE53 BCCA C8FF FACB`.
+
+**2. Create a Yum repository file for Cossack Labs package repository:**
+
+```console
+wget -qO - https://pkgs.cossacklabs.com/stable/centos/cossacklabs.repo | \
+  sudo tee /etc/yum.repos.d/cossacklabs.repo
+```
+**3. Install the package:**
+
+```console
+sudo yum install libthemis
+```
+You're done!
+
+Also, make sure to check out the [installation documentation](https://github.com/cossacklabs/themis/wiki/Building-and-installing) page and [language-specific howtos](https://github.com/cossacklabs/themis/wiki/Using-Themis).
 
 ### Getting in touch
 

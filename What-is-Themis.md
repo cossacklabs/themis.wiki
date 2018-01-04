@@ -9,8 +9,7 @@ Themis is a portable, cross-platform implementation of several cryptosystems:
 * *Secure Message*: general purpose cryptographic system aimed at securing communication between two parties;
 * *Secure Session*: cryptographic system aimed at maintaining a messaging session between two peers, with the session-wise protection of their data exchange;
 * *Secure Cell*: cryptographic system aimed at storing data encrypted with a symmetric key, with additional security guarantees;
-* *Secure Comparator*: 
-Secure Comparator: Zero-Knowledge Proof-based protocol built around SMP with ECC math, augmented with additional checks and features;
+* *Secure Comparator*: Zero-Knowledge Proof-based protocol built around SMP with ECC math, augmented with additional checks and features;
 
 ... all wrapped as nice high-level objects that are easy to use in your favourite environment.
 

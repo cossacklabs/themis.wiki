@@ -49,7 +49,7 @@ It is checked to compile on:
 * **iOS** 
      * iOS 8, iOS 9 on armv7, armv7s, arm64.
 
-Themis is available as the original C library and has Python, Objective-C, Ruby, PHP, NodeJS, C++, GoLang, Java Native, and Android wrappers.
+Themis is available as the original C library and has [Python](https://github.com/cossacklabs/themis/wiki/Python-Howto), [Objective-C](https://github.com/cossacklabs/themis/wiki/Objective-C-Howto), [Ruby](https://github.com/cossacklabs/themis/wiki/Ruby-Howto), [PHP](https://github.com/cossacklabs/themis/wiki/PHP-Howto), [NodeJS](https://github.com/cossacklabs/themis/wiki/NodeJS-Howto), [C++](https://github.com/cossacklabs/themis/wiki/CPP-Howto), [GoLang](https://github.com/cossacklabs/themis/wiki/Go-HowTo), [Java Native](https://github.com/cossacklabs/themis/wiki/Java-and-Android-Howto#building-themis-for-java), and [Android](https://github.com/cossacklabs/themis/wiki/Java-and-Android-Howto#building-themis-for-android) wrappers.
 
 ### Dependencies
 

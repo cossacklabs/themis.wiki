@@ -28,8 +28,8 @@ Secure Message comes in two flavours: **signed message** (integrity and authenti
 
 Secure Message may be used in two modes:
 
-1. sign/verify (integrity and authenticity only)
-2. encrypt/decrypt (confidentiality, integrity and authenticity)
+1. sign/verify (integrity and authenticity only);
+2. encrypt/decrypt (confidentiality, integrity and authenticity; authenticity is provided through the use of EC cryptography).
 
 In _sign/verify mode_ message will be signed by the appropriate signature algorithm (ECDSA by default) and packed into `THEMIS_SIGNED_MESSAGE_CONTAINER`.
 

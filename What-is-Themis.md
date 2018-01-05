@@ -18,49 +18,37 @@ Themis is licensed under _Apache license 2.0_.
 
 ### Availability
 
-Themis supports **Linux, Windows, macOS, iOS, and Android** on i386/x86_64, armv* and various Android architectures.
+Themis supports **Linux, Windows, macOS, iOS, and Android** on i386/x86_64, arm and various Android architectures.
 
 Latest Themis release was tested on these OS:
 
 * **Linux:**
 
-    * Debian 7 "Wheezy", Debian 8 "Jessie", Debian 9 "Stretch"; both i386 and x86_64
-    * CentOS 7, x86_64;
-    * Ubuntu 14.04 "Trusty Tahr", Ubuntu 16.04 "Xenial Xerus", Ubuntu 16.10 "Yakkety Yak", Ubuntu 17.04 "Zesty Zapus"; both i386 and x86_64.
-
-* **macOS:** 
-
-    * 10.12, 10.13; x86_64.
-
-* **Android:**
-
-     * Android 6, 7, 8; arm64.
-
-* **iOS:** 
-     * iOS10, iOS11; arm64.
-
-Previous versions of Themis (0.9.4) were tested on these OS as well. We cannot guarantee its support, but haven't received any issues yet.
-
-* **Linux:**
-    * CentOS 6, x86_64.
+    * Debian 7, Debian 8, Debian 9 on i386/x86_64;
+    * CentOS 6&ast;, CentOS 7 on x86_64;
+    * Ubuntu 14.04, Ubuntu 16.04, Ubuntu 16.10, Ubuntu 17.04 on i386/x86_64.
 
 * **Windows:** 
 
-    * MS Windows 7, 8, 10; both i386 and x86_64.
-    * MS Windows 8 - 32bit.
+    * MS Windows 7&ast;, 10&ast; on x86_64;
+    * MS Windows 8&ast; on i386/x86_64.
 
 * **macOS:** 
 
-    * 10.10, 10.11 x86_64.
+    * 10.10&ast;, 10.11&ast; on x86_64; 
+    * 10.12, 10.13 on x86_64.
 
 * **Android:**
 
-     * Android 4.4.2 (tested on Samsung Galaxy Note 2 (Korean, SHV-E250K);
-     * Android 4.4.4 (tested on Samsung Galaxy Gio (GT-S5660, Cyanogenmod 11);
-     * Android 5.0.2 (tested on Lenovo K920).
+     * Android 4.4&ast;, Android 5.0&ast; on arm64;
+     * Android 6, 7, 8 on arm64.
 
 * **iOS:** 
-     * iOS 8, iOS 9 on armv7, armv7s, arm64.
+     * iOS8&ast;, iOS9&ast; on armv7, armv7s, arm64;
+     * iOS10, iOS11 on arm64.
+
+&ast; — previous versions of Themis (0.9.4) were tested on these OS as well. We cannot guarantee its support, but haven't received any issues yet.
+
 
 Themis is available as the original C library and has [Python](https://github.com/cossacklabs/themis/wiki/Python-Howto), [Objective-C](https://github.com/cossacklabs/themis/wiki/Objective-C-Howto), [Ruby](https://github.com/cossacklabs/themis/wiki/Ruby-Howto), [PHP](https://github.com/cossacklabs/themis/wiki/PHP-Howto), [NodeJS](https://github.com/cossacklabs/themis/wiki/NodeJS-Howto), [C++](https://github.com/cossacklabs/themis/wiki/CPP-Howto), [GoLang](https://github.com/cossacklabs/themis/wiki/Go-HowTo), [Java Native](https://github.com/cossacklabs/themis/wiki/Java-and-Android-Howto#building-themis-for-java), and [Android](https://github.com/cossacklabs/themis/wiki/Java-and-Android-Howto#building-themis-for-android) wrappers.
 

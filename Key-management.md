@@ -1,18 +1,17 @@
 ## Key management
 
-In the current version of Themis, key management is left to the discretion of the end-user. However, we've got some advice and helpful tips for those willing to carry out a truly secure development. The highest level of cryptography is negligible if your keys are not protected well. 
+In the current version of Themis, key management is left to the discretion of the end user. However, we've got some helpful tips for those willing to develop in a truly secure way. And the highest level of cryptography is negligible if your keys are not protected well. 
 
 ### Generating keys
 
 A good key should be as random as possible. 
 
-Do not "construct" keys yourself and don't use "secret strings" directly as keys. If possible, use a strong random number generator for key generation. If you really need to use a secret password, pass it through a key derivation function (a one-way hash function that will make it look like a random key).
+Do not "construct" keys yourself and don't use "secret strings" as keys. If possible, use a strong random number generator for key generation.
+If possible, verify your random number generator using some statistical test suite (currently we use NIST STS to check RNGs). While passing statistical tests does not guarantee that your RNG is good, failing them surely proves it is bad and predictable. You can use our key generation function (derived from OpenSSL) to generate your keys.
 
-In the perfect world, the way to generate long-term keys (any key used more than once is considered to be a long-term key) is to use a dedicated machine or device located in a separate room, not connected to the network (even private or corporate), which only allows authorized personnel to administer it. Of course, there will be some simplifications in a way you implement it in the real world.
+In a perfect world, the way to generate long-term keys (any key used more than once is considered to be a long-term key) is to use a dedicated machine or device placed in a separate room, not connected to any network (even private or corporate), which only allows authorised personnel to administer it. Of course, in a real world, the implementation of the "perfect world" scheme will end up being somewhat simplified due to practical considerations.
 
-If possible, verify your random number generator using some statistical test suite (currently we use NIST STS to check RNGs). While passing statistical tests does not guarantee that your RNG is good, failing them surely proves it is bad and predictable.
-
-You can use our key generation function (derived from OpenSSL) to generate your keys. 
+> Note: If, despite all the warnings, you really need to use a secret password, at least pass it through a key derivation function (a one-way hash function that will make it look like a random key).
 
 ### Storing keys in your application
 

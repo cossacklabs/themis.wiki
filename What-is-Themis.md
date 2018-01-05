@@ -13,40 +13,53 @@ Themis is a portable, cross-platform implementation of several cryptosystems:
 
 ... all wrapped as nice high-level objects that are easy to use in your favourite environment.
 
-Themis is (c) 2014-2017 Cossack Labs Limited. 
+Themis is (c) 2014-2018 Cossack Labs Limited. 
 Themis is licensed under _Apache license 2.0_. 
 
 ### Availability
 
-Themis supports **Linux, Windows, Mac OS X, iOS, and Android** on x86/x64, armv* and various Android architectures.
+Themis supports **Linux, Windows, macOS, iOS, and Android** on i386/x86_64, armv* and various Android architectures.
 
-It is checked to compile on:
+Latest Themis release was tested on these OS:
 
-* **Linux**:
+* **Linux:**
 
-    * Debian 7.8 (_3.2.0-4-amd64 #1 SMP Debian 3.2.65-1+deb7u2 x86_64 GNU/Linux_);
-    * CentOS release 6.6 (_2.6.32-504.el6.i686 #1 SMP Wed Oct 15 03:02:07 UTC 2014 i686 i686 i386 GNU/Linux_);
-    * CentOS Linux release 7.1.1503 (_3.10.0-229.el7.x86_64 #1 SMP Fri Mar 6 11:36:42 UTC 2015 x86_64 x86_64 x86_64 GNU/Linux_);
-    * Ubuntu 14.04 LTS (_3.16.0-34-generic #47~14.04.1-Ubuntu SMP Fri Apr 10 17:49:16 UTC 2015 x86_64 x86_64 x86_64 GNU/Linux_).
+    * Debian 7 "Wheezy", Debian 8 "Jessie", Debian 9 "Stretch"; both i386 and x86_64
+    * CentOS 7, x86_64;
+    * Ubuntu 14.04 "Trusty Tahr", Ubuntu 16.04 "Xenial Xerus", Ubuntu 16.10 "Yakkety Yak", Ubuntu 17.04 "Zesty Zapus"; both i386 and x86_64.
 
-* **Windows**: 
+* **macOS:** 
 
-    * MS Windows 7 - 64bit;
-    * MS Windows 8 - 32bit, 64bit;
-    * MS Windows 10 - 64 bit.
+    * 10.12, 10.13; x86_64.
 
-* **MacOS X** 
+* **Android:**
 
-    * 10.10 Darwin Kernel Version 14.3.0: (root:xnu-2782.20.48~5/RELEASE_X86_64 x86_64);
-    * 10.11 El Capitan. 
+     * Android 6, 7, 8; arm64.
 
-* **Android**:
+* **iOS:** 
+     * iOS10, iOS11; arm64.
+
+Previous versions of Themis (0.9.4) were tested on these OS as well. We cannot guarantee its support, but haven't received any issues yet.
+
+* **Linux:**
+    * CentOS 6, x86_64.
+
+* **Windows:** 
+
+    * MS Windows 7, 8, 10; both i386 and x86_64.
+    * MS Windows 8 - 32bit.
+
+* **macOS:** 
+
+    * 10.10, 10.11 x86_64.
+
+* **Android:**
 
      * Android 4.4.2 (tested on Samsung Galaxy Note 2 (Korean, SHV-E250K);
      * Android 4.4.4 (tested on Samsung Galaxy Gio (GT-S5660, Cyanogenmod 11);
      * Android 5.0.2 (tested on Lenovo K920).
 
-* **iOS** 
+* **iOS:** 
      * iOS 8, iOS 9 on armv7, armv7s, arm64.
 
 Themis is available as the original C library and has [Python](https://github.com/cossacklabs/themis/wiki/Python-Howto), [Objective-C](https://github.com/cossacklabs/themis/wiki/Objective-C-Howto), [Ruby](https://github.com/cossacklabs/themis/wiki/Ruby-Howto), [PHP](https://github.com/cossacklabs/themis/wiki/PHP-Howto), [NodeJS](https://github.com/cossacklabs/themis/wiki/NodeJS-Howto), [C++](https://github.com/cossacklabs/themis/wiki/CPP-Howto), [GoLang](https://github.com/cossacklabs/themis/wiki/Go-HowTo), [Java Native](https://github.com/cossacklabs/themis/wiki/Java-and-Android-Howto#building-themis-for-java), and [Android](https://github.com/cossacklabs/themis/wiki/Java-and-Android-Howto#building-themis-for-android) wrappers.

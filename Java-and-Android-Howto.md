@@ -74,6 +74,14 @@ Use reference `.java` files from [src/wrappers/themis/java/com/cossacklabs/themi
 
 ### Building Themis for Android
 
+##### Quick start using Docker
+
+If you have Docker and you just need to build Themis quickly, you can use our prebuilt `android-build` image:
+
+```bash
+docker run --rm -it -v $(pwd):/projects cossacklabs/android-build bash -c 'git clone https://github.com/cossacklabs/themis.git && cd themis && git submodule update --init && ./gradlew assembleRelease'
+```
+
 ##### Requirements
 
 Themis for Android uses Gradle build system. A gradle wrapper is included in the root directory of the project.

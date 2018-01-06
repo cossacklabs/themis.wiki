@@ -93,26 +93,26 @@ You should install the latest [Android SDK tools/Android Studio](https://develop
 Specify paths to your SDK for gradle:
 
 ```bash
-    export ANDROID_HOME=/path/to/android/sdk
+export ANDROID_HOME=/path/to/android/sdk
 ```
 
 Make sure your SDK has needed build tools and Android NDK:
 
 ```bash
-    $ANDROID_HOME/tools/bin/sdkmanager --update
-    $ANDROID_HOME/tools/bin/sdkmanager 'build-tools;27.0.3' 'platforms;android-27' 'ndk-bundle'
+$ANDROID_HOME/tools/bin/sdkmanager --update
+$ANDROID_HOME/tools/bin/sdkmanager 'build-tools;27.0.3' 'platforms;android-27' 'ndk-bundle'
 ```
 
 Since BoringSSL is included as a submodule, make sure all submodules are initialised in your cloned Themis repository:
 
 ```bash
-    git submodule update --init
+git submodule update --init
 ```
 
 Build Themis for Android (both Java and Native part):
 
 ```bash
-    ./gradlew --info assembleRelease
+./gradlew --info assembleRelease
 ```
 
 It will create AAR (Android library project) ready to be used in your application in the `build/outputs/aar/` folder.
@@ -122,7 +122,7 @@ If you want to use SecureSocket and SecureServerSocket classes, make sure you ha
 To run Android tests, connect your device(s) and run (make sure ADB is enabled in settings):
 
 ```bash
-    ./gradlew --info connectedAndroidTest
+./gradlew --info connectedAndroidTest
 ```
 
 ##### Using Themis in your Android project

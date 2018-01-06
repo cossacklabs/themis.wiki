@@ -84,43 +84,50 @@ docker run --rm -it -v $(pwd):/projects cossacklabs/android-build bash -c 'git c
 
 ##### Requirements
 
-Themis for Android uses Gradle build system. A gradle wrapper is included in the root directory of the project.
+Themis for Android uses Gradle build system. A gradle wrapper is included in the root directory of the project. As the rest of the modern Android ecosystem, Themis uses BoringSSL as a cryptographic backend. BoringSSL is included as a submodule in Themis repository.  
 
-We used to have embedded OpenSSL for Android, but recently moved Themis to use BoringSSL. This is inline with the AOSP project, where newer Android versions also use BoringSSL. To build BoringSSL for Android, follow instructions under [Building and Installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing/) section.
-
-For Debian, you might also have to install some of the tools listed [here](https://github.com/cossacklabs/themis/blob/master/circle.yml#L9), notably `cmake`, `build-essential`, `ninja-build`.  
-
-You should also install the latest [Android SDK](https://developer.android.com/sdk/index.html) and [Android NDK](https://developer.android.com/tools/sdk/ndk/index.html). 
+You should install the latest [Android SDK tools/Android Studio](https://developer.android.com/studio/index.html), but you don't need full Android Studio to build Themis, just the command line SDK tools.
 
 ##### Compile Themis AAR
 
-Specify paths to your SDK and NDK for gradle:
+Specify paths to your SDK for gradle:
 
 ```bash
     export ANDROID_HOME=/path/to/android/sdk
-    export ANDROID_NDK_ROOT=/path/to/android/ndk
-    export ANDROID_NDK=$ANDROID_NDK_ROOT
 ```
 
-Build Themis with BoringSSL (both Java and Native part):
+Make sure your SDK has needed build tools and Android NDK:
 
 ```bash
-    ./gradlew --info -Pboringssl_path=$HOME/boringssl build
+    $ANDROID_HOME/tools/bin/sdkmanager --update
+    $ANDROID_HOME/tools/bin/sdkmanager 'build-tools;27.0.3' 'platforms;android-27' 'ndk-bundle'
 ```
 
-It will create AAR (Android library project) ready to be used in your application. It will build AAR (Android library project) ready for use in your application. AAR libraries located in the `build/outputs/aar/` folder.
+Since BoringSSL is included as a submodule, make sure all submodules are initialised in your cloned Themis repository:
+
+```bash
+    git submodule update --init
+```
+
+Build Themis for Android (both Java and Native part):
+
+```bash
+    ./gradlew --info assembleRelease
+```
+
+It will create AAR (Android library project) ready to be used in your application in the `build/outputs/aar/` folder.
 
 If you want to use SecureSocket and SecureServerSocket classes, make sure you have declared INTERNET permission in your AndroidManifest.xml.
 
 To run Android tests, connect your device(s) and run (make sure ADB is enabled in settings):
 
 ```bash
-    ./gradlew --info -Pboringssl_path=$BORINGSSL_HOME/boringssl connectedAndroidTest
+    ./gradlew --info connectedAndroidTest
 ```
 
-##### Using Themis your Android project
+##### Using Themis in your Android project
 
-Import Themis AAR into your application project in Android Studio or reference it in your gradle.build file. More about using libraries [here](http://tools.android.com/tech-docs/new-build-system/user-guide).
+Import Themis AAR into your application project in Android Studio or reference it in your `gradle.build` file. More about using libraries [here](https://developer.android.com/studio/projects/android-library.html#AddDependency).
 
 ## Examples
 

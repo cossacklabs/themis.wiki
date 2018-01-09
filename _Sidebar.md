@@ -40,7 +40,7 @@
 
 ------- 
 
-**Additional learning resources**:
+**Additional resources**:
 * [WebThemis](https://www.github.com/cossacklabs/webthemis): Themis port for developing secure Google Chrome plugins
 * [rd_themis](https://github.com/cossacklabs/rd_themis): Themis module for Redis database
 * [pg_themis](https://github.com/cossacklabs/pg_themis): Themis module for PostgreSQL database

@@ -18,9 +18,9 @@ Themis is licensed under _Apache license 2.0_.
 
 ### Availability
 
-Themis supports **Linux, Windows, macOS, iOS, and Android** on i386/x86_64, arm and various Android architectures.
+Themis supports **Linux, Windows, macOS, iOS, and Android** on i386/x86_64, arm, and various Android architectures.
 
-Latest Themis release was tested on these OS:
+The latest Themis release was tested on these OS:
 
 * **Linux:**
 
@@ -47,8 +47,7 @@ Latest Themis release was tested on these OS:
      * iOS8&ast;, iOS9&ast; on armv7, armv7s, arm64;
      * iOS10, iOS11 on arm64.
 
-&ast; — previous versions of Themis (0.9.4) were tested on these OS as well. We cannot guarantee its support, but haven't received any issues yet.
-
+&ast; — previous versions of Themis (0.9.4) were tested on these operational systems, too. We cannot guarantee that it's still supported, but there are no known current issues.
 
 Themis is available as the original C library and has [Python](https://github.com/cossacklabs/themis/wiki/Python-Howto), [Objective-C](https://github.com/cossacklabs/themis/wiki/Objective-C-Howto), [Ruby](https://github.com/cossacklabs/themis/wiki/Ruby-Howto), [PHP](https://github.com/cossacklabs/themis/wiki/PHP-Howto), [NodeJS](https://github.com/cossacklabs/themis/wiki/NodeJS-Howto), [C++](https://github.com/cossacklabs/themis/wiki/CPP-Howto), [GoLang](https://github.com/cossacklabs/themis/wiki/Go-HowTo), [Java Native](https://github.com/cossacklabs/themis/wiki/Java-and-Android-Howto#building-themis-for-java), and [Android](https://github.com/cossacklabs/themis/wiki/Java-and-Android-Howto#building-themis-for-android) wrappers.
 

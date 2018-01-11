@@ -21,7 +21,7 @@ If you'd like to participate in the core development more closely, get in touch.
 
 ### Getting in touch
 
-- Requests/bugfixes/queries should go through [Github Issues](https://github.com/cossacklabs/themis/issues)
+- Requests/bugfixes/queries should go through [Github Issues](https://github.com/cossacklabs/themis/issues).
 - In-depth discussions, help in using Themis, and possible ways of collaboration can be found in our [Google Group](https://groups.google.com/d/forum/devthemis).
 - To reach the developers, use [dev@cossacklabs.com](mailto:dev@cossacklabs.com).
 - To talk to the business wing of Cossack Labs, drop us an email to [info@cossacklabs.com](mailto:info@cossacklabs.com).

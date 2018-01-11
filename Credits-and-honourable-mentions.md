@@ -1,11 +1,12 @@
-Themis is (c) 2014-2017 Cossack Labs Limited. 
+Themis is (c) 2014-2018 Cossack Labs Limited. 
 
 Significant contributions by Ignat Korchagin ([secumod](https://github.com/secumod)) and Andrey Mnazakanov ([mnaza](https://www.github.com/mnaza)). 
 
-Special thanks goes to awesome contributors that help us to make Themis better:
+A special thank you goes to the awesome contributors that help us make Themis better:
 
-- [valeriyvan](https://github.com/valeriyvan)
-- [bryongloden](https://github.com/bryongloden)
+- [valeriyvan](https://github.com/valeriyvan),
+- [bryongloden](https://github.com/bryongloden),
+- maybe you?
 
 Reserve your place in history, do a pull request! 
 

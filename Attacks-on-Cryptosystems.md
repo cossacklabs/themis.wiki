@@ -2,43 +2,43 @@
 
 ## The Ultima Thule of encryption
 
-The one-time pad (OTP) encryption technology was first described by Frank Miller in 1882. In 1917 it was re-invented, and on July 22, 1919, U.S. Patent 1,310,719 was issued to Gilbert S. Vernam for the XOR operation used for one-pad encryption.
+The [one-time pad (OTP) encryption](http://cryptomuseum.com/crypto/otp/index.htm) technology was first described by Frank Miller in 1882. In 1917 it was re-invented, and on July 22, 1919, U.S. Patent 1,310,719 was issued to Gilbert S. Vernam for the XOR operation used for one-pad encryption.
 
 The OTP encryption technique is the most secure and cannot be cracked, but it requires the use of a one-time pre-shared key of the same size (or longer) as the message being sent.
 
 If a key is:
 
-- truly random,
-- at least as long as the plaintext,
-- never reused partly or as a whole,
-- kept completely secret,
+- truly random;
+- at least as long as the plaintext;
+- never reused partly or as a whole;
+- kept completely secret;
 
-then it will be impossible to decrypt or break the resulting ciphertext. This method has mathematical proof. However, in real life this system has some unresolved problems:
+then it will be impossible to decrypt or break the resulting ciphertext. This method has a mathematical proof. However, in real life this system has some unresolved problems:
 
 - How to transmit the key to the decrypting party safely?
 - How to keep both of the keys secure?
 - How to generate so many totally random keys for each large-sized message?
-- How to provide message authentication, the lack of which can pose a security threat in real-world systems?
+- How to provide message authentication, the lack of which can pose a security threat in the real-world systems?
 
 The impossibility of resolving these problems on the one hand, and the requirements towards the ease of use, on the other hand, have caused the transition from the theoretically secure to practically and/or computationally secure systems. This means that we (prove and) declare a system to be secure if it cannot be cracked in the foreseeable future (practically secure systems), or if we prove that “if you can break my cipher, you can solve a hard problem”, meaning that our problem is at least as difficult to solve as a hard problem. So if the problem is indeed hard to solve, cracking our encryption must be at least as hard.
 
-The above-mentioned transition conditioned the arrival of different models of attacks on modern cryptosystems. Further in the text follow the examples of the most relevant of these attack models.
+The above-mentioned transition conditioned the arrival of different models of attacks on modern cryptosystems. The examples of the most relevant of these attack models are provided in the text below.
 
-## Known Theoretical Attack Models on Cryptosystems
+## Known theoretical attack models on cryptosystems
 
 – **Ciphertext-only attack** (COA) – the adversary only has access to a limited number of ciphertexts. The adversary doesn’t have an access to the encryption key.
 **Example:** _Eve steals a bunch of ciphertexts from Alice's purse, but has no idea what they mean._
 
 
-– **Known plaintext attack** (KPA) – the adversary has access to a limited number of plaintext/ciphertext pairs. The adversary doesn’t have access to the encryption key.   
-**Example:** _Eve overhears an encrypted communication between Bob and Alice, and later sees them meet at Fulton Street - Eve can now guess that the communication contained the words "Fulton Street" somewhere, a form of known plaintext attack._
+– **Known-plaintext attack** (KPA) – the adversary has access to a limited number of plaintext/ciphertext pairs. The adversary doesn’t have access to the encryption key.   
+**Example:** _Eve overhears an encrypted communication between Bob and Alice, and later sees them meet at Fulton Street – Eve can now guess that the communication contained the words "Fulton Street" somewhere, a form of known plaintext attack._
 
 
-– **Chosen plaintext attack** (CPA) – the adversary is able to freely choose an arbitrary plaintext and get the encrypted ciphertext. The adversary doesn’t have the access to encryption key.    
-**Example:** _A poorly designed file storage system uses the same key to encrypt everyone's files and lets anyone see anyone's files (in encrypted form). Eve knows Bob uses the service, she registers, too, and starts encrypting arbitrary files (which she can choose), and looks at the resulting ciphertext. This is how she obtains the service's encryption key and decrypts Bob's stuff._
+– **Chosen-plaintext attack** (CPA) – the adversary is able to freely choose an arbitrary plaintext and get the encrypted ciphertext. The adversary doesn’t have the access to the encryption key.    
+**Example:** _A poorly designed file storage system uses the same key to encrypt everyone's files and lets anyone see anyone's files (in encrypted form). For example, Eve knows that Bob uses a certain service. Eve also registers within the service and starts encrypting arbitrary files (which she can choose), and looks at the resulting ciphertext. This is how Eve obtains the service's encryption key and decrypts Bob's data._
 
 
-– **Chosen ciphertext attack** (CCA) – the adversary is able to freely choose an arbitrary ciphertext and receive the matching decrypted plaintext. The adversary doesn’t have the access to the encryption key.    
+– **Chosen-ciphertext attack** (CCA) – the adversary is able to freely choose arbitrary ciphertext and receive the matching decrypted plaintext. The adversary doesn’t have the access to the encryption key.    
 **Example:** _Eve breaks into Bob's house while he is sleeping and replaces the ciphertext he was going to send to Alice tomorrow with a new one of her choosing. She then eavesdrops on their communications (encrypted or not) the next day to try and work out what Alice read when she decrypted the fake ciphertext (variants of this involve Eve not just creating a new ciphertext, but slightly modifying the existing one)._
 
 

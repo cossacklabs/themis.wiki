@@ -7,14 +7,15 @@ Everything in this repository is distributed across the following directories:
  - **jni** — components of the Android wrapper;
  - **src/soter** — Soter sources;
  - **src/themis** — Themis sources;
- - **src/wrappers** — high-level language wrappers for Themis;
- - **tests** — tests.
+ - **src/wrappers/themis** — high-level language wrappers for Themis;
+ - **tests** — tests;
+ - **third_party/boringssl** - submodule of [BoringSSL](https://boringssl.googlesource.com/boringssl/).
 
 ## Crypto engine dependency
 
-All files in the Soter root directory **src/soter** are engine-independent. Files that depend on the cryptography engine sources are placed in the corresponding subfolder of Soter (currently only **openssl** for **LibreSSL/OpenSSL** cryptographic engine).
+All files in the Soter root directory **src/soter** are engine-independent. Files that depend on the cryptography engine sources are placed in the corresponding subfolder of Soter (check **openssl** for **LibreSSL/OpenSSL** cryptographic enginem and **boringssl** for BoringSSL respectively).
 
-Crypto engine is selected during the build phase of Themis by setting ENGINE variable in _Makefile_. (currently only **libressl** or **openssl** values are supported).
+Crypto engine is selected during the build phase of Themis by setting `ENGINE` variable in [Makefile](https://github.com/cossacklabs/themis/blob/master/Makefile#L81). We support values `openssl` (default option), `libressl` and `boringssl`. Please check detailed doc in [Building-and-installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing#libressl--openssl) section.
 
 To add support for the new engine to Themis:
 - write engine wrapper with Soter interface (see src/soter/soter.h)

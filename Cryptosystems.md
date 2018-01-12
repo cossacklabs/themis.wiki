@@ -21,5 +21,13 @@ A modern **cryptosystem** would probably consist of some of these components (de
 
 In **Themis** we aim for our cryptosystems to be able to support the modern real-world security scenarios. We wanted to make them very simple to use even for an inexperienced developer. This is why the amount of "moving parts" that could be broken and compromise the cryptosystem's security is minimised in **Themis**. 
 
-Please check our guidelines and examples for determining which one(s) to use in your specific case. If you have any doubts, don't hesitate to [contact us](mailto:dev@cossacklabs.com) or ask the support from [our community](https://groups.google.com/forum/#!forum/devthemis).
+Our cryptosystems are:     
+
+* [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem);
+* [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem);
+* [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem);
+* [Secure Comparator](https://github.com/cossacklabs/themis/wiki/Attacks-on-Cryptosystems).
+
+
+Please check out the documentation pages for the corresponding cryptosystems listed above to determine, which one(s) to use in your specific case(s). If you still have doubts, don't hesitate to [contact us](mailto:dev@cossacklabs.com).
 

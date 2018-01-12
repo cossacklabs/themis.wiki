@@ -11,16 +11,17 @@ Everything in this repository is distributed across the following directories:
  - **tests** — tests;
  - **third_party/boringssl** — submodule of [BoringSSL](https://boringssl.googlesource.com/boringssl/).
 
-## Crypto engine dependency
+## Crypto engine dependencies
 
-All files in the Soter root directory **src/soter** are engine-independent. Files that depend on the cryptography engine sources are placed in the corresponding subfolder of Soter (check **openssl** for **LibreSSL/OpenSSL** cryptographic enginem and **boringssl** for BoringSSL respectively).
+All the files in the root directory ща Soter — **src/soter** are engine-independent. Files that depend on the sources of crypto engine are in the corresponding subfolder of Soter (look into **openssl** for **LibreSSL/OpenSSL** crypto engine and into **boringssl** for BoringSSL respectively).
 
-Crypto engine is selected during the build phase of Themis by setting `ENGINE` variable in [Makefile](https://github.com/cossacklabs/themis/blob/master/Makefile#L81). We support values `openssl` (default option), `libressl` and `boringssl`. Please check detailed doc in [Building-and-installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing#libressl--openssl) section.
+The crypto engine is selected during the build phase of Themis by setting `ENGINE` variable in [Makefile](https://github.com/cossacklabs/themis/blob/master/Makefile#L81). The following values are supported: `openssl` (default option), `libressl`, and `boringssl`.    
+Please check out a detailed document on [Building-and-installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing#libressl--openssl) in the corresponding section.
 
-To add support for the new engine to Themis:
-- write engine wrapper with Soter interface (see src/soter/soter.h)
-- put it in _engine_ subfolder in Soter root directory 
-- add to makefile, engine-selecting block: 
+To add support for the new crypto engine to Themis:
+- write engine wrapper with Soter interface (see src/soter/soter.h);
+- put it in the _engine_ subfolder in Soter's root directory;
+- add  the following engine-selecting block to makefile: 
 
 ```
     ifeq ($(ENGINE),engine)

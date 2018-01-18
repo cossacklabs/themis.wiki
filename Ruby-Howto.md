@@ -112,7 +112,8 @@ Description:
 
 ```ruby
 generator = Themis::SKeyPairGen.new
-private_key, public_key generator.ec # or generator.rsa
+private_key, public_key generator.ec
+private_key, public_key generator.rsa
 ```
 
 #### Secure Message
@@ -137,7 +138,7 @@ class Smessage
 end
 
 def s_sign(private_key, message)
-def s_verify(public_key, message)
+def s_verify(peer_public_key, message)
 ```
 
 Description:
@@ -147,7 +148,7 @@ Description:
   - `unwrap(message)` - unwrap _message_. Return decrypted message. Raises ThemisError on failure.
 - signed secure message
   - s_sign(private_key, message) - Sign message with private_key. Return signed Secure Message container as a binary string. Raises ThemisError on failure.
-  - s_verify(public_key, message) - Verify binary string containing signed Secure Message container with public_key. Return plain string. Raises ThemisError on failure.
+  - s_verify(peer_public_key, message) - Verify binary string containing signed Secure Message container with public_key. Return plain string. Raises ThemisError on failure.
 
 ##### Example
 
@@ -173,7 +174,7 @@ Decrypt message:
 
 ```ruby
 begin
-  encrypted_message = smessage.unwrap(message)
+  decrypted_message = smessage.unwrap(encrypted_message)
 rescue ThemisError => e
   # error occured
 end
@@ -231,7 +232,7 @@ You can [learn more](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryp
 ##### Secure Cell interface:
 
 ```ruby
-class SCell
+class Scell
   def initialize(key, mode)
   def encrypt(message, context = nil)
   def decrypt(message, context = nil)
@@ -333,10 +334,11 @@ Put simply, Secure Session takes place as follows:
 ```ruby
 class Ssession
   def initialize(id, private_key, transport)
+  def established?
   def connect_request
-  def connect
   def wrap(message)
   def unwrap(message)
+  def finalize
 end
 ```
 Description:
@@ -350,8 +352,7 @@ end
 ```
 Raises ThemisError on failure.
 
-- `connect_request` - Return connection initialisation message; Raises ThemisError on failure.
-- `connect` - Create connection initialisation message and send it to peer. Raises ThemisError on failure.
+- `connect_request` - Create connection initialisation message and send it to peer. Raises ThemisError on failure.
 - `wrap(message)` - return ready for sending encrypted message. Raises ThemisError on failure.
 - `unwrap(message)` - return a pair with unwrapped message status and unwrapped message. If unwrapped message status is equal to Themis::SEND_AS_IS unwrapped message must be sent to the peer without any corrections. In other cases, an unwrapped message is a plain message received from the peer. Raises ThemisError on failure.
 
@@ -386,12 +387,15 @@ First, initialisation:
 
 ```ruby
 @callbacks = CallbacksForThemis.new
-@session = Themis::Ssession.new(id, private_key, @callbacks)
+@session = Themis::Ssession.new(id, client_private_key, @callbacks)
+
 # key method call - it is a client
 connect_request = @session.connect_request
+
 # send connect_request to server
 # receive message from server
 res, message = @session.unwrap(message)
+
 while res == Themis::SEND_AS_IS
   # send message to server
 end
@@ -402,8 +406,8 @@ After the loop finishes, Secure Session is established and is ready to be used.
 To encrypt an outgoing message, use:
 
 ```ruby
-encrypted_message = @session.wrap(message);
 # send encrypted_message by any prefered method
+encrypted_message = @session.wrap(message)
 ```
 
 To decrypt the received message, use:
@@ -419,7 +423,8 @@ First, initialise everything.
 
 ```ruby
 @callbacks = CallbacksForThemis.new
-@session = Themis::Ssession.new(id, private_key, @callbacks)
+@session = Themis::Ssession.new(id, server_private_key, @callbacks)
+
 # there is not connect_request call - it is a server
 # receive message from client
 res, message = @session.unwrap(message)
@@ -428,4 +433,18 @@ while res == Themis::SEND_AS_IS
 end
 ```
 
-Secure Session is ready.
+Secure Session is ready. Sending and receiving encrypted messages are the same.
+
+Send encrypted:
+
+```ruby
+# send encrypted_message by any prefered method
+encrypted_message = @session.wrap(message)
+```
+
+Receive and decrypt:
+
+```ruby
+# receive encrypted_message from peer
+message = session.unwrap(encrypted_message)
+```

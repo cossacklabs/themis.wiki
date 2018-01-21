@@ -547,7 +547,7 @@ Send/receive works in the same way as the client's example above.
 
 #### Secure Comparator
 
-Secure Comparator is an interactive protocol for two parties that compares whether they share the same secret or not. It is built around a [Zero Knowledge Proof] based protocol [Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
+Secure Comparator is an interactive protocol for two parties that compares whether they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
 
 Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is ingrained into the functions and requires minimal integration efforts from the developer. 
 
@@ -573,7 +573,7 @@ Description:
 
 ##### Secure Comparator workflow
 
-Secure Comparator has two parties - called client and server - the only difference between them is in who starts the comparison.
+Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
 
 ##### Secure Comparator client
 

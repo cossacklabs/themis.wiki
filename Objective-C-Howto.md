@@ -489,7 +489,7 @@ if ([self.session isSessionEstablished]) {
     // session is established: send payload
 }
 
-// session is NOT established yet, send `unwrappedData` to the server
+// session is NOT established yet, send `unwrappedData` to the server again
 ```
 
 After the loop finishes, Secure Session is established and is ready to be used.
@@ -516,3 +516,80 @@ NSData * unwrappedMessage = [self.session unwrapData:receivedData error:&error];
 That's it!
 
 Please refer to the [docs/examples/Themis-server/Obj-C](https://github.com/cossacklabs/themis/tree/master/docs/examples/Themis-server/Obj-C) project to get the complete vision how Secure Session works.
+
+#### Secure Comparator
+
+Secure Comparator is an interactive protocol for two parties that compares whether they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
+
+Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is ingrained into the functions and requires minimal integration efforts from the developer. 
+
+##### Secure Comparator workflow
+
+Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
+
+First of all, make sure, that you have enabled Secure Comparator, check [steps described above](#using-secure-comparator).
+
+##### Secure Comparator client
+
+```objc
+NSString * sharedSecret = @"shared secret";
+NSData * sharedSecretData = [sharedSecret dataUsingEncoding:NSUTF8StringEncoding];
+TSComparator * client = [[TSComparator alloc] initWithMessageToCompare:sharedSecretData];
+NSError * error = nil;
+
+NSData * data = [client beginCompare:&error];
+while ([client status] == TSComparatorNotReady) {
+    // send data on server and receive response
+    [self sendDataOnServer:data];
+    data = [self receiveResponseFromServer];
+
+    // proceed and send again
+    data = [client proceedCompare:data error:&error];
+}
+```
+
+After the loop finishes, the comparison is over and its result can be checked calling `status`: 
+
+```objc
+if ([client status] == TSComparatorMatch) {
+    // secrets match
+    NSLog(@"SecureComparator secrets match");
+} else {
+    // secrets don't match
+    NSLog(@"SecureComparator secrets do not match");
+}
+```
+
+##### Secure Comparator server 
+
+Server part can be described in any language, let's pretend that both client and server are using Objective-C.
+
+```objc
+NSString * sharedSecret = @"shared secret";
+NSData * sharedSecretData = [sharedSecret dataUsingEncoding:NSUTF8StringEncoding];
+TSComparator * server = [[TSComparator alloc] initWithMessageToCompare:sharedSecretData];
+
+NSError * error = nil;
+NSData * data = nil;
+
+while ([server status] == TSComparatorNotReady) {
+    // receive from client
+    data = [self receiveFromClient];
+
+    // proceed and send again
+    data = [server proceedCompare:data error:&error];
+    [self sendDataOnClient:data];
+}
+```
+
+After the loop finishes, the comparison is over and its result can be checked calling `status`:
+
+```objc
+if ([server status] == TSComparatorMatch) {
+    // secrets match
+    NSLog(@"SecureComparator secrets match");
+} else {
+    // secrets don't match
+    NSLog(@"SecureComparator secrets do not match");
+}
+```

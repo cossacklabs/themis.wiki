@@ -88,8 +88,8 @@ guard let keyGeneratorRSA: TSKeyGen = TSKeyGen(algorithm: .RSA) else {
     print("Error occured while initialising object keyGeneratorRSA", #function)
     return
 }
-let privateKeyRSA: NSData = keyGeneratorRSA.privateKey
-let publicKeyRSA: NSData = keyGeneratorRSA.publicKey
+let privateKeyRSA: Data = keyGeneratorRSA.privateKey as Data
+let publicKeyRSA: Data = keyGeneratorRSA.publicKey as Data
 ```
 
 

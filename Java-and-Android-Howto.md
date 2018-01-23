@@ -11,8 +11,11 @@ The **Java / Android Themis** library provides access to the features and functi
 
 You can learn more about the Themis library in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
 
-## Quickstart
+## Examples
 
+* [Building encrypted chat service with Themis and mobile websocket example](https://www.cossacklabs.com/building-secure-chat), which outlines stages necessary for building an encrypted chat service around a Ruby websocket server, with clients in iOS and Android. [Github repository](https://github.com/cossacklabs/mobile-websocket-example) with code for the post. It covers Secure Session / Secure Cell usage.
+
+## Quickstart
 ### Building Themis for Java
 
 ##### Requirements
@@ -401,6 +404,12 @@ Put simply, Secure Session takes the following form:
 - Clients and servers will exchange messages until a "connection" is established.
 - Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
+##### Secure Session Workflow
+
+Secure Session has two parties that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication. 
+
+Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
+
 ##### Secure Sockets
 
 If your application already uses Java sockets for communication, you can easily add/increase security by replacing them with our `SecureSocket` and `SecureServerSocket`.
@@ -559,3 +568,7 @@ session.write(dataToSend);
 // receiving data (probably, through a receive loop)
 byte[] receivedData = session.read();
 ```
+
+That's it!
+
+Please refer to the [tests](tests/themis/wrappers/android/com/cossacklabs/themis/test) files and [Mobile WebSocket Example](https://github.com/cossacklabs/mobile-websocket-example) to get the complete vision how Secure Session works.

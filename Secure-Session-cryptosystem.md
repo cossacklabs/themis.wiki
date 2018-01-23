@@ -1,27 +1,30 @@
 # Secure Session
 
-**Secure Session** is a lightweight mechanism for securing any kind of network communications (both private and public networks including the Internet). It is protocol-agnostic and operates on the 5th layer of the network OSI model. Some of its features:
-* secure end-to-end communication
-* perfect forward secrecy
-* strong mutual peer authentication
-* replay protection
-* low negotiation round-trip
-* use of strong cryptography (including ECC)
-* simplicity, user-friendliness
-* ease of integration into existing applications
+**Secure Session** is a lightweight mechanism for securing any kind of network communication (both private and public networks, including the Internet). It is protocol-agnostic and operates on the 5th layer of the network OSI model. Some of its features are:
+* secure end-to-end communication;
+* perfect forward secrecy;
+* strong mutual peer authentication;
+* replay protection;
+* low negotiation round-trip;
+* use of strong cryptography (including ECC);
+* simplicity, user-friendliness;
+* ease of integration into existing applications.
 
-Communication over Secure Session consists of 2 stages: negotiation (key agreement) stage and actual data exchange.
+Communication over Secure Session consists of 2 stages: 
+* negotiation (key agreement),
+* actual data exchange.
 
 **Negotiation stage**
 
-During the negotiation stage peers exchange their cryptographic material and authenticate each other. After successful mutual authentication, each peer derives session shared secret and other auxiliary info of the session (session id, initial vectors etc).
-> NOTE: Session id is random and is derived from negotiated cryptographic material by each peer independently. There is no way a specific value can be enforced by one of the peers.
+During the negotiation stage, peers exchange their cryptographic material and authenticate each other. After a successful mutual authentication, each peer derives a session-shared secret and other auxiliary info from the session (session ID, initial vectors, etc.).
+
+> NOTE: Session ID is random and is derived from the negotiated cryptographic material by each peer independently. There is no way for a specific value to be enforced by one of the peers.
 
 [[images/secure_session_negotiation.png]]
 
 **Data exchange stage**
 
-During the data exchange stage peers securely exchange data, which is provided by higher layer protocols. Session parameters (state) can be saved and restored at any time, so the lifetime of the session expands the underlying environment's powercycle.
+During the data exchange stage, peers securely exchange data provided by higher layer protocols. The session parameters (state) can be saved and restored at any time, so the lifetime of the Session extends to the underlying environment's powercycle.
 
 > WARNING: Session state contains sensitive information and should be stored and handled in a secure manner. For example, [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) may be used.
 

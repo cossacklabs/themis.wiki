@@ -139,19 +139,21 @@ Import Themis AAR into your application project in Android Studio or reference i
 
 #### Keypair generation
 
-Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to key type generated. 
-
-You can easily generate keypairs for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) this way:
-
-```java
-    Keypair pair = KeypairGenerator.generateKeypair();
-    PrivateKey privateKey = pair.getPrivateKey();
-    PublicKey publicKey = pair.getPublicKey();
-```
+Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
 > WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
+
+##### Keypair generation interface 
+
+You can easily generate keypairs for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) this way:
+
+```java
+Keypair pair = KeypairGenerator.generateKeypair();
+PrivateKey privateKey = pair.getPrivateKey();
+PublicKey publicKey = pair.getPublicKey();
+```
 
 #### Secure Message
 
@@ -246,11 +248,11 @@ The **Secure Сell** functions provide the means of protection for arbitrary dat
 The general approach is that given:
 - _input_: some source data to protect
 - _key_: a password
-- _context_: plus an optional "context information".
+- _context_: plus an optional "context information"
 
 Secure Cell functions will produce:
 - _cell_: the encrypted data
-- _authentication tag_: some authentication data.
+- _authentication tag_: some authentication data
 
 The purpose of the optional "context information" (i.e. a database row number or file name) is to establish a secure association between this context and the protected data. In short, even when the password is known, if the context is incorrect, then decryption will fail.
 
@@ -263,50 +265,39 @@ The encryption algorithm used by Secure Cell (by default) is AES-256. The genera
 Secure Cell is available in 3 modes: 
 
 - **[Seal mode](#secure-cell-seal-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
-- **[Token protect mode](#secure-cell-token-protect-mode)**: a length-preserving version of Secure Cell, where some additional chunks of data require separate storage.
+- **[Token protect mode](#secure-cell-token-protect-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
 - **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used carefully.
 
 You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
-##### Using Secure Cell
+##### Initialising Secure Cell
 
-1. Create Secure Cell object to protect your data:
+Create Secure Cell using `key` as a String or as Byte Array.
 
 ```java
 SecureCell cell = new SecureCell(yourSecretByteArrayKey);
-```
 
-    or
-
-```java
+// or
 SecureCell cell = new SecureCell("your secret password string");
 ```
 
-    You may specify the mode:
+> NOTE: If not specified, Secure Cell will use `SecureCell.MODE_SEAL` by default. Read more about Secure Cell modes and which to choose [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
+
+
+##### Secure Cell Seal Mode
+
+Initialise cell:
 
 ```java
 SecureCell cell = new SecureCell("your secret password string", SecureCell.MODE_SEAL);
 ```
-    or
+
+Encrypt:
 
 ```java
-SecureCell cell = new SecureCell("your secret password string", SecureCell.MODE_TOKEN_PROTECT);
-```
-
-    or
-
-```java
-SecureCell cell = new SecureCell("your secret password string", SecureCell.MODE_CONTEXT_IMPRINT);
-```
-
->NOTE: If not specified, Secure Cell will use `SecureCell.MODE_SEAL` by default. Read more about Secure Cell modes and which to choose [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
-
-2. Protect your data:
-
-```java
+// context is optional
 SecureCellData cellData = cell.protect(context, data);
 ```
->NOTE: Context is optional.
 
 The result of the function call is `SecureCellData` object, which is a simple container for protected data. You may get the actual protected data:
 
@@ -314,13 +305,73 @@ The result of the function call is `SecureCellData` object, which is a simple co
 byte[] protectedData = cellData.getProtectedData();
 ```
 
-Depending on the selected mode, it may have additional data (which is opaque to the user, but is necessary for successful decryption):
+Decrypt:
+
+The context should be same as in the protect function call for successful decryption.
 
 ```java
+// context is optional
+byte[] data = cell.unprotect(context, cellData);
+```
+
+##### Secure Cell Token-protect Mode
+
+Initialise cell:
+
+```java
+SecureCell cell = new SecureCell("your secret password string", SecureCell.MODE_TOKEN_PROTECT);
+```
+
+Encrypt:
+
+```java
+// context is optional
+SecureCellData cellData = cell.protect(context, data);
+```
+
+In this mode result has additional data (which is opaque to the user, but is necessary for successful decryption):
+
+```java
+byte[] protectedData = cellData.getProtectedData();
+
 if (cellData.hasAdditionalData()) {
     byte[] additionalData = cellData.getAdditionalData();
 }
 ```
+
+Decrypt:
+
+```java
+// context is optional
+byte[] data = cell.unprotect(context, cellData);
+```
+
+##### Secure Cell Context-Imprint Mode
+
+Initialise cell:
+
+```java
+SecureCell cell = new SecureCell("your secret password string", SecureCell.MODE_CONTEXT_IMPRINT);
+```
+
+Encrypt:
+
+```java
+// context required
+SecureCellData cellData = cell.protect(context, data);
+
+byte[] protectedData = cellData.getProtectedData();
+```
+
+Decrypt:
+
+The context should be same as in the protect function call for successful decryption.
+
+```java
+// context is required
+byte[] data = cell.unprotect(context, cellData);
+```
+
 
 You can also use one object to encrypt different data with different keys:
 
@@ -330,14 +381,6 @@ SecureCellData cellData1 = cell.protect(key1, context1, data1);
 SecureCellData cellData2 = cell.protect(key2, context2, data2);
 ...
 ```
-
-3. Recover your data:
-
-```java
-byte[] data = cell.unprotect(context, cellData);
-```
-
->NOTE: The context should be same as in the protect function call for successful decryption.
 
 #### Secure Session
 

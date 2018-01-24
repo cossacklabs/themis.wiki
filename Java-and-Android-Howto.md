@@ -572,3 +572,73 @@ byte[] receivedData = session.read();
 That's it!
 
 Please refer to the [tests](tests/themis/wrappers/android/com/cossacklabs/themis/test) files and [Mobile WebSocket Example](https://github.com/cossacklabs/mobile-websocket-example) to get the complete vision how Secure Session works.
+
+#### Secure Comparator
+
+Secure Comparator is an interactive protocol for two parties that compares whether they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
+
+Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is ingrained into the functions and requires minimal integration efforts from the developer. 
+
+##### Secure Comparator workflow
+
+Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
+
+##### Secure Comparator client
+
+```java
+byte[] compareData = ... // shared secret to compare
+SecureCompare client = new SecureCompare(compareData);
+
+// Initiating secure compare (client, step1)
+byte[] peerData = client.begin();
+
+while (client.getResult() == SecureCompare.CompareResult.NOT_READY) {
+    // send data on server and receive response
+    sendDataOnServer(peerData);
+    peerData = receiveFromServer();
+
+    // proceed and send again
+    peerData = client.proceed(peerData);
+}
+```
+
+After the loop finishes, the comparison is over and its result can be checked calling `status`: 
+
+```java
+if (client.getResult() == SecureCompare.CompareResult.MATCH) {
+    // secrets match
+} else {
+    // secrets don't match
+}
+```
+
+##### Secure Comparator server 
+
+Server part can be described in any language, let's pretend that both client and server are using Java.
+
+```java
+byte[] compareData = // shared secret to compare
+SecureCompare server = new SecureCompare(compareData);
+
+// Initiating secure compare (client, step1)
+byte[] peerData = new byte[0];
+
+while (server.getResult() == SecureCompare.CompareResult.NOT_READY) {
+    // receive from client
+    peerData = receiveFromClient();
+
+    // proceed and send again
+    peerData = server.proceed(peerData);
+    sendDataOnClient(peerData);
+}
+```
+
+After the loop finishes, the comparison is over and its result can be checked calling `status`:
+
+```java
+if (server.getResult() == SecureCompare.CompareResult.MATCH) {
+    // secrets match
+} else {
+    // secrets don't match
+}
+```

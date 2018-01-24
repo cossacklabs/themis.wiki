@@ -402,10 +402,80 @@ server_session = new addon.SecureSession(server_id, server_keypair.private(), fu
 	return public_key;
 });
 while(!client_session.isEstablished()){
-   #receive response from peer
+   # receive response from peer
    data = client_session.unwrap(response);
-   #send data to peer
+   # send data to peer
 }
 ```
 
 Secure Session is ready.
+
+
+#### Secure Comparator
+
+Secure Comparator is an interactive protocol for two parties that compares whether they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
+
+Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is ingrained into the functions and requires minimal integration efforts from the developer. 
+
+##### Secure Comparator workflow
+
+Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
+
+##### Secure Comparator client
+
+```javascript
+var themis = require('jsthemis');
+
+var client = new themis.SecureComparator(new Buffer("shared secret"));
+var data = client.beginCompare()
+
+while (!client.isCompareComplete()) {
+    // send data on server and receive response
+    sendDataOnServer(data);
+    data = receiveFromServer();
+
+    // proceed and send again
+    data = client.proceedCompare(data);
+}
+```
+
+After the loop finishes, the comparison is over and its result can be checked calling `isMatch()`: 
+
+```javascript
+if (client.isMatch()) {
+    // secrets match
+} else {
+    // secrets don't match
+}
+```
+
+##### Secure Comparator server 
+
+Server part can be described in any language, let's pretend that both client and server are using Swift.
+
+```javascript
+var themis = require('jsthemis');
+
+var server = new themis.SecureComparator(new Buffer("shared secret"));
+var data;
+
+while (!server.isCompareComplete()) {
+    // receive from client
+    data = receiveFromClient();
+
+    // proceed and send again
+    data = server.proceedCompare(data);
+}
+```
+
+After the loop finishes, the comparison is over and its result can be checked calling `status`:
+
+```javascript
+if (server.isMatch()) {
+    // secrets match
+} else {
+    // secrets don't match
+}
+```
+
+This is it. See the full examples available in [docs/examples/js](https://github.com/cossacklabs/themis/tree/master/docs/examples/js).

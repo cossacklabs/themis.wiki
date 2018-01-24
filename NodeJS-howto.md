@@ -54,7 +54,7 @@ All the tests need to be passed with no errors.
 
 To install Themis for Node.js, type: 
 
-```js
+```javascript
 npm install jsthemis
 ```
 
@@ -62,8 +62,8 @@ npm install jsthemis
 
 Add:
 
-```js
-var themis=require('jsthemis');
+```javascript
+var themis = require('jsthemis');
 ```
 
 to your code and you're good to go!
@@ -93,19 +93,21 @@ Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptograp
 
 ##### Keypair generation interface 
 
-```js
+```javascript
 function KeyPair(alg);
 ```
+
 Description:
 - `KeyPair()` - return private key and public key strings for Elliptic Curve algorithm. Raises ThemisError on failure.
 - `KeyPair("rsa")` - return private key and public key strings for RSA algorithm. Raises ThemisError on failure.
 
 ##### Example
 
-```js
-key_pair = new themis.KeyPair(); # themis.KeyPair("rsa")
-private_key = key_pair.private();
-public_key = key_pair.public()
+```javascript
+// OR themis.KeyPair("rsa")
+key_pair = new themis.KeyPair(); 
+private_key = key_pair.private().toString("base64");
+public_key = key_pair.public().toString("base64");
 ```
 
 #### Secure Message
@@ -124,13 +126,13 @@ Read more about Secure Message's cryptographic internals [here](https://github.c
 
 ##### Secure Message interface:
 
-```
-function SecureMessage(private_key, peer_public_key){
+```javascript
+function SecureMessage(private_key, peer_public_key) {
    function encrypt(message);
    function decrypt(message);
    function sign(message);
    function verify(message);
-   }
+}
 ```
 
 Description:
@@ -138,7 +140,7 @@ Description:
 - `encrypt(message)` - encrypt _message_. Return encrypted secure message container as Buffer. Raises Error on failure.
 - `decrypt(message)` - decrypt _message_. Return decrypted message as Buffer. Raises Error on failure.
 - `sign(message)` - Sign _message_. Return signed Secure Message container as Buffer. Raises Error on failure. 
-- `verify(message)` - Verify Buffer contained signed secure message container. Return Buffer with plain message. Raises Error on failure.
+- `verify(message)` - Verify Buffer contained signed Secure Message container. Return Buffer with plain message. Raises Error on failure.
  
 ##### Example
 
@@ -146,46 +148,50 @@ For detailed explanation of Secure Message, see [Secure Message description](htt
 
 Initialise encrypter:
 
-```js
+```javascript
 smessage = themis.SecureMessage(private_key, peer_public_key)
+
+// or
+
+smessage = themis.SecureMessage(new Buffer(private_key, "base64"), new Buffer(peer_public_key, "base64"));
 ```
 
 Encrypt message: 
 
-```js
-try{
+```javascript
+try {
    encrypted_message = smessage.encrypt(message)
-}catch(error_var){
-# error occured
+} catch(error_var) {
+   // error occurred
 }
 ```
     
 Decrypt message:
 
-```js
-try{
+```javascript
+try {
    decrypted_message = smessage.decrypt(encrypted_message)
-}catch(error_var){
-# error occured
+} catch(error_var) {
+   // error occurred
 }
 ```
 Sign message:
 
-```js
-try{
+```javascript
+try {
    signed_message = smessage.sign(message)
-}catch(error_var){
-# error occured
+} catch(error_var) {
+   // error occurred
 }
 ```
 
 Verify message:
 
-```js
-try{
+```javascript
+try {
    message = smessage.verify(signed_message)
-}catch(error_var){
-# error occured
+} catch(error_var) {
+   // error occurred
 }
 ```
 
@@ -216,24 +222,24 @@ Secure Cell is available in 3 modes:
 - **[Token protect mode](#secure-cell-token-protect-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
 - **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used carefully.
 
-You can learn more about underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
+You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
 ##### Secure Cell interface:
 
-```js
-function SecureCellSeal(key){
-   function encrypt(message, context)
-   function decrypt(message, context)
+```javascript
+function SecureCellSeal(key) {
+   function encrypt(message, context);
+   function decrypt(message, context);
 }
 
-function SecureCellTokenProtect(key){
-   function encrypt(message, token, context)
-   function decrypt(message, token, context)
+function SecureCellTokenProtect(key) {
+   function encrypt(message, token, context);
+   function decrypt(message, token, context);
 }
 
-function SecureCellContextImprint(key){
-   function encrypt(message, context)
-   function decrypt(message, context)
+function SecureCellContextImprint(key) {
+   function encrypt(message, context);
+   function decrypt(message, context);
 }
 ```
 
@@ -255,19 +261,22 @@ Description:
 
 Initialise encrypter/decrypter
 
-```js
+```javascript
 scell_seal = new themis.SecureCellSeal(key);
 ```
 
 Encrypt
 
-```js
+```javascript
+// context is optional
 encrypted_message = scell_seal.encrypt(message, context)
 ```
 
 Decrypt
 
-```js
+The context should be same as in the encrypt function call for successful decryption.
+
+```javascript
 decrypted_message = scell_seal.decrypt(encrypted_message, context)
 ```
 
@@ -275,19 +284,22 @@ decrypted_message = scell_seal.decrypt(encrypted_message, context)
 
 Initialise encrypter/decrypter
 
-```js
+```javascript
 scell_token_protect = new SecureCellTokenProtect(key);
 ```
 
 Encrypt
 
-```js
+```javascript
+// context is optional
 encrypted_array  = scell_token_protect.encrypt(message, context);
 ```
 
 Decrypt
 
-```js
+The context should be same as in the encrypt function call for successful decryption.
+
+```javascript
 decrypted_message = scell_token_protect.decrypt(encrypted_array.data, encrypted_array.token, context);
 ```
 
@@ -295,19 +307,19 @@ decrypted_message = scell_token_protect.decrypt(encrypted_array.data, encrypted_
 
 Initialise encrypter/decrypter
 
-```js
+```javascript
 scell_context_imprint = new themis.SecureCellContextImprint(key);
 ```
 
 Encrypt
 
-```js
+```javascript
 encrypted_message = scell_context_imprint.encrypt(message, context);
 ```
 
 Decrypt
 
-```js
+```javascript
 decrypted_message = scell_context_imprint.decrypt(encrypted_message, context)
 ```
 
@@ -330,12 +342,12 @@ Put simply, Secure Session takes the following form:
 - Clients and servers will exchange messages until a "connection" is established.
 - Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
-
 ##### Secure Session interface
-```js
-function SecureSession(id, private_key, get_pub_key_by_id function(peer_id){
+
+```javascript
+function SecureSession(id, private_key, get_pub_key_by_id function(peer_id) {
    return pub_key_by_id;
-}){
+}) {
   function connectRequest();
   function wrap(message);
   function unwrap(message);
@@ -351,44 +363,40 @@ Description:
 
 ##### Secure Session Workflow
 
-Secure Session can be used in two ways: 
- - send/receive - when communication flow is fully controlled by secure session object.
- - wrap/unwrap  - when communication is controlled by the user.
-
 Secure Session has two parties that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication. 
 
-Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)). 
+Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
 
 ###### Secure Session client
 
 First, initialisation:
 
-```js
-client_session = new addon.SecureSession(client_id, client_keypair.private(), function(id){
-   # get public key for specified id from file, database, etc.
-	return public_key;
+```javascript
+client_session = new addon.SecureSession(client_id, client_keypair.private(), function(id) {
+   // get public key for specified id from file, database, etc.
+   return public_key;
 });
 data = client_session.connectRequest()
-do{
-   #send data to peer
-   #receive response from peer
+do {
+   // send data to peer
+   // receive response from peer
    data = client_session.unwrap(response);
-}while(!client_session.isEstablished());
+} while(!client_session.isEstablished());
 ```
 
 After the loop finishes, Secure Session is established and is ready to be used.
  
 To encrypt the outgoing message, use:
 
-```js 
+```javascript
 encrypted_message = client_session.wrap(message);   
-#send encrypted_message by any prefered method
+// send encrypted_message by any preferred method
 ```
 
 To decrypt the received message, use: 
 
-```js
-#receive encrypted_message from peer 
+```javascript
+// receive encrypted_message from peer 
 message = client_session.unwrap(encrypted_message)
 ```
 
@@ -396,15 +404,16 @@ message = client_session.unwrap(encrypted_message)
 
 First, initialise everything.
 
-```js
-server_session = new addon.SecureSession(server_id, server_keypair.private(), function(id){
-   # get public key for specified id from file, database, etc.
-	return public_key;
+```javascript
+server_session = new addon.SecureSession(server_id, server_keypair.private(), function(id) {
+   // get public key for specified id from file, database, etc.
+   return public_key;
 });
-while(!client_session.isEstablished()){
-   # receive response from peer
+
+while(!client_session.isEstablished()) {
+   // receive response from peer
    data = client_session.unwrap(response);
-   # send data to peer
+   // send data to peer
 }
 ```
 

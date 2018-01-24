@@ -382,7 +382,7 @@ Description:
 - `wrap(self, message: bytes) -> bytes` - return wrapped message. Throws **ThemisError** on failure.
 - `send(self, message: bytes) -> int` - create wrapped message and send it to peer. Return internal code status. Throws **ThemisError** on failure. 
 - `unwrap(self, message: bytes) -> bytes` - return pair: unwrapped message status and unwrapped message. If unwrapped message status equals to `THEMIS_CODE.SEND_AS_IS`, the unwrapped message must be sent to peer without any corrections. Throws **ThemisError** on failure. 
-- `eceive(self) -> bytes` - return message received from peer (as plain decrypted message). Throws **ThemisError** on failure.  
+- `receive(self) -> bytes` - return message received from peer (as plain decrypted message). Throws **ThemisError** on failure.  
 
 ##### Secure Session Workflow
 

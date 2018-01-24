@@ -602,7 +602,7 @@ while (client.getResult() == SecureCompare.CompareResult.NOT_READY) {
 }
 ```
 
-After the loop finishes, the comparison is over and its result can be checked calling `status`: 
+After the loop finishes, the comparison is over and its result can be checked calling `getResult`: 
 
 ```java
 if (client.getResult() == SecureCompare.CompareResult.MATCH) {
@@ -633,7 +633,7 @@ while (server.getResult() == SecureCompare.CompareResult.NOT_READY) {
 }
 ```
 
-After the loop finishes, the comparison is over and its result can be checked calling `status`:
+After the loop finishes, the comparison is over and its result can be checked calling `getResult`:
 
 ```java
 if (server.getResult() == SecureCompare.CompareResult.MATCH) {

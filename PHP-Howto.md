@@ -172,8 +172,8 @@ In Sign/Verify mode:
 $sender_keys   = phpthemis_gen_ec_key_pair();
 $receiver_keys = phpthemis_gen_ec_key_pair();
 $message = 'The best laid schemes of mice and men go oft awry';
-$smessage = phpthemis_secure_message_wrap($sender_keys['private_key'],NULL,$message);
-$rmessage = phpthemis_secure_message_unwrap($receiver_keys['private_key'],$sender_keys['public_key'],$message_to_send);
+$smessage = phpthemis_secure_message_wrap($sender_keys['private_key'], NULL, $message);
+$rmessage = phpthemis_secure_message_unwrap(NULL, $sender_keys['public_key'], $message_to_send);
 echo "Received : ".$rmessage."\n";
 ```
 

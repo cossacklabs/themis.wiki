@@ -26,7 +26,7 @@ The latest Themis release was tested on these OS:
 
     * Debian 7, Debian 8, Debian 9 on i386/x86_64;
     * CentOS 6&ast;, CentOS 7 on x86_64;
-    * Ubuntu 14.04, Ubuntu 16.04, Ubuntu 16.10, Ubuntu 17.04 on i386/x86_64.
+    * Ubuntu 14.04, Ubuntu 16.04 (as well as on Ubuntu 16.10 and Ubuntu 17.04 while they lased) on i386/x86_64.
 
 * **Windows:** 
 
@@ -93,8 +93,6 @@ We currently build packages for the following OS and RELEASE combinations:
 - *Debian "Stretch" (Debian 9)*
 - *Ubuntu Trusty Tahr (Ubuntu 14.04)*
 - *Ubuntu Xenial Xerus (Ubuntu 16.04)*
-- *Ubuntu Yakkety Yak (Ubuntu 16.10)*
-- *Ubuntu Zesty Zapus (Ubuntu 17.04)*
 
 For example, if you are running *Debian 9 "Stretch"*, run:
 

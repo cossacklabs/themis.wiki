@@ -417,7 +417,7 @@ while(!client_session.isEstablished()) {
 }
 ```
 
-Secure Session is ready.
+Secure Session is ready. See the full example available in [docs/examples/js](https://github.com/cossacklabs/themis/tree/master/docs/examples/js)
 
 
 #### Secure Comparator

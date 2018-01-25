@@ -88,11 +88,9 @@ make prepare_tests_all test_ruby
 
 #### Keypair generation
 
-##### Private/public keypair generation
+Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
-Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the key type that is being generated. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosyst)
-
-> WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the protection guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
+> WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
@@ -448,3 +446,67 @@ Receive and decrypt:
 # receive encrypted_message from peer
 message = session.unwrap(encrypted_message)
 ```
+
+That's it! See the full example available in [docs/examples/ruby](https://github.com/cossacklabs/themis/tree/master/docs/examples/ruby).
+
+#### Secure Comparator
+
+Secure Comparator is an interactive protocol for two parties that compares whether they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
+
+Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is ingrained into the functions and requires minimal integration efforts from the developer. 
+
+###### Secure Comparator interface
+
+```ruby
+class Scomparator
+   def initialize(shared_secret)
+   def begin_compare
+   def proceed_compare(control_message)
+   def result
+   def finalize
+end
+```
+Description:
+- `initialize(shared_secret)` - initialise secure comparator object with a shared_secret. 
+- `begin_compare` - return a Secure Comparator initialisation message.
+- `proceed_compare(control_message)` - proceed with current and create the next comparation messages (when necessary). 
+- `result` - return `NOT_READY`/`MATCH`/`NOT_MATCH` result of comparasion.  
+
+##### Secure Comparator workflow
+
+Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
+
+##### Secure Comparator client
+
+```ruby
+@comparator = Themis::Scomparator.new('Test shared secret')
+
+# this call defines the client part
+comparation_message = @comparator.begin_compare
+
+while @comparator.result == Themis::Scomparator::NOT_READY do
+    user_send_function(comparation_message)
+    comparation_message = user_receive_function()
+
+    comparation_message = @comparator.proceed_compare(comparation_message)
+end
+``` 
+
+After the loop finishes, the comparison is over and its result can be checked by calling: `@comparator.result`.
+
+##### Secure Comparator server 
+
+```ruby
+@comparator = Themis::Scomparator.new('Test shared secret')
+
+while @comparator.result == Themis::Scomparator::NOT_READY do
+    comparation_message = user_receive_function()
+    comparation_message = @comparator.proceed_compare(comparation_message)
+    user_send_function(comparation_message)
+end
+``` 
+
+After the loop finishes, the comparison is over and its result can be checked by calling: `@comparator.result`.
+
+
+That's it! See the full example available in [docs/examples/ruby](https://github.com/cossacklabs/themis/tree/master/docs/examples/ruby).

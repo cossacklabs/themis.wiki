@@ -597,7 +597,7 @@ from pythemis.scomparator import SComparator
 
 comparator = SComparator(b'shared_secret')
 while comparator.is_compared():
-     comparation_message = user_recieve_function()
+     comparation_message = user_receive_function()
      comparation_message = comparator.proceed_compare(comparation_message)
      user_send_function(comparation_message)
 ``` 

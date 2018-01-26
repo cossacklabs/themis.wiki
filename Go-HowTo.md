@@ -282,6 +282,12 @@ Put simply, Secure Session takes the following form:
 - Clients and servers will exchange messages until a "connection" is established.
 - Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
+##### Secure Session Workflow
+
+Secure Session has two parties that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication. 
+
+Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
+
 ##### Using Secure Session
 
 1. Implement `session.SessionCallbacks` interface:
@@ -289,66 +295,67 @@ Put simply, Secure Session takes the following form:
   * `StateChanged` is just a notification callback. You may use it for informational purpose, to update your UI or just have a dummy (do-nothing) implementation
 
 ```golang
-    import "github.com/cossacklabs/themis/gothemis/session"
-    import "github.com/cossacklabs/themis/gothemis/keys"
+import "github.com/cossacklabs/themis/gothemis/session"
+import "github.com/cossacklabs/themis/gothemis/keys"
 
-    type callbacks struct {
-    ...
-    }
+type callbacks struct {
+
+}
+
+func (clb *callbacks) GetPublicKeyForId(ss *session.SecureSession, id []byte) (*keys.PublicKey) {
+    pub := getPublicKeyFromDatabaseOrOtherStorageOrSource(id)
     
-    func (clb *callbacks) GetPublicKeyForId(ss *session.SecureSession, id []byte) (*keys.PublicKey) {
-        pub := getPublicKeyFromDatabaseOrOtherStorageOrSource(id)
-        
-        return pub /* or nil */
-    }
-    
-    func (clb *callbacks) StateChanged(ss *session.SecureSession, state int) {
-        // do something
-    }
+    return pub /* or nil */
+}
+
+func (clb *callbacks) StateChanged(ss *session.SecureSession, state int) {
+    // do something
+}
 ```
 
 2. Create `SecureSession` object:
 
 ```golang
-    session, err := session.New(yourId, yourPrivateKey, callbacks)
+session, err := session.New(yourId, yourPrivateKey, &callbacks{})
 ```
 
 3. On the client side, initiate Secure Session negotiation by generating and sending connection request:
 
 ```golang
-    connectRequest, err = session.ConnectRequest();
-    // send connectRequest to the server
+connectRequest, err = session.ConnectRequest();
+// send connectRequest to the server
 ```
 
 4. Start receiving and parsing incoming data on both sides:
 
 ```golang
-    // receive some data and store it in receiveBuffer
-    data, sendPeer, err := session.Unwrap(receiveBuffer)
-    // check err
+// receive some data and store it in receiveBuffer
+
+// receiveBuffer contained encrypted data from your peer, try to decrypt it
+data, sendPeer, err := session.Unwrap(receiveBuffer)
+// check err
+
+if sendPeer {
+    // receiveBuffer was part of the negotiation protocol,
+    // so data contains the response to this protocol,
+    // which needs to be forwarded to your peer.
     
-    if sendPeer {
-        // receiveBuffer was part of the negotiation protocol,
-        // so data contains the response to this protocol,
-        // which needs to be forwarded to your peer.
+    // just send data to your peer
+} else {
+    // data may be nil on the client when the Secure Session completes the negotiation
+    if data != nil {
+        // now data contains decrypted data
         
-        // just send data to your peer
-    } else {
-        // data may be nil on the client when the Secure Session completes the negotiation
-        if data != nil {
-            // receiveBuffer contained encrypted data from your peer
-            // now data contains decrypted data
-            
-            // process data according to your application
-        }
+        // process data according to your application
     }
+}
 ```
 
 5. When protocol negotiation completes, you may send encrypted data to your peer:
 
 ```golang
-    wrappedData,err := session.Wrap(yourData);
-    // send wrappedData to your peer
+wrappedData,err := session.Wrap(yourData);
+// send wrappedData to your peer
 ```
 
->NOTE: [Secure Session test](https://github.com/cossacklabs/themis/blob/master/gothemis/session/session_test.go) is an illustrative example on how to use Secure Session. It emulates client and server, each running in a separate goroutine and communicating over go channel.
+Please refer to the [Secure Session test](https://github.com/cossacklabs/themis/blob/master/gothemis/session/session_test.go) and [Secure Session Examples](https://github.com/cossacklabs/themis/tree/master/docs/examples/go) to get the complete vision how Secure Session works.

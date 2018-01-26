@@ -359,3 +359,84 @@ wrappedData,err := session.Wrap(yourData);
 ```
 
 Please refer to the [Secure Session test](https://github.com/cossacklabs/themis/blob/master/gothemis/session/session_test.go) and [Secure Session Examples](https://github.com/cossacklabs/themis/tree/master/docs/examples/go) to get the complete vision how Secure Session works.
+
+
+#### Secure Comparator
+
+Secure Comparator is an interactive protocol for two parties that compares whether they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
+
+Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is ingrained into the functions and requires minimal integration efforts from the developer. 
+
+##### Secure Comparator workflow
+
+Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
+
+##### Secure Comparator client
+
+```golang
+import "github.com/cossacklabs/themis/gothemis/compare"
+
+// create secure comparator and append secret
+scomparator, err := compare.New()
+err = scomparator.Append(sharedSecret) // byte[]
+
+// Initiating secure compare (client, step1)
+buf, err := scomparator.Begin()
+
+for {
+    // check comparison result
+    res, err := scomparator.Result()
+    
+    if compare.COMPARE_NOT_READY == res {
+        // send `buf` on server and receive `readed_bytes`
+
+        // proceed and send again
+        buffer, err := scomparator.Proceed(buf[:readed_bytes])
+    }  else {
+        if compare.COMPARE_MATCH == res {
+            fmt.Println("match")
+        } else {
+            fmt.Println("not match")
+        }
+        break
+    }
+}
+```
+
+After the loop finishes, the comparison is over and its result is checked calling `sc.Result()`.
+
+##### Secure Comparator server 
+
+Server part can be described in any language, let's pretend that both client and server are using Go.
+
+```golang
+import "github.com/cossacklabs/themis/gothemis/compare"
+
+// create secure comparator and append secret
+scomparator, err := compare.New()
+err = scomparator.Append(sharedSecret) // byte[]
+
+for {
+    // check comparison result
+    res, err := scomparator.Result()
+    
+    if compare.COMPARE_NOT_READY == res {
+        // receive `readed_bytes` from client
+
+        // proceed and send to client
+        buffer, err := scomparator.Proceed(buf[:readed_bytes])
+    }  else {
+        if compare.COMPARE_MATCH == res {
+            fmt.Println("match")
+        } else {
+            fmt.Println("not match")
+        }
+        break
+    }
+}
+```
+
+
+After the loop finishes, the comparison is over and its result is checked calling `sc.Result()`.
+
+Please refer to the [Secure Comparator Examples](https://github.com/cossacklabs/themis/tree/master/docs/examples/go) to get the complete vision how Secure Comparator works.

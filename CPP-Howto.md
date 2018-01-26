@@ -392,7 +392,7 @@ Put simply, Secure Session takes the following form:
 ##### Secure Session interface:
 ```cpp
 class themispp::secure_session_t {
-   secure_session_t(const std::vector<uint8_t>& id, const std::vector<uint8_t>& private_key, secure_session_transport_interface_t* transport)
+   secure_session_t(const std::vector<uint8_t>& id, const std::vector<uint8_t>& private_key, secure_session_transport_interface_t* transport);
    const std::vector<uint8_t>& wrap(const std::vector<uint8_t>& data);
    const std::vector<uint8_t>& unwrap(const std::vector<uint8_t>& data);
    const std::vector<uint8_t>& init();
@@ -408,7 +408,7 @@ class themispp::secure_session_t {
 - `const std::vector<uint8_t>& wrap(const std::vector<uint8_t>& data)` - return wrapped message. Throws `themispp::exception` on failure.
 - `void send(const std::vector<uint8_t>& data)` - create wrapped message and send it to peer. Return nothing. Throws `themispp::exception` on failure. 
 - `const std::vector<uint8_t>& unwrap(const std::vector<uint8_t>& data)` - return unwrapped message. If `is_established()` call return `false` the unwrapped message must be send to peer without any corrections. Throws `themispp::exception` on failure. 
-- `const std::vector<uint8_t>& receive()` - return received from peer and decrypted plain message. Throws `themispp::exception` on failure.  
+- `const std::vector<uint8_t>& receive()` - return received from peer and decrypted plain message. Throws `themispp::exception` on failure.
 
 ##### Secure Session Workflow
 
@@ -470,7 +470,7 @@ session.send(message);
 To receive the message from session: 
 
 ```cpp
-std::vector<uint8_t> message=ssession.receive()
+std::vector<uint8_t> message=ssession.receive();
 ```
 
 ###### Secure Session server
@@ -533,7 +533,7 @@ To decrypt the received message, use:
 
 ```cpp
 //receive encrypted_message from peer 
-std::vector<uint8_t> message = session.unwrap(encrypted_message)
+std::vector<uint8_t> message = session.unwrap(encrypted_message);
 ```
 
 ###### Secure Session server

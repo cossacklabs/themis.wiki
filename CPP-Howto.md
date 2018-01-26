@@ -553,4 +553,57 @@ First, initialise everything:
 ```
 
 Secure Session is ready.
-Send/receive works in the same way as the client's example above.
+Send/receive works in the same way as the client's example above. See the full example available in [docs/examples/c++](https://github.com/cossacklabs/themis/tree/master/docs/examples/c%2B%2B).
+
+#### Secure Comparator
+
+Secure Comparator is an interactive protocol for two parties that compares whether they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
+
+Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is ingrained into the functions and requires minimal integration efforts from the developer. 
+
+###### Secure Comparator interface
+
+```cpp
+class secure_comparator_t {
+   secure_comparator_t(const data_t& shared_secret);
+   const data_t& init();
+   const data_t& proceed(const std::vector<uint8_t>& data);
+   const bool get();
+};
+```
+Description:
+- `secure_comparator_t(const data_t& shared_secret)` - initialise secure comparator object with a shared_secret. 
+- `init()` - return a Secure Comparator initialisation message.
+- `proceed(const std::vector<uint8_t>& data)` - proceed with current and create the next comparation messages (when necessary). 
+- `get()` - return `true` if result of comparison matches, `false` if doesn't.  
+
+##### Secure Comparator workflow
+
+Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
+
+##### Secure Comparator client and server
+
+```cpp
+std::string shared_secret("shared_secret");
+
+themispp::secure_comparator_t client(STR_2_VEC(shared_secret));
+themispp::secure_comparator_t server(STR_2_VEC(shared_secret));
+
+std::vector<uint8_t> buf;
+
+// this defines client call
+buf = client.init();
+
+// checks in a loop, imagine sending `buf` from client to server and back
+buf = server.proceed(buf);
+buf = client.proceed(buf);
+buf = server.proceed(buf);
+buf = client.proceed(buf);
+
+bool result_client = client.get();
+bool result_server = server.get();
+``` 
+
+After the loop finishes, the comparison is over and its result can be checked by calling: `comparator.get()`.
+
+That's it! See the full example available in [docs/examples/cpp](https://github.com/cossacklabs/themis/tree/master/docs/examples/c%2B%2B).

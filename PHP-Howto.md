@@ -49,7 +49,7 @@ All the tests need to be passed with no errors.
 Once the Themis library is installed, do:
 
 ```bash
-make phpthemis_install
+sudo make phpthemis_install
 ```
 
 To run tests for php test suit, you can run:

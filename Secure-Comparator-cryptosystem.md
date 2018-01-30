@@ -15,7 +15,7 @@ You might want to consult our whitepaper on Comparator's development and cryptog
 
 ## Secure Comparator availability in Themis
 
-Being recently introduced into mainline Themis code, Secure Comparator has yet to get all the shine and polish our other objects do have. However, Secure Comparator is already available in Go, C++, Ruby, Python, NodeJs, Java, Objective-C/Swift wrappers. Examples are coming :)
+Being recently introduced into mainline Themis code, Secure Comparator has yet to get all the shine and polish our other objects do have. However, Secure Comparator is already available in Go, C++, Ruby, Python, NodeJs, Java, Objective-C/Swift wrappers. You can find language-specific examples in [docs/examples](https://github.com/cossacklabs/themis/tree/master/docs/examples) folder.
 
 # Protocol
 
@@ -52,7 +52,7 @@ x == y. They use ed25519 curve with G as a basepoint. Alice starts the protocol:
    - checks whether Rab == Pa - Pb 
 
 If the _Rab == Pa - Pb_ check succeeds then each party is convinced that _x == y_. Since _Rab = (Pa -_
-_Pb) + (a3 * b3 * (x - y)) * G2_, _iff x == y, Rab = (Pa - Pb) + 0 * G2 = Pa - Pb_. _If x≠ y, then a3 * b3_
+_Pb) + (a3 * b3 * (x - y)) * G2_, _if x == y, Rab = (Pa - Pb) + 0 * G2 = Pa - Pb_. _If x≠ y, then a3 * b3_
 _* (x - y) * G2_ is a random ECC point not known to any party, so no information is revealed.
 
 # Secure Comparator usage examples
@@ -60,3 +60,40 @@ _* (x - y) * G2_ is a random ECC point not known to any party, so no information
 Secure Comparator has two parties: initiator (client) and responder (server). They both initialize Secure Comparator object, and upon receiving anything from the communication channel, execute the next protocol step until the protocol is either successful or failed. 
 
 For example, you may look at Python [client](https://github.com/cossacklabs/themis/blob/master/docs/examples/python/scomparator_test_client.py) and [server](https://github.com/cossacklabs/themis/blob/master/docs/examples/python/scomparator_test_server.py).
+
+# Implementation details
+
+Secure comparator interface is described in [src/themis/secure_comparator.h](https://github.com/cossacklabs/themis/blob/master/src/themis/secure_comparator.h). Implementation doesn't cover network layer, so it's your responsibility to send and receive messages from one side to another.
+
+To create Secure Comparator object use `secure_comparator_create` function, then enter `secret_data` you want to compare using `secure_comparator_append_secret`:
+
+```c
+secure_comparator_t* secure_comparator_create(void);
+themis_status_t secure_comparator_append_secret(secure_comparator_t *comp_ctx,
+                                                const void *secret_data,
+                                                size_t secret_data_length);
+```
+
+First step of comparison is made by initiator, you should send `compare_data` to the responder.
+
+```c
+themis_status_t secure_comparator_begin_compare(secure_comparator_t *comp_ctx,
+                                                void *compare_data,
+                                                size_t *compare_data_length);
+```
+
+Then responder and initiator are proceeding message calculations, results of the each step should be sent to the other party.
+
+```c
+themis_status_t secure_comparator_proceed_compare(secure_comparator_t *comp_ctx,
+                                                  const void *peer_compare_data,
+                                                  size_t peer_compare_data_length,
+                                                  void *compare_data,
+                                                  size_t *compare_data_length);
+```
+
+Result of comparison can be checked calling `secure_comparator_get_result` function, and returns if secrets match.
+
+```c
+themis_status_t secure_comparator_get_result(const secure_comparator_t *comp_ctx);
+```

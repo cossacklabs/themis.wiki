@@ -63,7 +63,9 @@ It is possible to mix the Callback API and the Buffer-aware API together and use
 
 # Implementation details
 
-**Secure Session** depends on transport object that must be set by `secure_session_create` method:
+Secure Session interface is described in [src/themis/secure_session.h](https://github.com/cossacklabs/themis/blob/master/src/themis/secure_session.h).
+
+Secure Session depends on transport object that must be set by `secure_session_create` method:
 
 ```c
 secure_session_t *secure_session_create(const void *id, size_t id_length,
@@ -114,7 +116,7 @@ The function `protocol_state_changed_callback` is an optional callback that deli
 
 ## Usage modes
 
-Secure Session object may be used in three modes, its interface is described in [src/themis/secure_session.h](https://github.com/cossacklabs/themis/blob/master/src/themis/secure_session.h).
+Secure Session object may be used in three modes.
 
 #### Send/Receive
  

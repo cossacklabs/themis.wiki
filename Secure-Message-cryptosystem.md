@@ -67,7 +67,9 @@ themis_status_t themis_secure_message_wrap(const uint8_t* private_key,
 					   size_t* wrapped_message_length);
 ```
 
-Unwrapping mode is activated through parsing the `wrapped_message` header.
+Unwrapping mode is activated through parsing the `wrapped_message` header. 
+
+> NOTE: current `verify` implementation doesn't signal about appending extra data to the end of signed message, and returns correct signed data, excluding extra data at the end.
 
 ```c
 // verify or decrypt, depending on `wrapped_message` header

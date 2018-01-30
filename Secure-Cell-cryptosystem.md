@@ -104,7 +104,7 @@ themis_status_t themis_secure_cell_decrypt_token_protect(const uint8_t* master_k
 
 ### **Context Imprint mode**
 
-All the necessary additional encryption data is derived from user's context data. If decryption is not possible, corrupted data is returned, no error is raised.
+All the necessary additional encryption data is derived from user's context data. This mode doesn't calculate auth tag, which means that integrity checks can't be done, so if decryption is not possible, corrupted data is returned, no error is raised.
 
 ```c
 /* encrypt */

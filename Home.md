@@ -17,7 +17,7 @@ Themis is an open-source high-level cryptographic services library for mobile an
     * [Secure Message](Secure-Message-cryptosystem): asymmetric encryption for data transfer.
     * [Secure Session](Secure-Session-cryptosystem): asymmetric encryption based on ephemeral keys.
     * [Secure Cell](Secure-Cell-cryptosystem): container for symmetric/storage encryption.
-    * [Secure Comparator](Secure-Comparator-cryptosystem): ZKP implementation (comparing shared secret, without revealing it to potentially dishonest party).
+    * [Secure Comparator](Secure-Comparator-cryptosystem): Zero Knowledge Protocol (ZKP)[https://hackernoon.com/eli5-zero-knowledge-proof-78a276db9eff] implementation (comparing shared secret, without revealing it to potentially dishonest party).
 
 # USE THEMIS
 

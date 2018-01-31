@@ -1,8 +1,19 @@
 # Encrypt/Decrypt Console Utils
 
-Some of the specific language wrappers for Themis are supplied with console utilities. They help understand the specific mechanics of encryption/decryption processes for those languages. Encryption and decryption of data are straightforward processes that can be carried out through [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) or [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) modes on your local machine using the command line.
+Some of the specific language wrappers for Themis are supplied with console utilities. They help understand the specific mechanics of encryption/decryption processes for those languages.        
+
+Encryption and decryption of data are straightforward processes that can be carried out through [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) or [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) modes on your local machine using the command line.
 
 The console utils are located in the [tools](https://github.com/cossacklabs/themis/tree/master/tools) folder, for each language separately. We mainly created these tools for integration testing and you can check out their usage in [tests/_integration](https://github.com/cossacklabs/themis/tree/master/tests/_integration) folder. We thought it would be useful to provide the information about usage examples here in the documentation, too.
+
+## Availability
+The console utilities are currently available for the following language wrappers:       
+
+* [Python](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#python),
+* [Ruby](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#ruby),
+* [Go](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#go),
+* [NodeJS](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#nodejs),
+* [PHP](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#php).
 
 ## Basic usage
 

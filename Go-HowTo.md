@@ -11,6 +11,8 @@ The **gothemis** package provides access to the features and functions of the Th
 
 You can learn more about the Themis library in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
 
+There are also example console utils available for the Go wrapper for Themis (as well as for some other wrappers — see the full list [here](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#availability)). They help understand the specific mechanics of encryption/decryption processes of this specific wrapper. You can find the example console utils for the Go wrapper [here](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#go).
+
 ## Quickstart
 
 ### Getting gothemis

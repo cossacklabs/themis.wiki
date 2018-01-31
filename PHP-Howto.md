@@ -7,7 +7,7 @@ The **phpthemis** extension provides PHP access to the features and functions of
 - **[Key generation](#keypair-generation)**: the creation of public/private key pairs, used in Secure Message and Secure Session.
 - **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
 - **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record based data through symmetric encryption and data authentication. AES GCM / AES CTR containers.
-- **[Secure Session](#secure-session)**: the establishment of a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
+- **[Secure Session](#secure-session)**: the establishment of a session between two peers, thereby data can be more securely exchanged. EC + ECDH, AES container.
 
 You can learn more about the Themis library in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
 
@@ -15,67 +15,56 @@ There are also example console utils available for the PHP wrapper for Themis (a
 
 ## Quickstart
 
-### Building Themis for PHP
+### Installing from Packages
 
-##### Requirements
+If you prefer building from sources - dive [here](#building-themis-for-php)
 
-In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages.
+#### Requirements
+Assume you already have PHP installed
 
-##### Installing Themis
+#### For Debian or Ubuntu
 
-Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis)
-
-```bash
-git clone https://github.com/cossacklabs/themis.git
+Add Cossack Labs’ official GPG key:
+```
+curl -fsSL https://pkgs.cossacklabs.com/gpg | sudo apt-key add -
+```
+Verify fingerprint:
+check that the key ID is **29CF C579 AD90 8838 3E37  A8FA CE53 BCCA C8FF FACB**
+```
+sudo apt-key fingerprint | grep -A3 C8FFFACB
+```
+will output
+```
+pub   4096R/C8FFFACB 2017-07-14
+      Key fingerprint = 29CF C579 AD90 8838 3E37  A8FA CE53 BCCA C8FF FACB
+uid 
+```
+Add repository
+```
+sudo add-apt-repository \
+    "deb https://pkgs.cossacklabs.com/stable/$(lsb_release -is | awk '{print tolower($0)}') \
+    $(lsb_release -cs) \
+    main"
+```
+Update the apt package index
+```
+sudo apt-get update
 ```
 
-Note that the default installation process assumes the use of the standard LibreSSL/OpenSSL library and will install Themis to the standard /usr/lib and /usr/include locations.
-
-In a typical case, all you need to do is (depending on your rights, sudo might be necessary):
-```bash
-make install
+Choose and install Themis extension for your PHP version 
 ```
-
-If your path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
-
-To build and run tests, you can use:
-
-```bash
-make test
+apt-cache search libphpthemis
 ```
-
-All the tests need to be passed with no errors.
-
-##### Installing phpthemis
-
-Once the Themis library is installed, do:
-
-```bash
-sudo make phpthemis_install
 ```
-
-To run tests for php test suit, you can run:
-
-```bash
-make prepare_tests_all test_php
+sudo apt-get install libphpthemis-php<version>
 ```
-
-This will build and install phpthemis.so to the standard zend extension directory. To enable the extension, you should add this to your `php.ini` file:
-
-```bash
-extension=phpthemis.so
-``` 
-
-You can then verify that phpthemis is installed using:
-```bash
+Check for successful setup
+```
 php --ri phpthemis
 ```
 
-## Examples
 
-Some code samples for Themis objects are available in [docs/examples/php](https://github.com/cossacklabs/themis/tree/master/docs/examples/php) folder.
-
-## Using Themis
+### Using Themis
 
 #### Private/public key pair generation
 
@@ -97,12 +86,10 @@ Returns an associative array containing a public and private 256 bit EC keys on 
 
 ```php
 $keys = phpthemis_gen_ec_key_pair();
-if ($keys!==NULL)
-	{
-	foreach($keys as $k => $v) { echo $k.' = '.bin2hex($v)."\n"; }
+if ($keys !== NULL) {
 	$private_key = $keys['private_key'];
 	$public_key  = $keys['public_key'];
-	}
+}
 ```
 
 ##### `phpthemis_gen_rsa_key_pair` - generates an RSA key pair.
@@ -121,12 +108,10 @@ Returns an associative array containing a public and private key on success. NUL
 
 ```php
 $keys = phpthemis_gen_rsa_key_pair();
-if ($keys!==NULL)
-	{
-	foreach($keys as $k => $v) { echo $k.' = '.bin2hex($v)."\n"; }
+if ($keys !== NULL) {
 	$private_key = $keys['private_key'];
 	$public_key  = $keys['public_key'];
-	}
+}
 ```
 > WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
@@ -176,7 +161,7 @@ $receiver_keys = phpthemis_gen_ec_key_pair();
 $message = 'The best laid schemes of mice and men go oft awry';
 $smessage = phpthemis_secure_message_wrap($sender_keys['private_key'], NULL, $message);
 $rmessage = phpthemis_secure_message_unwrap(NULL, $sender_keys['public_key'], $message_to_send);
-echo "Received : ".$rmessage."\n";
+echo "Received : $rmessage\n";
 ```
 
 In Encrypt/Decrypt mode:
@@ -186,8 +171,8 @@ $sender_keys   = phpthemis_gen_ec_key_pair();
 $receiver_keys = phpthemis_gen_ec_key_pair();
 $message = 'The best laid schemes of mice and men go oft awry';
 $smessage = phpthemis_secure_message_wrap($sender_keys['private_key'],$receiver_keys['public_key'],$message);
-$rmessage = phpthemis_secure_message_unwrap($receiver_keys['private_key'],$sender_keys['public_key'],$message_to_send);
-echo "Received : ".$rmessage."\n";
+$rmessage = phpthemis_secure_message_unwrap($receiver_keys['private_key'], $sender_keys['public_key'],$message_to_send);
+echo "Received : $rmessage\n";
 ```
 
 ##### `phpthemis_secure_message_unwrap` - verify/decrypt a secure message.
@@ -218,10 +203,10 @@ In Sign/Verify mode:
 $sender_keys   = phpthemis_gen_ec_key_pair();
 $receiver_keys = phpthemis_gen_ec_key_pair();
 $message = 'The best laid schemes of mice and men go oft awry';
-//Passing $receivers_public_key as NULL enables Sign/Verify mode
+// Passing $receivers_public_key as NULL enables Sign/Verify mode
 $smessage = phpthemis_secure_message_wrap($sender_keys['private_key'],NULL,$message);
-$rmessage = phpthemis_secure_message_unwrap($receiver_keys['private_key'],$sender_keys['public_key'],$message_to_send);
-echo "Received : ".$rmessage."\n";
+$rmessage = phpthemis_secure_message_unwrap($receiver_keys['private_key'], $sender_keys['public_key'],$message_to_send);
+echo "Received : $rmessage\n";
 ```
 
 In Encrypt/Decrypt mode:
@@ -232,8 +217,8 @@ $receiver_keys = phpthemis_gen_ec_key_pair();
 $message = 'The best laid schemes of mice and men go oft awry';
 //Passing the $receivers_public_key enables Encrypt/Decrypt mode
 $smessage = phpthemis_secure_message_wrap($sender_keys['private_key'],$receiver_keys['public_key'],$message);
-$rmessage = phpthemis_secure_message_unwrap($receiver_keys['private_key'],$sender_keys['public_key'],$message_to_send);
-echo "Received : ".$rmessage."\n";
+$rmessage = phpthemis_secure_message_unwrap($receiver_keys['private_key'], $sender_keys['public_key'],$message_to_send);
+echo "Received : $rmessage\n";
 ```
 
 #### Secure Cell
@@ -243,7 +228,7 @@ The **Secure Сell** functions provide the means of protection for arbitrary dat
 The general approach is that given:
 - _input_: some source data to protect
 - _key_: a password
-- _context_: plus an optional "context information"
+- _context_: an optional "context information"
 
 Secure Cell functions will produce:
 - _cell_: the encrypted data
@@ -291,7 +276,7 @@ $message  = 'The best laid schemes of mice and men go oft awry';
 $context  = '12345';
 $secure_cell = phpthemis_scell_seal_encrypt($password, $message, $context);
 $decrypted   = phpthemis_scell_seal_decrypt($password, $secure_cell, $context);
-echo "Decrypted : ".$decrypted."\n";
+echo "Decrypted: $decrypted\n";
 ```
 
 **Syntax**
@@ -340,21 +325,21 @@ $message  = 'The best laid schemes of mice and men go oft awry';
 $context  = '12345';
 $secure_cell = phpthemis_scell_token_protect_encrypt($password, $message, $context);
 $decrypted = phpthemis_scell_token_protect_decrypt($password, $secure_cell['encrypted_message'], $secure_cell['token'], $context);
-echo "Decrypted : ".$decrypted."\n";
+echo "Decrypted: $decrypted\n";
 ```
 
 **Syntax**
 
 ```php
-mixed phpthemis_scell_token_protect_decrypt( string $password, string $encrypted_data, string $token [, string $context] )
+mixed phpthemis_scell_token_protect_decrypt(string $password, string $encrypted_data, string $token [, string $context] )
 ```
 
 **Parameters**
 
-**`password`** the password to be used for decryption.
-**`encrypted_data`** the data to be decrypted.
-**`token`** the relevant authentication data (token).
-**`context`** the optional context (see above).
+**`password`** password to be used for decryption.
+**`encrypted_data`** data to be decrypted.
+**`token`** relevant authentication data (token).
+**`context`** optional context (see above).
 
 **Return Values**
 
@@ -391,10 +376,10 @@ $message  = 'The best laid schemes of mice and men go oft awry';
 $context  = '12345';
 $secure_cell = phpthemis_scell_context_imprint_encrypt($password, $message, $context);
 $decrypted   = phpthemis_scell_context_imprint_decrypt($password, $secure_cell, $context);
-echo "Decrypted : ".$decrypted."\n";
+echo "Decrypted: $decrypted\n";
 ```
 
-*Description**
+**Description**
 
 ```php
 mixed phpthemis_scell_context_imprint_decrypt( string $password, string $encrypted_data , string $context )
@@ -447,16 +432,14 @@ In order to focus on the specific functionality of Secure session (rather than t
 ##### The Callback for Peer Public Key Access
 
 ```php
-function get_pub_key_by_id($id)
-	{
+function get_pub_key_by_id($id)	{
 	global $key_store;
-	$pubkey='';
-	if(!empty($key_store[$id]))
-		{
-		$pubkey=$key_store[$id]['public_key'];
-		}
-	return($pubkey);
+	$pubkey = '';
+	if(!empty($key_store[$id])) {
+		$pubkey = $key_store[$id]['public_key'];
 	}
+	return($pubkey);
+}
 ```
 
 Note: the function name `get_pub_key_by_id` is required. The function should return a public key generated by `phpthemis_gen_ec_key_pair` or `phpthemis_gen_rsa_key_pair`.
@@ -476,7 +459,7 @@ global $key_store; // An arbitrary global
 $key_store['server'] = phpthemis_gen_ec_key_pair();
 $key_store['client'] = phpthemis_gen_ec_key_pair();
 
-//Create Secure Session Objects
+// Create Secure Session Objects
 try
 	{
 	$server_session = new themis_secure_session('server', $key_store['server']['private_key']); 
@@ -487,7 +470,7 @@ catch (Exception $e)
 	echo "Session setup failed ...".$e->getMessage()."\n";
 	exit;
 	}
-//Test messages:
+// Test messages:
 $response=secure_session_client('This is a test message 1',$client_session,$server_session);
 echo "Receiving ... (".$response['status'].") ".$response['message']."\n";
 $response=secure_session_client('This is a test message 2',$client_session,$server_session);
@@ -506,70 +489,134 @@ Note: Subsequently, the client "negotiates" with the server by replying with its
 Note: Once "negotiation" is complete, the initial application level message is sent and the server's response is processed. 
 
 ```php
-function secure_session_client($message_to_send,$client_session,$server_session)
-	{
+function secure_session_client($message_to_send,$client_session,$server_session) {
 	$client_message = '';
 	$server_response = array('status' => 0, 'message' => '');
-	try 
-		{
-		if (!$client_session->is_established())
-			{
+	try {
+		if (!$client_session->is_established()) {
 			echo "Connecting ... \n";
 			$client_message = $client_session->connect_request();
-			}
+		}
 	
 		$ii = 1;
-		while (!$client_session->is_established())
-			{
+		while (!$client_session->is_established()) {
 			echo "Negotiating ... ".$ii++."\n";
 			$server_response=secure_session_server($client_message,$server_session);
-			if ($server_response['status']!=0) {return($server_response);}
+			if ($server_response['status'] != 0) {return($server_response);}
 			$client_message=$client_session->unwrap($server_response['message']);
-			}
+		}
 	
 		//With the session established handle the actual message to send
 		echo "Sending ... ".$message_to_send." \n";
-		$client_message=$client_session->wrap($message_to_send);
-		$server_response=secure_session_server($client_message,$server_session);
-		if ($server_response['status']!=0) {return($server_response);}
-		$server_response['message']=$client_session->unwrap($server_response['message']);
-		}
-	catch (Exception $e)
-		{
+		$client_message = $client_session->wrap($message_to_send);
+		$server_response = secure_session_server($client_message,$server_session);
+		if ($server_response['status'] != 0) {
+		    return($server_response);
+        }
+		$server_response['message'] = $client_session->unwrap($server_response['message']);
+	}
+	catch (Exception $e) {
     	$server_response['status'] =-2; // A Client Error
     	$server_response['message']=$e->getMessage();
-		}
-	return($server_response);
 	}
+	return($server_response);
+}
 	
-```	
+```
+
 ##### The `secure_session_server` function
 
 Note: A minimal "application" level protocol returns an associative array containing "status" (0 for success, -1 on error) and "message" containing either the negotiation phase data, the application level response, or the exception message on error.
 
 ```php
-function secure_session_server($client_message,$server_session)
-	{
+function secure_session_server($client_message,$server_session) {
 	$server_response = array('status' => 0, 'message' => '');
-	try 
-		{
-		if (!$server_session->is_established())
-			{
-			$server_response['message']=$server_session->unwrap($client_message);
-			}
-		else
-			{
-			$client_message=$server_session->unwrap($client_message);
-			$server_response['message']=$server_session->wrap('Response to: '.$client_message);
-			}
+	try {
+		if (!$server_session->is_established()) {
+			$server_response['message'] = $server_session->unwrap($client_message);
 		}
-	catch (Exception $e)
-		{
+		else {
+			$client_message = $server_session->unwrap($client_message);
+			$server_response['message'] = $server_session->wrap('Response to: '.$client_message);
+		}
+	}
+	catch (Exception $e) {
     	$server_response['status'] =-1; // A Server Error
     	$server_response['message']=$e->getMessage();
-		}
+	}
 		
 	return($server_response);
-	}
+}
 	
 ```
+
+<a id="building-themis-for-php"/></a>
+### Building Themis for PHP
+
+##### Requirements
+
+In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages.
+
+##### Installing Themis
+
+Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis)
+
+```bash
+git clone https://github.com/cossacklabs/themis.git
+```
+
+Note that the default installation process assumes the use of the standard LibreSSL/OpenSSL library and will install Themis to the standard /usr/lib and /usr/include locations.
+
+In a typical case, all you need to do is (depending on your rights, we assume unprivileged user shell with sudo available):
+
+```bash
+cd themis
+sudo make install
+```
+
+If your path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
+
+To build and run tests, you can use:
+
+```bash
+make test
+```
+
+All the tests need to be passed with no errors.
+
+##### Installing phpthemis
+
+Once the Themis library is installed, do:
+
+```bash
+sudo make phpthemis_install
+```
+
+To run tests for php test suit, you can run:
+
+```bash
+make prepare_tests_all test_php
+```
+
+This will build and install phpthemis.so to the standard zend extension directory. To enable the extension, you should add this to your `php.ini` file:
+
+```bash
+extension=phpthemis.so
+``` 
+
+You can then verify if phpthemis is installed using:
+```bash
+php --ri phpthemis
+```
+
+<a id='samples'></a>
+### Examples and Tests
+
+Some code samples for Themis objects are available in [docs/examples/php](https://github.com/cossacklabs/themis/tree/master/docs/examples/php) folder.
+
+We've also prepared tests in [tests/phpthemis](https://github.com/cossacklabs/themis/tree/master/tests/phpthemis). Run it with
+```
+./tests/phpthemis/run_tests.sh
+```
+
+Continue with [samples](#samples)

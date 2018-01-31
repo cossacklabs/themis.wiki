@@ -11,6 +11,8 @@ The **ruby** extension provides access to the features and functions of the Them
 
 You can learn more about Themis in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
 
+There are also example console utils available for the Ruby wrapper for Themis (as well as for some other wrappers — see the full list [here](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#availability)). They help understand the specific mechanics of encryption/decryption processes of this specific wrapper. You can find the example console utils for the Ruby wrapper [here](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#ruby).
+
 ## Quickstart
 
 ### Building Themis for Ruby

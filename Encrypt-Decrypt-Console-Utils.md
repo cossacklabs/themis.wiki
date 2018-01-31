@@ -1,6 +1,6 @@
 # Encrypt/Decrypt Console Utils
 
-Some of the wrappers for Themis are supplied with console utils that help you better understand the mechanics of encryption/decryption processes for those specific languages. It's very easy to encrypt or decrypt data in Secure Cell or Secure Message modes on your local machine, using command line.
+Some of the wrappers for Themis are supplied with console utils. These utils help better understand the specific mechanics of encryption/decryption processes for those languages. Encrypting and decrypting data are straightforward processes that can be carried out through Secure Cell or Secure Message modes on your local machine using the command line.
 
 Reference documentation:
  - [Secure Cell cryptosystem](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem);

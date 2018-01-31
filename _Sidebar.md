@@ -11,6 +11,7 @@
     * [NodeJS](NodeJS-Howto)
 
 - **[Usage Tips:](Usage-Tips)**
+    * [Example console utils](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils)
     * [Advice on Key Management](Key-management)
     * [Using Themis Server](Using-Themis-Server)
     * [FAQ](FAQ)

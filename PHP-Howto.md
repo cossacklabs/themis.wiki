@@ -11,6 +11,8 @@ The **phpthemis** extension provides PHP access to the features and functions of
 
 You can learn more about the Themis library in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
 
+There are also example console utils available for the PHP wrapper for Themis (as well as for some other wrappers — see the full list [here](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#availability)). They help understand the specific mechanics of encryption/decryption processes of this specific wrapper. You can find the example console utils for the PHP wrapper [here](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#php).
+
 ## Quickstart
 
 ### Building Themis for PHP

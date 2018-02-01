@@ -53,6 +53,7 @@ While maintaining a general common object model across all the covered languages
 
 * [Java/Android](https://github.com/cossacklabs/themis/wiki/Android-Howto);
 * [Objective-C (iOS/OSX)](https://github.com/cossacklabs/themis/wiki/Objective-C-Howto);
+* [Swift (iOS/OSX)](https://github.com/cossacklabs/themis/wiki/Swift-Howto);
 * [Python](https://github.com/cossacklabs/themis/wiki/Python-Howto);
 * [PHP](https://github.com/cossacklabs/themis/wiki/PHP-Howto);
 * [Ruby](https://github.com/cossacklabs/themis/wiki/Ruby-Howto);

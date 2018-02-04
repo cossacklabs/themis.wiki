@@ -9,6 +9,7 @@ Everything in this repository is distributed across the following directories:
  - **src/themis** — Themis sources;
  - **src/wrappers/themis** — high-level language wrappers for Themis;
  - **tests** — tests;
+ - **tools** — [command line utilities](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils) for local testing of Secure Cell and Secure Message;
  - **third_party/boringssl** — submodule of [BoringSSL](https://boringssl.googlesource.com/boringssl/).
 
 ## Crypto engine dependencies

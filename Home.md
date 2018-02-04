@@ -1,3 +1,5 @@
+
+***
 [[/images/logo.png]]
 #### Welcome to the official documentation of Themis 0.9.6  
 
@@ -23,7 +25,9 @@ Themis is an open-source high-level cryptographic services library for mobile an
 
 - [Building and installing](Building-and-installing): detailed instructions for when the default installation scenario fails (this is rare, but not impossible).
 - Notes on [using Themis](Using-Themis).
-- Language references: [Android](Java-and-Android-Howto), [Swift](Swift-Howto), [Objective-C](Objective-C-Howto), [Python](Python-Howto), [PHP](PHP-Howto), [Ruby](Ruby-Howto), [C++](CPP-Howto), [Go](Go-HowTo), [JavaScript](NodeJS-howto)
+- Language references: [Android](Java-and-Android-Howto), [Swift](Swift-Howto), [Objective-C](Objective-C-Howto), [Python](Python-Howto), [PHP](PHP-Howto), [Ruby](Ruby-Howto), [C++](CPP-Howto), [Go](Go-HowTo), [JavaScript](NodeJS-howto).
+- [Command Line utilities](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils): for local testing of Secure Cell and Secure Message.
+- [Migration Guide](https://github.com/cossacklabs/themis/wiki/Migration-guide): check if you're updating Themis version on production environment.
 - [Advice on key management](Key-management): something you may find useful.
 - [Using Themis Server](Using-Themis-Server): a brief introduction to Themis Server — an interactive debugging environment for Themis.
 - [FAQ](FAQ): Frequently Asked Questions.

@@ -14,7 +14,7 @@ Everything in this repository is distributed across the following directories:
 
 ## Crypto engine dependencies
 
-All the files in the root directory ща Soter — **src/soter** are engine-independent. Files that depend on the sources of crypto engine are in the corresponding subfolder of Soter (look into **openssl** for **LibreSSL/OpenSSL** crypto engine and into **boringssl** for BoringSSL respectively).
+All the files in the root directory of Soter — **src/soter** are engine-independent. Files that depend on the sources of crypto engine are in the corresponding subfolder of Soter (look into **openssl** for **LibreSSL/OpenSSL** crypto engine and into **boringssl** for BoringSSL respectively).
 
 The crypto engine is selected during the build phase of Themis by setting `ENGINE` variable in [Makefile](https://github.com/cossacklabs/themis/blob/master/Makefile#L81). The following values are supported: `openssl` (default option), `libressl`, and `boringssl`.    
 Please check out a detailed document on [Building-and-installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing#libressl--openssl) in the corresponding section.

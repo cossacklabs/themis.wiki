@@ -15,12 +15,12 @@ This should work for most common tasks you would want to use Themis for.
 Themis comes with a makefile that should serve you well for all the typical use cases and goals. There is not enough specific interaction to do a ./configure scenario. Everything comes prepared in advance!
 
 Makefile includes the following targets:
-- themis_shared: build only shared Themis library
-- themis_static: build only static Themis library
-- test: build and run core tests suit for Themis 
-- test_all: build and run all tests for Themis, except Android/iOS
-- all: build both - shared and static Themis libraries
-- install: build and install necessary headers and libraries in the system.
+- `install`: build and install necessary headers and libraries in the system;
+- `themis_shared`: build only shared Themis library;
+- `themis_static`: build only static Themis library;
+- `all`: build both - shared and static Themis libraries;
+- `test`: build and run core tests suit for Themis;
+- `test_all`: build and run all tests for Themis, except Android/iOS.
 
 ### Debugging
 
@@ -114,7 +114,7 @@ After the installation, a typical directory structure would look like this:
 
 ## Installing Themis wrappers
 
-Installing language-specific wrappers is done after you've installed the main library itself.
+Installing language-specific wrappers is done after you've installed the main library itself. Please check corresponded language tutorial for more details.
 
 ### Python
 
@@ -149,6 +149,12 @@ in some enviromnets rubythemis will install the main Themis library itself, but 
 To install ThemisPP, type:
 
     make themispp_install
+
+### NodeJS
+
+To install jsthemis, type:
+
+    npm install jsthemis
 
 ### Go
 

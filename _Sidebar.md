@@ -11,7 +11,7 @@
     * [NodeJS](NodeJS-Howto)
 
 - **[Usage Tips:](Usage-Tips)**
-    * [Example console utils](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils)
+    * [Console Utils](Encrypt-Decrypt-Console-Utils)
     * [Advice on Key Management](Key-management)
     * [Using Themis Server](Using-Themis-Server)
     * [FAQ](FAQ)
@@ -20,6 +20,7 @@
   * [Building and Installing](Building-and-installing)
   * [Soter - Core Crypto Library](Soter)
   * [On Cryptographic Donors](Cryptographic-donors)
+  * [Migration Guide](Migration-guide)
   * [Themis Development Security Practices](https://github.com/cossacklabs/themis/wiki/Themis-Development-Security-Practices)
 
 - **[Cryptosystems](Cryptosystems)**

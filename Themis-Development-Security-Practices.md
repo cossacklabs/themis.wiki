@@ -4,7 +4,7 @@
 
 Our approach to testing Themis:
 
-1. Every Themis commit is checked with [CircleCI](https://circleci.com/), which runs a set of tests on the whole code. 
+1. Every Themis commit is checked with [CircleCI](https://circleci.com/gh/cossacklabs/themis) and [Bitrise](https://www.bitrise.io), which runs a set of tests on the whole code. 
 2. Every major Themis release is manually tested by building it on a number of platforms (including with intentionally building Themis with wrong parameters).
 3. Every time some new security-related features are introduced to Themis/summarised in a Themis release, they undergo a brief 3rd party code review. 
 
@@ -27,6 +27,14 @@ The only cryptographic implementation hardcoded into Themis (ed25519-driven Soci
 ## Testing Builds and Major Changes 
 
 We strive to build the most complete and explicit tests for Themis. They include both the functional and the API tests (that also check if correct error messages are returned for unexpected/invalid values).
+
+For the core functionality and every language wrapper, including mobile, we created a unit test suit, placed in [tests](https://github.com/cossacklabs/themis/tree/master/tests) folder. 
+
+Besides, we built an [integration test suit](https://github.com/cossacklabs/themis/tree/master/tests/_integration), to check:
+- compatibility between language wrappers (f.e. encrypting using rubythemis, decrypting using gothemis);
+- previous and current versions of Themis (backwards compatibility checks); 
+- running Themis on different architectures (x86, x86_64, ARM);
+- running Themis on different desktop OS (Ubuntu, Debian and CentOS).
 
 On many important occasions, we run Themis through: 
 

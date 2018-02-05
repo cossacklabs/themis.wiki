@@ -1,8 +1,8 @@
 # Secure Message
 
-**Secure Message** is a lightweight service that can help deliver some message or data to your peer in a secure manner. It provides a simple way to protect your messages and bind them to the credentials of communicating peers through the use of strong cryptography. It adds data confidentiality, integrity, and authenticity to your message in one shot (single function call). 
+**Secure Message** is a lightweight service that can help deliver some message or data to your peer in a secure manner. It provides a simple way to protect your messages and bind them to the credentials of the communicating peers through the use of strong cryptography. It adds data confidentiality, integrity, and authenticity to your message in a single go (single function call). 
 
-Some of its features are:
+Some of the features of Secure Message are:
 * strong data encryption,
 * message integrity and authentication,
 * key generation (both RSA and ECC),
@@ -12,7 +12,7 @@ Secure Message assumes that peers have each other's public key that they trust. 
 
 [[images/secure_message.png]]
 
-Secure Message comes in two flavours: **signed message** (integrity and authenticity) and **encrypted message** (confidentiality, integrity and authenticity).
+Secure Message comes in two flavours: **signed message** (integrity and authenticity) and **encrypted message** (confidentiality, integrity, and authenticity).
 
 ## Signed message
 
@@ -28,18 +28,18 @@ Secure Message comes in two flavours: **signed message** (integrity and authenti
 
 # Implementation details
 
-As we described before Secure Message may be used in two modes:
+As described above, Secure Message may be used in two modes:
 
-1. sign/verify (integrity and authenticity only);
-2. encrypt/decrypt (confidentiality, integrity and authenticity; authenticity is provided through the use of EC cryptography).
+1. sign/verify (integrity and authenticity only) mode;
+2. encrypt/decrypt (confidentiality, integrity and authenticity; authenticity is provided through the use of EC cryptography) mode.
 
-In **sign/verify** mode message will be signed by the appropriate signature algorithm (ECDSA by default) and packed into `THEMIS_SIGNED_MESSAGE_CONTAINER`.
+In **sign/verify** mode the message will be signed by the appropriate signature algorithm (ECDSA by default) and packed into `THEMIS_SIGNED_MESSAGE_CONTAINER`.
 
-In **encrypt/decrypt** mode the message will be encrypted by a symmetric key randomly generated (in RSA) or derived by ECDH (in ECDSA). All the additional necessary data for encryption will be derived by Themis and packed into `THEMIS_ENCRYPTED_MESSAGE_CONTAINER`.
+In **encrypt/decrypt** mode the message will be encrypted by a randomly generated symmetric key (in RSA) or derived by ECDH (in ECDSA). All the additional necessary data for encryption will be derived by Themis and packed into the `THEMIS_ENCRYPTED_MESSAGE_CONTAINER`.
 
-Secure message interface is described in [src/themis/secure_message.h](https://github.com/cossacklabs/themis/blob/master/src/themis/secure_message.h).
+The Secure Message interface is described in [src/themis/secure_message.h](https://github.com/cossacklabs/themis/blob/master/src/themis/secure_message.h).
 
-Select the Secure Message mode by setting key parameters to `themis_secure_message_wrap` function. If `peer_public_key` parameter is set to `NULL`, Secure Message will work in **sign/verify** mode, and the message will be signed and packed ("wrapped") into the `THEMIS_SIGNED_MESSAGE_CONTAINER`:
+Select the Secure Message mode by setting key parameters to `themis_secure_message_wrap` function. If the `peer_public_key` parameter is set to `NULL`, Secure Message will work in **sign/verify** mode, and the message will be signed and packed ("wrapped") into the `THEMIS_SIGNED_MESSAGE_CONTAINER`:
 
 ```c
 // sign message
@@ -67,9 +67,9 @@ themis_status_t themis_secure_message_wrap(const uint8_t* private_key,
 					   size_t* wrapped_message_length);
 ```
 
-Unwrapping mode is activated through parsing the `wrapped_message` header. 
+The unwrapping mode is activated by parsing the `wrapped_message` header. 
 
-> NOTE: current `verify` implementation doesn't signal about appending extra data to the end of signed message, and returns correct signed data, excluding extra data at the end.
+> NOTE: The current `verify` implementation doesn't signal about appending extra data to the end of a signed message and returns correct signed data, excluding the extra data at the end.
 
 ```c
 // verify or decrypt, depending on `wrapped_message` header

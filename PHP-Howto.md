@@ -17,52 +17,117 @@ There are also example console utils available for the PHP wrapper for Themis (a
 
 ### Installing from Packages
 
-If you prefer building from sources - dive [here](#building-themis-for-php)
+If you prefer building from sources — dive [here](#building-themis-for-php).
 
 #### Requirements
-Assume you already have PHP installed
+PHP versions 5.6, 7.0, 7.1 or 7.2 installed in your system.
 
 #### For Debian or Ubuntu
 
-Add Cossack Labs’ official GPG key:
+1. Import the public key used by Cossack Labs to sign packages:
+```console
+wget -qO - https://pkgs.cossacklabs.com/gpg | sudo apt-key add -
 ```
-curl -fsSL https://pkgs.cossacklabs.com/gpg | sudo apt-key add -
+> Note: If you wish to validate key fingerprint, it is: `29CF C579 AD90 8838 3E37 A8FA CE53 BCCA C8FF FACB`.
+
+2. You may need to install the apt-transport-https package before proceeding:
+```console
+sudo apt-get install apt-transport-https
 ```
-Verify fingerprint:
-check that the key ID is **29CF C579 AD90 8838 3E37  A8FA CE53 BCCA C8FF FACB**
-```
-sudo apt-key fingerprint | grep -A3 C8FFFACB
-```
-will output
-```
-pub   4096R/C8FFFACB 2017-07-14
-      Key fingerprint = 29CF C579 AD90 8838 3E37  A8FA CE53 BCCA C8FF FACB
-uid 
-```
-Add repository
-```
+
+3. Add Cossack Labs repository to your `sources.list`:
+```console
 sudo add-apt-repository \
     "deb https://pkgs.cossacklabs.com/stable/$(lsb_release -is | awk '{print tolower($0)}') \
     $(lsb_release -cs) \
     main"
 ```
-Update the apt package index
-```
+
+4. Update the apt package index:
+```console
 sudo apt-get update
 ```
 
-Choose and install Themis extension for your PHP version 
-```
+5. Choose and install Themis extension for your PHP version:
+```console
 apt-cache search libphpthemis
 ```
-```
+```console
 sudo apt-get install libphpthemis-php<version>
 ```
-Check for successful setup
-```
+Check for successful setup:
+```console
 php --ri phpthemis
 ```
 
+<a id="building-themis-for-php"/></a>
+### Building PHPThemis from source code
+
+##### Requirements
+
+In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages.
+
+##### Installing Themis
+
+Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis)
+
+```bash
+git clone https://github.com/cossacklabs/themis.git
+```
+
+Note that the default installation process assumes the use of the standard LibreSSL/OpenSSL library and will install Themis to the standard `/usr/lib` and `/usr/include` locations.
+
+In a typical case, all you need to do is (depending on your rights, we assume unprivileged user shell with sudo available):
+
+```bash
+cd themis
+sudo make install
+```
+
+If your path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
+
+To build and run tests, you can use:
+
+```bash
+make test
+```
+
+All the tests need to be passed with no errors.
+
+##### Building phpthemis
+
+Once the Themis library is installed, do:
+
+```bash
+sudo make phpthemis_install
+```
+
+To run tests for php test suit, you can run:
+
+```bash
+make prepare_tests_all test_php
+```
+
+This will build and install `phpthemis.so` to the standard zend extension directory. To enable the extension, you should add this to your `php.ini` file:
+
+```bash
+extension=phpthemis.so
+``` 
+
+You can then verify if phpthemis is installed using:
+```bash
+php --ri phpthemis
+```
+
+<a id='samples'></a>
+### Examples and Tests
+
+Some code samples for Themis objects are available in [docs/examples/php](https://github.com/cossacklabs/themis/tree/master/docs/examples/php) folder.
+
+We've also prepared tests in [tests/phpthemis](https://github.com/cossacklabs/themis/tree/master/tests/phpthemis). Run them using following line:
+```
+./tests/phpthemis/run_tests.sh
+```
 
 ### Using Themis
 
@@ -549,74 +614,3 @@ function secure_session_server($client_message,$server_session) {
 }
 	
 ```
-
-<a id="building-themis-for-php"/></a>
-### Building Themis for PHP
-
-##### Requirements
-
-In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages.
-
-##### Installing Themis
-
-Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis)
-
-```bash
-git clone https://github.com/cossacklabs/themis.git
-```
-
-Note that the default installation process assumes the use of the standard LibreSSL/OpenSSL library and will install Themis to the standard /usr/lib and /usr/include locations.
-
-In a typical case, all you need to do is (depending on your rights, we assume unprivileged user shell with sudo available):
-
-```bash
-cd themis
-sudo make install
-```
-
-If your path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
-
-To build and run tests, you can use:
-
-```bash
-make test
-```
-
-All the tests need to be passed with no errors.
-
-##### Installing phpthemis
-
-Once the Themis library is installed, do:
-
-```bash
-sudo make phpthemis_install
-```
-
-To run tests for php test suit, you can run:
-
-```bash
-make prepare_tests_all test_php
-```
-
-This will build and install phpthemis.so to the standard zend extension directory. To enable the extension, you should add this to your `php.ini` file:
-
-```bash
-extension=phpthemis.so
-``` 
-
-You can then verify if phpthemis is installed using:
-```bash
-php --ri phpthemis
-```
-
-<a id='samples'></a>
-### Examples and Tests
-
-Some code samples for Themis objects are available in [docs/examples/php](https://github.com/cossacklabs/themis/tree/master/docs/examples/php) folder.
-
-We've also prepared tests in [tests/phpthemis](https://github.com/cossacklabs/themis/tree/master/tests/phpthemis). Run it with
-```
-./tests/phpthemis/run_tests.sh
-```
-
-Continue with [samples](#samples)

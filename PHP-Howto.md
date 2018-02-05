@@ -252,7 +252,7 @@ The **Secure Сell** functions provide the means of protection for arbitrary dat
 The general approach is that given:
 - _input_: some source data to protect
 - _key_: a password
-- _context_: an optional "context information"
+- _context_: plus an optional "context information"
 
 Secure Cell functions will produce:
 - _cell_: the encrypted data
@@ -274,25 +274,41 @@ Secure Cell is available in 3 modes:
 
 You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
-##### Secure Cell Seal mode
+##### Secure Cell Seal mode interface
 
-**Syntax**
+_Encryption:_
 
 ```php
 mixed phpthemis_scell_seal_encrypt( string $password, string $source_data [, string $context] )
 ```
 
-**Parameters**
+_Parameters:_
 
-**`password`** the password to be used for encryption
-**`source_data`** the data to be encrypted
-**`context`** the optional context (see above).
+- `password` the password to be used for encryption.
+- `source_data` the data to be encrypted.
+- `context` the optional context (see above).
 
-**Return Values**
+_Return Values_
 
 Returns a string of binary data containing the encrypted data with the authentication data appended on success. NULL is returned on error.
 
-**Examples**
+_Decryption:_
+
+```php
+mixed phpthemis_scell_seal_decrypt( string $password, string $encrypted_data [, string $context] )
+```
+
+_Parameters:_
+
+- `password` the password to be used for decryption.
+- `encrypted_data` the data to be decrypted.
+- `context` the optional context (see above).
+
+_Return Values_
+
+On success returns a string of binary data containing the original data. NULL is returned on error.
+
+###### Example
 
 ```php
 $password = 'not-so-secret';
@@ -303,45 +319,44 @@ $decrypted   = phpthemis_scell_seal_decrypt($password, $secure_cell, $context);
 echo "Decrypted: $decrypted\n";
 ```
 
-**Syntax**
-
-```php
-mixed phpthemis_scell_seal_decrypt( string $password, string $encrypted_data [, string $context] )
-```
-
-**Parameters**
-
-**`password`** the password to be used for decryption.
-**`encrypted_data`** the data to be decrypted.
-**`context`** the optional context (see above).
-
-**Return Values**
-
-On success returns a string of binary data containing the original data. NULL is returned on error.
-
-**Examples**
-
-See `phpthemis_scell_seal_encrypt` above.
-
-##### Secure Cell Token protect mode
+##### Secure Cell Token protect Mode
 
 For cases where it is not feasible to simply append authentication data to the encrypted data, the `phpthemis_scell_token_protect_encrypt` and `phpthemis_scell_token_protect_decrypt` functions allow these two elements to be handled separately.
 
-**Syntax**
+_Encryption:_
 
 ```php
 mixed phpthemis_scell_token_protect_encrypt( string $password, string $source_data [, string $context] )
 ```
 
-**Parameters**
+_Parameters:_
 
-The parameters are the same as for `phpthemis_scell_seal_encrypt` above.
+- `password` the password to be used for encryption.
+- `source_data` the data to be encrypted.
+- `context` the optional context (see above).
 
-**Return Values**
+_Return Values_
 
 Returns an associative array, the elements of which are strings of binary data containing the encrypted data and the authentication data on success. NULL is returned on error.
 
-**Examples**
+_Decryption:_
+
+```php
+mixed phpthemis_scell_token_protect_decrypt(string $password, string $encrypted_data, string $token [, string $context] )
+```
+
+_Parameters:_
+
+- `password` password to be used for decryption.
+- `encrypted_data` data to be decrypted.
+- `token` relevant authentication data (token).
+- `context` optional context (see above).
+
+_Return Values_
+
+Returns a string of binary data containing the original data on success. NULL is returned on error.
+
+###### Example
 
 ```php
 $password = 'not-so-secret';
@@ -352,47 +367,46 @@ $decrypted = phpthemis_scell_token_protect_decrypt($password, $secure_cell['encr
 echo "Decrypted: $decrypted\n";
 ```
 
-**Syntax**
+##### Secure Cell Context Imprint Mode
 
-```php
-mixed phpthemis_scell_token_protect_decrypt(string $password, string $encrypted_data, string $token [, string $context] )
-```
+When it's impossible to simply append authentication data to the encrypted data, and when there are no auxiliary storage media to retain authentication data, the `phpthemis_scell_context_imprint_encrypt` and `phpthemis_scell_context_imprint_decrypt` functions provide encryption with the user supplied context, but without the benefit of authentication. This means that the integrity of the data cannot be enforced and these functions should only be the preferred choice when the alternatives above are not viable.
 
-**Parameters**
+> Note: In Context Imprint mode the context is mandatory.
 
-**`password`** password to be used for decryption.
-**`encrypted_data`** data to be decrypted.
-**`token`** relevant authentication data (token).
-**`context`** optional context (see above).
-
-**Return Values**
-
-Returns a string of binary data containing the original data on success. NULL is returned on error.
-
-**Examples**
-
-See `phpthemis_scell_token_protect_encrypt` above.
-
-##### Secure Cell Context Imprint mode
-When it's impossible to simply append authentication data to the encrypted data, and when there are no auxiliary storage media to retain authentication data, the `phpthemis_scell_context_imprint_encrypt` and `phpthemis_context_imprint_split_decrypt` functions provide encryption with the user supplied context, but without the benefit of authentication. This means that the integrity of the data cannot be enforced and these functions should only be the preferred choice when the alternatives above are not viable.
-
-Note: In Context Imprint mode the context is mandatory.
-
-**Description**
+_Encryption:_
 
 ```php
 mixed phpthemis_scell_context_imprint_encrypt( string $password, string $source_data, string $context )
 ```
 
-**Parameters**
+_Parameters:_
 
-The parameters are the same as for `phpthemis_scell_seal_encrypt` above.
+- `password` the password to be used for encryption.
+- `source_data` the data to be encrypted.
+- `context` the mandatory context (see above).
 
-**Return Values**
+_Return Values_
 
 Returns a string of binary data containing the encrypted data without any authentication data on success. NULL is returned on error.
 
-**Examples**
+_Decryption:_
+
+```php
+mixed phpthemis_scell_context_imprint_decrypt( string $password, string $encrypted_data , string $context )
+```
+
+_Parameters:_
+
+- `password` the password to be used for decryption.
+- `encrypted_data` the data to be decrypted.
+- `context` the mandatory context (see above).
+
+_Return Values_
+
+Returns a string of binary data containing the original data on success. NULL is returned on error.
+
+
+###### Example
 
 ```php
 $password = 'not-so-secret';
@@ -402,26 +416,6 @@ $secure_cell = phpthemis_scell_context_imprint_encrypt($password, $message, $con
 $decrypted   = phpthemis_scell_context_imprint_decrypt($password, $secure_cell, $context);
 echo "Decrypted: $decrypted\n";
 ```
-
-**Description**
-
-```php
-mixed phpthemis_scell_context_imprint_decrypt( string $password, string $encrypted_data , string $context )
-```
-
-**Parameters**
-
-**`password`** the password to be used for decryption.
-**`encrypted_data`** the data to be decrypted.
-**`context`** the optional context (see above).
-
-**Return Values**
-
-Returns a string of binary data containing the original data on success. NULL is returned on error.
-
-**Examples**
-
-See `phpthemis_scell_context_imprint_encrypt` above.
 
 #### Secure Session
 

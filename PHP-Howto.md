@@ -133,21 +133,27 @@ We've also prepared tests in [tests/phpthemis](https://github.com/cossacklabs/th
 
 #### Private/public key pair generation
 
-Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. 
+Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
-##### `phpthemis_gen_ec_key_pair` - generates an Elliptic Curve key pair.
+> WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
-**Syntax**
+> NOTE: When using public keys of other peers, make sure they come from trusted sources.
+
+##### Keypair generation interface  
+
+_EC_
+
+To generate an Elliptic Curve key pair:
 
 ```php
 mixed phpthemis_gen_ec_key_pair( void )
 ```
 
-**Return Values**
+_Return Values_
 
 Returns an associative array containing a public and private 256 bit EC keys on success. NULL is returned on error. The keys contained in the array values are strings containing binary data.
 
-**Examples**
+##### Examples
 
 ```php
 $keys = phpthemis_gen_ec_key_pair();
@@ -157,19 +163,19 @@ if ($keys !== NULL) {
 }
 ```
 
-##### `phpthemis_gen_rsa_key_pair` - generates an RSA key pair.
+_RSA_
 
-**Syntax**
+To generate an RSA key pair:
 
 ```php
 mixed phpthemis_gen_rsa_key_pair( void )
 ```
 
-**Return Values**
+_Return Values_
 
 Returns an associative array containing a public and private key on success. NULL is returned on error. The keys contained in the array values are strings containing binary data.
 
-**Examples**
+##### Examples
 
 ```php
 $keys = phpthemis_gen_rsa_key_pair();
@@ -178,9 +184,6 @@ if ($keys !== NULL) {
 	$public_key  = $keys['public_key'];
 }
 ```
-> WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
-
-> NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
 #### Secure Message
 
@@ -196,93 +199,49 @@ The mode is selected by the sender supplying a valid public key of the receiver 
 
 Read more about Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
 
-##### `phpthemis_secure_message_wrap` - generates a secure message.
-
-**Syntax**
+##### Secure Message interface
 
 ```php
 mixed phpthemis_secure_message_wrap( string $senders_private_key, string $receivers_public_key, string $message )
-```
-
-**Parameters**
-
-**`senders_private_key`** is the private (EC or RSA) key of the entity sending the message - it is assumed that the receiver has safely acquired the associated public key through other channels.
-
-**`receivers_public_key`** is the public (EC or RSA) key of the entity receiving the message - it is assumed that the sender has safely acquired this key through other channels. 
-
-**`message`** is the message to be sent. 
-
-**Return Values**
-
-Returns a string of binary data containing the secured message on success. NULL is returned on error.
-
-**Examples**
-
-In Sign/Verify mode:
-
-```php
-$sender_keys   = phpthemis_gen_ec_key_pair();
-$receiver_keys = phpthemis_gen_ec_key_pair();
-$message = 'The best laid schemes of mice and men go oft awry';
-$smessage = phpthemis_secure_message_wrap($sender_keys['private_key'], NULL, $message);
-$rmessage = phpthemis_secure_message_unwrap(NULL, $sender_keys['public_key'], $message_to_send);
-echo "Received : $rmessage\n";
-```
-
-In Encrypt/Decrypt mode:
-
-```php
-$sender_keys   = phpthemis_gen_ec_key_pair();
-$receiver_keys = phpthemis_gen_ec_key_pair();
-$message = 'The best laid schemes of mice and men go oft awry';
-$smessage = phpthemis_secure_message_wrap($sender_keys['private_key'],$receiver_keys['public_key'],$message);
-$rmessage = phpthemis_secure_message_unwrap($receiver_keys['private_key'], $sender_keys['public_key'],$message_to_send);
-echo "Received : $rmessage\n";
-```
-
-##### `phpthemis_secure_message_unwrap` - verify/decrypt a secure message.
-
-**Syntax**
-
-```php
 mixed phpthemis_secure_message_unwrap( string $receivers_private_key, string $senders_public_key, string $secure_message )
 ```
 
-**Parameters**
+_Parameters:_
 
-**`receivers_private_key`** is the private (EC or RSA) key of the entity receiving the message. 
+- `phpthemis_secure_message_wrap` is used for encryption/signing; returns encrypted or signed message, returns a string of binary data containing the encrypted or signed message on success. NULL is returned on error.
+- `senders_private_key` is the private (EC or RSA) key of the entity sending the message — it is assumed that the receiver has safely acquired the associated public key through other channels.
+- `receivers_public_key` is the public (EC or RSA) key of the entity receiving the message — it is assumed that the sender has safely acquired this key through other channels. 
+- `message` plaintext message. 
 
-**`senders_public_key`** is the public (EC or RSA) key of the entity sending the message - it is assumed that the receiver has safely acquired this key through other means. 
+- `phpthemis_secure_message_unwrap` is used for decryption/verifying; returns a string containing the original message on success. NULL is returned on error.
+- `receivers_private_key` is the private (EC or RSA) key of the entity receiving the message. 
+- `senders_public_key` is the public (EC or RSA) key of the entity sending the message - it is assumed that the receiver has safely acquired this key through other means. 
+- `secure_message` encrypted/signed message. 
 
-**`message`** is the message to be sent. 
 
-**Return Values**
+##### Examples
 
-Returns a string containing the original message on success. NULL is returned on error.
-
-**Examples**
-
-In Sign/Verify mode:
+_Encrypt/Decrypt:_
 
 ```php
 $sender_keys   = phpthemis_gen_ec_key_pair();
 $receiver_keys = phpthemis_gen_ec_key_pair();
 $message = 'The best laid schemes of mice and men go oft awry';
-// Passing $receivers_public_key as NULL enables Sign/Verify mode
-$smessage = phpthemis_secure_message_wrap($sender_keys['private_key'],NULL,$message);
+$smessage = phpthemis_secure_message_wrap($sender_keys['private_key'],$receiver_keys['public_key'],$message);
 $rmessage = phpthemis_secure_message_unwrap($receiver_keys['private_key'], $sender_keys['public_key'],$message_to_send);
 echo "Received : $rmessage\n";
 ```
 
-In Encrypt/Decrypt mode:
+_Sign/Verify:_
 
 ```php
 $sender_keys   = phpthemis_gen_ec_key_pair();
 $receiver_keys = phpthemis_gen_ec_key_pair();
 $message = 'The best laid schemes of mice and men go oft awry';
-//Passing the $receivers_public_key enables Encrypt/Decrypt mode
-$smessage = phpthemis_secure_message_wrap($sender_keys['private_key'],$receiver_keys['public_key'],$message);
-$rmessage = phpthemis_secure_message_unwrap($receiver_keys['private_key'], $sender_keys['public_key'],$message_to_send);
+
+// Passing NULL as receiver keys enables Sign/Verify mode
+$smessage = phpthemis_secure_message_wrap($sender_keys['private_key'],NULL,$message);
+$rmessage = phpthemis_secure_message_unwrap(NULL, $sender_keys['public_key'], $message_to_send);
 echo "Received : $rmessage\n";
 ```
 

@@ -27,6 +27,10 @@ If you have any questions or encounter some difficulties during the migration pr
 This mode doesn't calculate an authentication tag, which means that integrity checks can't be done, so if decryption is not possible, corrupted data is returned, no error is raised. Please see the dedicated [Secure Cell cryptosystem](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) page for the details.
 
 
+# RubyThemis gem rename
+
+Since `0.10.0` we have renamed gem to [`rbthemis`](https://rubygems.org/gems/rbthemis). If you were previously using an older version of rubythemis gem, please uninstall it from your system using `gem uninstall rubythemis` before installing [`rbthemis`](https://rubygems.org/gems/rbthemis). This change affects only public gem name, function names and imports remains the same.
+
 # RubyThemis Secure Cell in Token Protect mode
 
 In Secure Cell Token Protect mode, Themis puts the authentication tag and other auxiliary information to a separate buffer (aka `additional_data`), so the user can store it elsewhere, while keeping the original encrypted data size. The same token has to be provided along with the correct secret for the data to be decrypted successfully.

@@ -1,6 +1,6 @@
 ## What is Themis Server
 
-Themis Server is a remote debugging server for Themis. It acts as an interactive emulator and is aimed at helping engineers understand Themis .
+Themis Server is a remote debugging server for Themis. It acts as an interactive emulator and is aimed at helping engineers understand Themis.
 It can come in handy if you're just starting out with Themis. Using the Themis Serer, you can avoid spending a lot of time and effort building your own client and server, making sure you get the keys right, etc. Using a simple 'remote party simulator' you can try out [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) and [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) in an interactive mode and use copying and pasting to test encryption/decryption of containers with [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem). 
 
 The UI of Themis is gradually (albeit constantly) evolving. Don’t be surprised to find out that some buttons have moved around a little. The core functionality of Themis Server remains the same.

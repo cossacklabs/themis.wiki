@@ -1,7 +1,7 @@
 
 ***
 [[/images/logo.png]]
-#### Welcome to the official documentation of Themis 0.9.6  
+#### Welcome to the official documentation of Themis 0.10.0.  
 
 # LEARN THEMIS
 

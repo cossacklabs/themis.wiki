@@ -23,8 +23,6 @@ In addition to the common set of build tools, Themis currently requires either t
 
 ##### Installing Themis
 
->Note: If you were previously using an older version of rubythemis, please uninstall it from your system using `gem uninstall rubythemis`
-
 Get the source code of Themis from [GitHub](https://www.github.com/cossacklabs/themis):
 
 ```console
@@ -52,8 +50,10 @@ All the tests need to be passed with no errors.
 To install Themis for Ruby, type:
 
 ```console
-gem install rubythemis
+gem install rbthemis
 ```
+
+⚠️ **Pay attention:** recently we have renamed gem to `rbthemis`. If you were previously using an older version of rubythemis, please uninstall it from your system using `gem uninstall rubythemis` before installing `rbthemis`. This change affects only public gem name, function names and imports remains the same.
 
 You can install `rubythemis` from the following source:
 

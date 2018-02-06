@@ -23,6 +23,8 @@ In addition to the common set of build tools, Themis currently requires either t
 
 ##### Installing Themis
 
+>Note: If you were previously using an older version of rubythemis, please uninstall it from your system using `gem uninstall rubythemis`
+
 Get the source code of Themis from [GitHub](https://www.github.com/cossacklabs/themis):
 
 ```console

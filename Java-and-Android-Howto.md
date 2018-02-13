@@ -40,28 +40,28 @@ make install
 
 If your path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
 
-Install Themis JNI wrapper:
+Install the Themis JNI wrapper:
 
 ```bash
 make themis_jni
 ```
 
-To build JNI code for Java, the build system needs to know the location of `jni.h` header. By default, it will be looking for the file in `$(JAVA_HOME)/include` directory. You may specify a different location by setting `JDK_INCLUDE_PATH` environment variable before running above `make` commands.
+To build JNI code for Java, the build system needs to know the location of `jni.h` header. By default, it will be looking for the file in `$(JAVA_HOME)/include` directory. You may specify a different location by setting `JDK_INCLUDE_PATH` environment variable before running the `make` commands provided above.
 
-On Mac OS you might need to explicitly point on Java headers:
+On Mac OS, you might need to explicitly point to Java headers:
 
 ```
 export CFLAGS=-I/System/Library/Frameworks/JavaVM.framework/Headers
 make themis_jni
 ```
 
-If you want to compile themis_jni with BoringSSL, make sure to install BoringSSL as described in [Building and installing section](https://github.com/cossacklabs/themis/wiki/Building-and-installing#boringssl), then run 
+If you want to compile themis_jni with BoringSSL, make sure to install BoringSSL as described in [Building and installing section](https://github.com/cossacklabs/themis/wiki/Building-and-installing#boringssl), then run:    
 
 ```bash
 make clean ENGINE=boringssl CRYPTO_ENGINE_PATH=boringssl ENGINE_INCLUDE_PATH=$BORINGSSL_HOME/boringssl/include ENGINE_LIB_PATH=$BORINGSSL_HOME/boringssl/build/crypto BUILD_PATH=build_with_boringssl_jni all install themis_jni
 ```
 
-In output folder (`/build` you will see `libthemis_jni` shared library).
+In the output folder (`/build`, you will see `libthemis_jni` shared library).
 
 To build and run core tests, you can use:
 
@@ -77,7 +77,7 @@ Use reference `.java` files from [src/wrappers/themis/java/com/cossacklabs/themi
 
 ### Building Themis for Android
 
-##### Quick start using Docker
+##### A quick start using Docker
 
 If you have Docker and you just need to build Themis quickly, you can use our prebuilt `android-build` image:
 
@@ -87,26 +87,26 @@ docker run --rm -it -v $(pwd):/projects cossacklabs/android-build bash -c 'git c
 
 ##### Requirements
 
-Themis for Android uses Gradle build system. A gradle wrapper is included in the root directory of the project. As the rest of the modern Android ecosystem, Themis uses BoringSSL as a cryptographic backend. BoringSSL is included as a submodule in Themis repository.  
+Themis for Android uses Gradle build system. A Gradle wrapper is included into the root directory of the project. Like the rest of the modern Android ecosystem, Themis uses BoringSSL as a cryptographic backend. BoringSSL is included as a submodule in the Themis repository.  
 
 You should install the latest [Android SDK tools/Android Studio](https://developer.android.com/studio/index.html), but you don't need full Android Studio to build Themis, just the command line SDK tools.
 
 ##### Compile Themis AAR
 
-Specify paths to your SDK for gradle:
+Specify paths to your SDK for Gradle:
 
 ```bash
 export ANDROID_HOME=/path/to/android/sdk
 ```
 
-Make sure your SDK has needed build tools and Android NDK:
+Make sure your SDK has the necessary build tools and Android NDK:
 
 ```bash
 $ANDROID_HOME/tools/bin/sdkmanager --update
 $ANDROID_HOME/tools/bin/sdkmanager 'build-tools;27.0.3' 'platforms;android-27' 'ndk-bundle'
 ```
 
-Since BoringSSL is included as a submodule, make sure all submodules are initialised in your cloned Themis repository:
+Since BoringSSL is included as a submodule, make sure all the submodules are initialised in your cloned Themis repository:
 
 ```bash
 git submodule update --init
@@ -142,7 +142,7 @@ Import Themis AAR into your application project in Android Studio or reference i
 
 #### Keypair generation
 
-Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
+Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are necessary for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
 > WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
@@ -170,7 +170,7 @@ In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly gener
 
 The mode is selected by the sender supplying a valid public key of the receiver (encrypt/decrypt) or setting this parameter to NULL, or an empty string to use sign/verify. 
 
-Read more about Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
+Read more about the Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
 
 ##### Sending many messages to the same recipient
 
@@ -226,7 +226,7 @@ SecureMessage signer = new SecureMessage(yourPrivateKey);
 byte[] signedMessage = signer.sign(message);
 ```
 
-##### Verifying signed messages
+##### Verifying the signed messages
 
 1. Create Secure Message object with your peer's PublicKey:
 
@@ -234,7 +234,7 @@ byte[] signedMessage = signer.sign(message);
 SecureMessage verifier = new SecureMessage(peerPublicKey);
 ```
 
-2. Verify received messages from your peer
+2. Verify the received messages from your peer:
 
 ```java
 try {
@@ -246,36 +246,36 @@ try {
 
 #### Secure Cell
 
-The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, such as database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
+The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, i.e. database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
 
 The general approach is that given:
-- _input_: some source data to protect
-- _key_: a password
-- _context_: plus an optional "context information"
+- _input_: some source data to protect,
+- _key_: a password,
+- _context_: plus an optional "context information",
 
 Secure Cell functions will produce:
-- _cell_: the encrypted data
-- _authentication tag_: some authentication data
+- _cell_: the encrypted data,
+- _authentication tag_: some authentication data.
 
-The purpose of the optional "context information" (i.e. a database row number or file name) is to establish a secure association between this context and the protected data. In short, even when the password is known, if the context is incorrect, then decryption will fail.
+The purpose of the optional "context information" (i.e. a database row number or file name) is to establish a secure association between this context and the protected data. In short, even when the password is known, if the context is incorrect, the decryption will fail.
 
-The purpose of the authentication data is to validate that given a correct password (and context), the decrypted data is indeed the same as the original source data.
+The purpose of the authentication data is to verify that given a correct password (and context), the decrypted data is indeed the same as the original source data.
 
-The authentication data must be stored somewhere. The most convenient way is to simply be appended it to the encrypted data, but this is not always possible due to the storage architecture of your application. The Secure Cell functions offer variants that address this issue in different ways.
+The authentication data must be stored somewhere. The most convenient way is to simply append it to the encrypted data, but this is not always possible due to the storage architecture of an application. The Secure Cell functions offer different variants that address this issue.
 
-The encryption algorithm used by Secure Cell (by default) is AES-256. The generated authentication data is 16 bytes long. 
+By default, the Secure Cell uses the AES-256 encryption algorithm. The generated authentication data is 16 bytes long. 
 
 Secure Cell is available in 3 modes: 
 
-- **[Seal mode](#secure-cell-seal-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
-- **[Token protect mode](#secure-cell-token-protect-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
-- **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used carefully.
+- **[Seal mode](#secure-cell-seal-mode)**: the most secure and user-friendly mode. Your best choice most of the time.
+- **[Token protect mode](#secure-cell-token-protect-mode)**: the most secure and user-friendly mode. Your best choice most of the time.
+- **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used with care and caution.
 
 You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
 ##### Initialising Secure Cell
 
-Create Secure Cell using `key` as a String or as Byte Array.
+Create Secure Cell using `key` as a String or as a Byte Array.
 
 ```java
 SecureCell cell = new SecureCell(yourSecretByteArrayKey);
@@ -284,7 +284,7 @@ SecureCell cell = new SecureCell(yourSecretByteArrayKey);
 SecureCell cell = new SecureCell("your secret password string");
 ```
 
-> NOTE: If not specified, Secure Cell will use `SecureCell.MODE_SEAL` by default. Read more about Secure Cell modes and which to choose [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
+> NOTE: When its unspecified, Secure Cell will use `SecureCell.MODE_SEAL` by default. Read more about the Secure Cell modes and which mode to choose [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
 
 ##### Secure Cell Seal Mode
@@ -332,7 +332,7 @@ Encrypt:
 SecureCellData cellData = cell.protect(context, data);
 ```
 
-In this mode result has additional data (which is opaque to the user, but is necessary for successful decryption):
+In this mode the result holds additional data (opaque to the user, but necessary for successful decryption):
 
 ```java
 byte[] protectedData = cellData.getProtectedData();
@@ -368,13 +368,12 @@ byte[] protectedData = cellData.getProtectedData();
 
 Decrypt:
 
-The context should be same as in the protect function call for successful decryption.
+>Note: For successful decryption, the context should be same as in the protect function call.
 
 ```java
 // context is required
 byte[] data = cell.unprotect(context, cellData);
 ```
-
 
 You can also use one object to encrypt different data with different keys:
 
@@ -387,28 +386,30 @@ SecureCellData cellData2 = cell.protect(key2, context2, data2);
 
 #### Secure Session
 
-Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is bound to a specific session context.
+Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is tied to a specific session context.
 
-Secure Session operates in two stages: **session negotiation** where the keys are established and cryptographic material is exchanged to generate ephemeral keys and **data exchange** the where exchanging of messages can be carried out between peers.
+Secure Session operates in two stages: 
+* **session negotiation** where the keys are established and cryptographic material is exchanged to generate ephemeral keys and
+* **data exchange** where exchanging of messages can be carried out between peers.
 
 You can read a more detailed description of the process [here](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem).
 
 Put simply, Secure Session takes the following form:
 
-- Both clients and server construct a Secure Session object, providing 
+- Both clients and server construct a Secure Session object, providing: 
     - an arbitrary identifier, 
     - a private key, and 
     - a callback function that enables it to acquire the public key of the peers with which they may establish communication.
 - A client will generate a "connect request" and by whatever means it will dispatch that to the server.
-- A server will enter a negotiation phase in response to a client's "connect request" 
+- A server will enter a negotiation phase in response to a client's "connect request". 
 - Clients and servers will exchange messages until a "connection" is established.
 - Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
 ##### Secure Session Workflow
 
-Secure Session has two parties that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication. 
+Secure Session has two parties called "client" and "server" for the sake of simplicity, but they could be more precisely called "initiator" and "acceptor" — the only difference between them is in who starts the communication. 
 
-Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
+Secure Session relies on the user's passing a number of callback functions to send/receive messages — and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
 
 ##### Secure Sockets
 
@@ -438,14 +439,14 @@ ISessionCallbacks callbacks = new ISessionCallbacks() {
 
 2. Replace all of your sockets with our secure versions:
 
-on client:
+**On client:**
     
 ```java
 // Socket clientSocket = new Socket(...);
 Socket clientSocket = new SecureSocket(..., clientId, clientPrivateKey, callbacks);
 ```
     
-on server:
+**On server:**
 
 ```java    
 // ServerSocket serverSocket = new ServerSocket(...);
@@ -456,9 +457,9 @@ ServerSocket serverSocket = new SecureServerSocket(..., serverId, serverPrivateK
 
 ##### Basic Secure Session
 
-This API is useful when your application already has an established network processing path, and this path is doing more than just using sockets. In this case, you would just want to add some function calls that wrap/unwrap the outgoing/incoming data buffers.
+This API is useful when your application has an already established network processing path and this path is doing more than just use sockets. In this case, you would just want to add some function calls that wrap/unwrap the outgoing/incoming data buffers.
 
-1. Similarly to the case with Secure Sockets - implement `ISessionCallbacks` interface:
+1. Similarly to the case with Secure Sockets — implement `ISessionCallbacks` interface:
 
 ```java
 ISessionCallbacks callbacks = new ISessionCallbacks() {
@@ -476,13 +477,13 @@ ISessionCallbacks callbacks = new ISessionCallbacks() {
 }
 ```
 
-2. Create `SecureSession` object:
+2. Create a `SecureSession` object:
 
 ```java
 SecureSession session = new SecureSession(yourId, yourPrivateKey, callbacks);
 ```
 
-3. On the client side, initiate secure session negotiation by generating and sending a connection request:
+3. On the client side, initiate the Secure Session negotiation by generating and sending a connection request:
 
 ```java
 byte[] connectRequest = session.generateConnectRequest();
@@ -513,7 +514,7 @@ switch (result.getDataType()) {
 }
 ```
 
-5. When protocol negotiation completes, you may send encrypted data to your peer:
+5. When the protocol negotiation is completed, you may send the encrypted data to your peer:
 
 ```java
 byte[] wrappedData = session.wrap(yourData);
@@ -522,9 +523,9 @@ byte[] wrappedData = session.wrap(yourData);
 
 ##### Secure Session with transport callbacks
 
-This API is useful when you want to clearly decouple security and network communication in your application:
+This API is useful when you want to clearly decouple security from the network communication in your application:
 
-1. Implement `ITransportSessionCallbacks` interface. This interface extends `ISessionCallbacks` interface, so you have to implement two additional functions:
+1. Implement `ITransportSessionCallbacks` interface. This interface extends `ISessionCallbacks` interface, which means you have to implement two additional functions:
 
 ```java
 ITransportSessionCallbacks callbacks = new ITransportSessionCallbacks() {
@@ -545,19 +546,19 @@ ITransportSessionCallbacks callbacks = new ITransportSessionCallbacks() {
 }
 ```
 
-2. Create `SecureTransportSession` object:
+2. Create a `SecureTransportSession` object:
 
 ```java
 SecureTransportSession session = new SecureTransportSession(yourId, yourPrivateKey, callbacks);
 ```
 
-3. On еру client side, initiate Secure Session negotiation by sending connection request:
+3. On the client side, initiate the Secure Session negotiation by sending a connection request:
 
 ```java
 session.connect();
 ```
 
-4. When negotiation completes, you may send/receive data on both sides:
+4. When the negotiation is complete, you may send/receive the data on both sides:
 
 ```java
 // sending data
@@ -571,17 +572,17 @@ byte[] receivedData = session.read();
 
 That's it!
 
-Please refer to the [tests](tests/themis/wrappers/android/com/cossacklabs/themis/test) files and [Mobile WebSocket Example](https://github.com/cossacklabs/mobile-websocket-example) to get the complete vision how Secure Session works.
+Please see the [tests](tests/themis/wrappers/android/com/cossacklabs/themis/test) files and [Mobile WebSocket Example](https://github.com/cossacklabs/mobile-websocket-example) to get a more complete understanding of how Secure Session works.
 
 #### Secure Comparator
 
-Secure Comparator is an interactive protocol for two parties that compares whether they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
+Secure Comparator is an interactive protocol for two parties, which compares and defines if they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
 
-Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is ingrained into the functions and requires minimal integration efforts from the developer. 
+Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is already integrated into the functions and requires minimal integration efforts from the developer. 
 
-##### Secure Comparator workflow
+##### The workflow of Secure Comparator
 
-Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
+Secure Comparator has two participating sides. They are called client and server. The only difference between them is in the order of actions (who starts the comparison).
 
 ##### Secure Comparator client
 
@@ -602,7 +603,7 @@ while (client.getResult() == SecureCompare.CompareResult.NOT_READY) {
 }
 ```
 
-After the loop finishes, the comparison is over and its result can be checked calling `getResult`: 
+After the loop ends, the comparison is over and its result can be checked through calling `getResult`: 
 
 ```java
 if (client.getResult() == SecureCompare.CompareResult.MATCH) {
@@ -614,7 +615,7 @@ if (client.getResult() == SecureCompare.CompareResult.MATCH) {
 
 ##### Secure Comparator server 
 
-Server part can be described in any language, let's pretend that both client and server are using Java.
+The server part can be described in any language, but let's pretend that both client and server are using Java:
 
 ```java
 byte[] compareData = // shared secret to compare
@@ -633,7 +634,7 @@ while (server.getResult() == SecureCompare.CompareResult.NOT_READY) {
 }
 ```
 
-After the loop finishes, the comparison is over and its result can be checked calling `getResult`:
+After the loop finishes, the comparison is over and its result can be checked through calling `getResult`:
 
 ```java
 if (server.getResult() == SecureCompare.CompareResult.MATCH) {

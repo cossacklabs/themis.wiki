@@ -172,7 +172,7 @@ First of all, compile BoringSSL on your machine, as [mentioned above](#boringssl
 > Note: Don't forget to copy `$BORINGSSL_HOME/build/crypto/decrepit/libdecrepit.a` 
 > into `$BORINGSSL_HOME/build/crypto` folder.
 
-To build BoringSSL for Android, use the following [instructions](https://boringssl.googlesource.com/boringssl/+/HEAD/BUILDING.md#Building-for-Android). When using Debian, you might also have to install some of the tools listed [here](https://github.com/cossacklabs/themis/blob/master/circle.yml#L9), notably `cmake`, `build-essential`, `ninja-build`.    
+To build BoringSSL for Android, use the following [instructions](https://boringssl.googlesource.com/boringssl/+/HEAD/BUILDING.md#Building-for-Android). When using Debian, you might also have to install some of the tools listed [here](https://github.com/cossacklabs/themis/blob/master/.circleci/config.yml#L9), notably `cmake`, `build-essential`, `ninja-build`.    
 
 > Note: If you feel confused building BoringSSL, you might check the instructions provided below (this is what we use).
 

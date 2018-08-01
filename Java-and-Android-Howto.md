@@ -15,6 +15,8 @@ You can learn more about the Themis library in our [general documentation](https
 
 * [Building encrypted chat service with Themis and mobile websocket example](https://www.cossacklabs.com/building-secure-chat), which outlines stages necessary for building an encrypted chat service around a Ruby websocket server, with clients in iOS and Android. [Github repository](https://github.com/cossacklabs/mobile-websocket-example) with code for the post. It covers Secure Session / Secure Cell usage.
 
+* [Themis Java examples](https://github.com/cossacklabs/themis-java-examples) illustrate how to link library to the project and how to use it.
+
 ## Quickstart
 ### Building Themis for Java
 

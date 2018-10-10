@@ -13,17 +13,31 @@ You can learn more about the Themis library in our [general documentation](https
 
 There are also example console utils available for the NodeJS wrapper for Themis (as well as for some other wrappers — see the full list [here](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#availability)). They help understand the specific mechanics of encryption/decryption processes of this specific wrapper. You can find the example console utils for the NodeJS wrapper [here](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#nodejs).
 
+## Supported versions
+
+[`jsthemis v0.10.1`](https://github.com/cossacklabs/themis/releases) is tested and supported on Node.js v8-v10. It depends on `nan > 2.8.0` package.
+
+If you are looking for compatibility with older Node.js or nan, please refer to older [jsthemis versions](https://www.npmjs.com/package/jsthemis).
+
 ## Quickstart
 
-### Building Themis for Node.js
-
-##### Requirements
+### Requirements
 
 In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages.  
 
-##### Installing Themis
+### Installing stable version from packages
 
-Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
+1. Install [OpenSSL, LibreSSL or BoringSSL](https://github.com/cossacklabs/themis/wiki/What-is-Themis#getting-themis) as system libraries.
+
+2. [Install Themis as system library](https://github.com/cossacklabs/themis/wiki/What-is-Themis#getting-themis) using your system's package manager.
+
+3. [Install jsthemis](https://www.npmjs.com/package/jsthemis) wrapper from npm.
+
+```bash
+npm install jsthemis
+```
+
+### Installing laster version from master branch
 
 ```bash
 git clone https://github.com/cossacklabs/themis.git
@@ -44,21 +58,13 @@ To build and run tests, you can use:
 make test
 ```
 
-To build and run jsthemis test suit, you can use:
+To install, build and run jsthemis test suit, you can use:
 
 ```bash
-make prepare_tests_all test_js
+make jsthemis_install && make prepare_tests_all test_js
 ```
 
 All the tests need to be passed with no errors.
-
-##### Installing jsthemis
-
-To install Themis for Node.js, type: 
-
-```javascript
-npm install jsthemis
-```
 
 ### Importing Themis into your project
 
@@ -70,12 +76,6 @@ var themis = require('jsthemis');
 
 to your code and you're good to go!
 
-To build and run themis js test suit, you can use:
-
-```bash
-make prepare_tests_all
-./build/tests/node.sh
-```
 
 ## Examples
 

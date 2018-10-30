@@ -56,6 +56,14 @@ And add this to the Bridging Header file:
 #import <objcthemis/scomparator.h>
 ```
 
+##### Using BoringSSL
+
+By default Themis uses OpenSSL as crypto-engine. If your project uses BoringSSL or GRPC libraries, you might want to switch to BoringSSL crypto-engine for Themis as well (available since `0.10.1`):
+
+```ruby
+pod 'themis/themis-boringssl'
+```
+
 ## Examples
 
 * Tons of code samples for Themis objects are available in the [docs/examples/swift](https://github.com/cossacklabs/themis/tree/master/docs/examples/swift) folder.

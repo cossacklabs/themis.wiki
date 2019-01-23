@@ -36,11 +36,11 @@ for applications written in Rust:
 You can learn more about the Themis library
 in our [general documentation][wiki].
 
-[keygen]: http://rust-themis.ilammy.net/latest/themis/keygen/index.html
-[secure_message]: http://rust-themis.ilammy.net/latest/themis/secure_message/index.html
-[secure_cell]: http://rust-themis.ilammy.net/latest/themis/secure_cell/index.html
-[secure_session]: http://rust-themis.ilammy.net/latest/themis/secure_session/index.html
-[secure_comparator]: http://rust-themis.ilammy.net/latest/themis/secure_comparator/index.html
+[keygen]: https://docs.rs/themis/0.0.3/themis/keygen/index.html
+[secure_message]: https://docs.rs/themis/0.0.3/themis/secure_message/index.html
+[secure_cell]: https://docs.rs/themis/0.0.3/themis/secure_cell/index.html
+[secure_session]: https://docs.rs/themis/0.0.3/themis/secure_session/index.html
+[secure_comparator]: https://docs.rs/themis/0.0.3/themis/secure_comparator/index.html
 [wiki]: https://github.com/cossacklabs/themis/wiki
 
 ## ⏩ Quickstart
@@ -153,14 +153,12 @@ add this line to your dependency list in Cargo.toml:
 
 ```toml
 [dependencies]
-themis = "0.0.2"
+themis = "0.0.3"
 ```
 
 After that you can use Themis like this:
 
 ```rust
-extern crate themis;
-
 fn main() {
     let (secret, public) = themis::keygen::gen_ec_key_pair().split();
 
@@ -182,7 +180,7 @@ to get an understanding of how you can use Themis functions in your applications
 > Please keep an eye on [the changelog]
 > in order to stay informed on the breaking changes.
 
-[the changelog]: https://github.com/ilammy/themis/blob/rust-themis/src/wrappers/themis/rust/CHANGELOG.md
+[the changelog]: https://github.com/cossacklabs/themis/blob/master/src/wrappers/themis/rust/CHANGELOG.md
 
 ### 🛠 Developing Themis for Rust
 
@@ -249,8 +247,8 @@ These examples illustrate how to use Themis to build simple applications.
 You may also find it helpful to [peek into tests][tests]
 if you are not sure how to use the API.
 
-[examples]: https://github.com/ilammy/themis/tree/rust-themis/docs/examples/rust
-[tests]: https://github.com/ilammy/themis/tree/rust-themis/tests/rust
+[examples]: https://github.com/cossacklabs/themis/tree/master/docs/examples/rust
+[tests]: https://github.com/cossacklabs/themis/tree/master/tests/rust
 
 ## 📝 Using Themis
 
@@ -259,4 +257,4 @@ of the `themis` crate
 to learn what features are provided by Themis
 and how to use them in your code.
 
-[themis-docs]: http://rust-themis.ilammy.net/latest/themis/index.html
+[themis-docs]: https://docs.rs/themis/0.0.3/themis/index.html

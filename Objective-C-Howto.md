@@ -90,14 +90,14 @@ To generate a pair of keys, `objcthemis` has a class `TSKeyGen`. Method `init` h
 #import <objcthemis/objcthemis.h>
 
 /*TSKeyGenAsymmetricAlgorithmEC or TSKeyGenAsymmetricAlgorithmRSA can be used*/
-TSKeyGen * keygenRSA = [[TSKeyGen alloc] initWithAlgorithm:TSKeyGenAsymmetricAlgorithmRSA];
+TSKeyGen * keygenEC = [[TSKeyGen alloc] initWithAlgorithm:TSKeyGenAsymmetricAlgorithmEC];
 
-if (!keygenRSA) {
-    NSLog(@"%s Error occured while initialising object keygenRSA", sel_getName(_cmd));
+if (!keygenEC) {
+    NSLog(@"%s Error occurred while initialising object keygenEC", sel_getName(_cmd));
     return;
 }
-NSData * privateKey = keygenRSA.privateKey;
-NSData * publicKey = keygenRSA.publicKey;
+NSData * privateKey = keygenEC.privateKey;
+NSData * publicKey = keygenEC.publicKey;
 ```
 
 #### Secure Message

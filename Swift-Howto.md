@@ -92,12 +92,12 @@ To generate a pair of keys, `objcthemis` has a class `TSKeyGen`. Method `init` h
 
 ```swift
 /* .EC or .RSA can be used*/
-guard let keyGeneratorRSA: TSKeyGen = TSKeyGen(algorithm: .RSA) else {
-    print("Error occured while initialising object keyGeneratorRSA", #function)
+guard let keyGeneratorEC: TSKeyGen = TSKeyGen(algorithm: .EC) else {
+    print("Error occurred while initialising object keyGeneratorEC", #function)
     return
 }
-let privateKeyRSA: Data = keyGeneratorRSA.privateKey as Data
-let publicKeyRSA: Data = keyGeneratorRSA.publicKey as Data
+let privateKeyEC: Data = keyGeneratorEC.privateKey as Data
+let publicKeyEC: Data = keyGeneratorEC.publicKey as Data
 ```
 
 

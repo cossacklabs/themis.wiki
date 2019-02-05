@@ -430,7 +430,7 @@ class transport: public themispp::secure_session_callback_interface_t {
      // initialise trusted public keys storage
      // init communication channel with peer
  }
- virtual const data_t& get_pub_key_by_id(const data_t& id) {
+ virtual const data_t get_pub_key_by_id(const data_t& id) {
      // retrieve public key for peer user_id from trusted storage (file, db etc.)
      return public_key;
  }
@@ -498,7 +498,7 @@ class pub_key_storage: public themispp::secure_session_callback_interface_t {
    transport(...) {
      // initialise trusted public keys storage
  }
- virtual const data_t& get_pub_key_by_id(const data_t& id) {
+ virtual const data_t get_pub_key_by_id(const data_t& id) {
      //retrieve public key for peer user_id from trusted storage (file, db etc.
      return public_key;
  }

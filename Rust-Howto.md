@@ -160,9 +160,9 @@ After that you can use Themis like this:
 
 ```rust
 fn main() {
-    let (secret, public) = themis::keygen::gen_ec_key_pair().split();
+    let (private_key, public_key) = themis::keygen::gen_ec_key_pair().split();
 
-    println!("secret key: {:?}", secret_key.as_ref());
+    println!("private key: {:?}", private_key.as_ref());
     println!("public key: {:?}", public_key.as_ref());
 }
 ```

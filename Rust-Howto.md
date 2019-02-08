@@ -1,6 +1,6 @@
-# Using Themis in Rust 🦀
+# Using Themis in Rust
 
-## 🍧 Introduction
+## Introduction
 
 The [**themis**](https://crates.io/crates/themis) crate
 (also called _rust-themis_)
@@ -43,9 +43,9 @@ in our [general documentation][wiki].
 [secure_comparator]: https://docs.rs/themis/0.0.3/themis/secure_comparator/index.html
 [wiki]: https://github.com/cossacklabs/themis/wiki
 
-## ⏩ Quickstart
+## Quickstart
 
-### 🔮 Dependencies
+### Dependencies
 
 Cargo will take care of Rust dependencies,
 but rust-themis itself is a binding to the core Themis library.
@@ -76,7 +76,7 @@ but it's more tricky to install.
 [LibreSSL]: https://www.libressl.org/
 [BoringSSL]: https://boringssl.googlesource.com/boringssl/
 
-### 📦 Installing Themis
+### Installing Themis
 
 The easiest way to install Themis is to use your system's package manager.
 Currently Themis is packaged for Debian, Ubuntu, CentOS, RHEL, Fedora systems.
@@ -144,7 +144,7 @@ make test
 
 All tests should pass without any errors.
 
-### 🎮 Adding Themis to Your Project
+### Adding Themis to Your Project
 
 Themis is available on [crates.io](https://crates.io/crates/themis)
 so you don't need to do anything fancy to add it to your application.
@@ -182,7 +182,7 @@ to get an understanding of how you can use Themis functions in your applications
 
 [the changelog]: https://github.com/cossacklabs/themis/blob/master/src/wrappers/themis/rust/CHANGELOG.md
 
-### 🛠 Developing Themis for Rust
+### Developing Themis for Rust
 
 rust-themis uses standard Cargo tooling
 so developing the library itself is equally easy.
@@ -233,7 +233,7 @@ Please follow the general contribution process [outlined in our guide][contribut
 [deadlinks]: https://github.com/deadlinks/cargo-deadlinks
 [contributing]: https://github.com/cossacklabs/themis/blob/master/CONTRIBUTING.md
 
-## 📚 Examples
+## Examples
 
 There are some examples in the [docs/examples/rust][examples] directory.
 You can run them with Cargo like this:
@@ -250,7 +250,7 @@ if you are not sure how to use the API.
 [examples]: https://github.com/cossacklabs/themis/tree/master/docs/examples/rust
 [tests]: https://github.com/cossacklabs/themis/tree/master/tests/rust
 
-## 📝 Using Themis
+## Using Themis
 
 Please refer to [the API documentation][themis-docs]
 of the `themis` crate

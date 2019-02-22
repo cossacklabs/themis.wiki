@@ -48,9 +48,9 @@ in our [general documentation][wiki].
 ### Dependencies
 
 Cargo will take care of Rust dependencies,
-but rust-themis itself is a binding to the core Themis library.
+but rust-themis itself simply wraps the core Themis library.
 Therefore you need to install the core library first.
-Please see [the next section](#-installing-themis) for instructions.
+Please see [the next section](#installing-themis) for instructions.
 
 Bindings are generated on the fly with _bindgen_.
 Note that it requires **libclang** to work
@@ -153,7 +153,7 @@ add this line to your dependency list in Cargo.toml:
 
 ```toml
 [dependencies]
-themis = "0.0.3"
+themis = "0.11"
 ```
 
 After that you can use Themis like this:
@@ -169,18 +169,45 @@ fn main() {
 
 (Please don't take this snippet as an advice on key management 🤔)
 
-Take a look at [examples](#-examples) and [API docs](#-using-Themis)
+Take a look at [examples](#examples) and [API docs](#using-Themis)
 to get an understanding of how you can use Themis functions in your applications.
 
-> ⚠️ **Ongoing development**
->
-> Rust binding for Themis is currently under initial development
-> so its interface may be unstable.
-> This is why the crate version is still 0.0.X.
-> Please keep an eye on [the changelog]
-> in order to stay informed on the breaking changes.
+### Troubleshooting
 
-[the changelog]: https://github.com/cossacklabs/themis/blob/master/src/wrappers/themis/rust/CHANGELOG.md
+#### pkg-config cannot find libthemis
+
+Rust-Themis uses **pkg-config** to locate the native library.
+If you encounter an error message like this during compilation:
+
+```
+   Compiling libthemis-sys v0.11.0
+error: failed to run custom build command for `libthemis-sys v0.11.0`
+process didn't exit successfully: `target/debug/build/libthemis-sys-ea820c7d68995088/build-script-build` (exit code: 101)
+--- stdout
+cargo:rerun-if-env-changed=LIBTHEMIS_NO_PKG_CONFIG
+  [ some lines omitted ]
+cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR
+
+--- stderr
+thread 'main' panicked at '
+
+`libthemis-sys` could not find Themis installation in your system.
+
+  [ some lines omitted ]
+
+', libthemis-sys/build.rs:61:23
+note: Run with `RUST_BACKTRACE=1` for a backtrace.
+```
+
+then please read the message carefully and help the build find the library.
+
+We use **pkg-config** to locate the native Themis library.
+Make sure you have this tool installed and correctly configured.
+If you use a non-standard installation path
+(e.g., `/opt/themis`)
+then you need to set `PKG_CONFIG_PATH` environment variable
+to the directory containing *.pc files
+(e.g., `/opt/themis/lib/pkgconfig`).`
 
 ### Developing Themis for Rust
 

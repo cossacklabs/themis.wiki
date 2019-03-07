@@ -247,9 +247,6 @@ We use the following Cargo tools to maintain the quality of the code base:
   - **[clippy]:**
     static code analyzer detects possible issues early on.
 
-  - **[deadlinks]:**
-    makes sure that all hyperlinks in documentation are valid.
-
 If you wish to develop rust-themis
 we strongly advise you to install and use these tools as well.
 
@@ -257,7 +254,6 @@ Please follow the general contribution process [outlined in our guide][contribut
 
 [rustfmt]: https://github.com/rust-lang/rustfmt
 [clippy]: https://github.com/rust-lang/rust-clippy
-[deadlinks]: https://github.com/deadlinks/cargo-deadlinks
 [contributing]: https://github.com/cossacklabs/themis/blob/master/CONTRIBUTING.md
 
 ## Examples

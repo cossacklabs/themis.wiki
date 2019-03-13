@@ -170,7 +170,7 @@ In **Sign/Verify** mode, the message is signed using the sender's private key an
 
 In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly generated key (in RSA) or a key derived by ECDH (in ECDSA), via symmetric algorithm with Secure Cell in seal mode (keys are 256 bits long).
 
-The mode is selected by the sender supplying a valid public key of the receiver (encrypt/decrypt) or setting this parameter to NULL, or an empty string to use sign/verify. 
+The mode is selected by using appropriate methods. The sender uses `wrap` and `unwrap` methods for encrypt/decrypt mode. Valid public key of the receiver and private key of the sender are required in this mode. For sign/verify mode `sign` and `verify` methods should be used. They require only private key for signing and public key for verification respectively.
 
 Read more about the Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
 

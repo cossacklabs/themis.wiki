@@ -133,7 +133,7 @@ In **Sign/Verify** mode, the message is signed using the sender's private key an
 
 In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly generated key (in RSA) or a key derived by ECDH (in ECDSA), via symmetric algorithm with Secure Cell in seal mode (keys are 256 bits long).
 
-The mode is selected by the sender supplying a valid public key of the receiver (encrypt/decrypt) or setting this parameter to NULL, or an empty string to use sign/verify. 
+The mode is selected by using an appropriate interface.
 
 Read more about Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
 
@@ -151,13 +151,18 @@ def sverify(public_key: bytes, message: bytes) -> bytes
 
 _Description_:
 
-- `class SMessage` - encrypted secure message
-  - `__init__(self, private_key: bytes, peer_public_key: bytes)` - initialise Secure Message object with private_key and peer_public_key. Throws **ThemisError** on failure.
-  - `wrap(self, message: bytes) -> bytes` - encrypt message. Return encrypted Secure Message container as binary string. Throws **ThemisError** on failure. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem).
-  - `unwrap(self, message: bytes) -> bytes` - decrypt encrypted Secure Message container passed as binary string (message). Return decrypted string. Throws **ThemisError** on failure.
+- `class SMessage` — encrypted secure message
+  - `__init__(self, private_key: bytes, peer_public_key: bytes)`<br/>
+    Initialize Secure Message object with `private_key` and `peer_public_key`. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem). Throws **ThemisError** on failure.
+  - `wrap(self, message: bytes) -> bytes`<br/>
+    Encrypt `message`. Return encrypted Secure Message container as binary string. Throws **ThemisError** on failure.
+  - `unwrap(self, message: bytes) -> bytes`<br/>
+    Decrypt encrypted Secure Message container passed as binary string (`message`). Return decrypted string. Throws **ThemisError** on failure.
 - signed Secure Message
-  - `ssign(private_key: bytes, message: bytes) -> bytes` - Sign message with private_key. Return signed Secure Message container as binary string. Throws **ThemisError** on failure.
-  - `sverify(public_key: bytes, message: bytes) -> bytes` - Verify binary vector contained signed secure message container with public_key. Return binary string. Throws **ThemisError** on failure.
+  - `ssign(private_key: bytes, message: bytes) -> bytes`<br/>
+    Sign `message` with `private_key`. Return signed Secure Message container as binary string. Throws **ThemisError** on failure.
+  - `sverify(public_key: bytes, message: bytes) -> bytes`<br/>
+    Verify binary vector contained signed secure message container (`message`) with `public_key`. Return binary string. Throws **ThemisError** on failure.
 
 ##### Example
 

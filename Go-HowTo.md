@@ -17,11 +17,11 @@ There are also example console utils available for the Go wrapper for Themis (as
 
 ### Getting gothemis
 
-##### Requirements
+#### Requirements
 
 **gothemis** is a wrapper for **Themis**. You have to install or build Themis before using **gothemis**. In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages. 
 
-##### Installing Themis
+#### Installing Themis
 
 Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
 
@@ -52,12 +52,12 @@ make prepare_tests_all test_go
 
 All the tests need to be passed with no errors.
 
-##### Getting gothemis
+#### Installing gothemis
 
-If you have proper [GoLang installation](https://golang.org/doc/install) and *$GOPATH* set, just use *go get* to get **gothemis** and use it in your Go project: 
+If you have proper [GoLang installation](https://golang.org/doc/install) and `GOPATH` set, then just **go get** gothemis and use it in your Go project: 
 
 ```bash
-    go get github.com/cossacklabs/themis/gothemis/...
+go get github.com/cossacklabs/themis/gothemis/...
 ```
 
 ## Examples
@@ -66,10 +66,9 @@ If you have proper [GoLang installation](https://golang.org/doc/install) and *$G
 
 * More code samples for Themis objects are available in the [docs/examples/go](https://github.com/cossacklabs/themis/tree/master/docs/examples/go) folder.
 
-
 ## Using Themis 
 
-#### Keypair generation
+### Keypair Generation
 
 Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
@@ -77,15 +76,14 @@ Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptograp
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
-##### Keypair generation
+#### Generating key pairs
 
-You can generate keypairs like this:
+You can generate key pairs like this:
 
 ```golang
 import "github.com/cossacklabs/themis/gothemis/keys"
 
-/* or keys.KEYTYPE_RSA */
-keyPair, err := keys.New(keys.KEYTYPE_EC)
+keyPair, err := keys.New(keys.TypeEC) /* or keys.TypeRSA */
 priv := keyPair.Private
 pub := keyPair.Public
 ```
@@ -94,7 +92,8 @@ pub := keyPair.Public
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
-#### Secure Message
+### Secure Message
+
 The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases that don't require frequent sequential message exchange and/or in low-bandwidth contexts. This is secure enough to exchange messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
 
 The Secure Message functions offer two modes of operation:
@@ -103,21 +102,19 @@ In **Sign/Verify** mode, the message is signed using the sender's private key an
 
 In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly generated key (in RSA) or a key derived by ECDH (in ECDSA), via symmetric algorithm with Secure Cell in seal mode (keys are 256 bits long).
 
-The mode is selected by the sender supplying a valid public key of the receiver (encrypt/decrypt) or setting this parameter to NULL, or an empty string to use sign/verify. 
-
 You can [read more](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) about Secure Message's cryptographic internals.
 
-##### Processing messages
+#### Processing messages
 
 1. Create `SecureMessage` object with your PrivateKey and recipient's PublicKey:
 
 ```golang
 import "github.com/cossacklabs/themis/gothemis/message"
 
-// for encryption
+// for encryption & decryption
 encryptor := message.New(yourPrivateKey, peerPublicKey)
 
-// for signing
+// for signing messages
 signer := message.New(yourPrivateKey, nil)
 
 // for signature verification
@@ -138,9 +135,7 @@ receivedMessage, err := encryptor.Unwrap(encryptedMessage)
 verifiedMessage, err := verifier.Verify(signedMessage)
 ```
 
-> NOTE: You may use *encryptor* here to sign/verify messages as well, but not vice versa.
-
-#### Secure Cell
+### Secure Cell
 
 The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, such as database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
 
@@ -169,88 +164,83 @@ Secure Cell is available in 3 modes:
 
 You can [learn more](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) about the underlying considerations, limitations, and features.
 
-##### Initialising Secure Cell
+#### Initializing Secure Cell
 
 Create `SecureCell` object to protect your data:
 
 ```golang
 import "github.com/cossacklabs/themis/gothemis/cell"
 
-secureCell := cell.New(secretKey, cell.CELL_MODE_SEAL)
-
-// or
-secureCell := cell.New(secretKey, cell.CELL_MODE_TOKEN_PROTECT)
-
-// or
-secureCell := cell.New(secretKey, cell.CELL_MODE_CONTEXT_IMPRINT)
+secureCell := cell.New(secretKey, cell.ModeSeal)
+// or in other modes:
+//   - cell.ModeTokenProtect
+//   - cell.ModeContextImprint
 ```
 
->NOTE: More about Secure Cell modes and which to choose [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
+> NOTE: Read more about Secure Cell modes and which to choose [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
-##### Secure Cell Seal Mode
+#### Secure Cell Seal Mode
 
-Initialise cell:
+Initialize cell:
 
 ```golang
-secureCell := cell.New(secretKey, cell.CELL_MODE_SEAL)
+secureCell := cell.New(secretKey, cell.ModeSeal)
 ```
 
 Encrypt:
 
 ```golang
-// context is optional
+// context may be "nil"
 protectedData, _, err := secureCell.Protect(data, context)
 ```
 
-Second parameter `_` is additional data that is `nil` in this mode.
+Second result `_` is additional data that is always `nil` in this mode.
 
 Decrypt:
 
-The context should be same as in the protect function call for successful decryption.
+The context should be same as in the protect function call for successful decryption (and may be `nil`).
 
 ```golang
-// context is optional
 data, err := secureCell.Unprotect(protectedData, nil, context)
 ```
 
-##### Secure Cell Token-protect Mode
+#### Secure Cell Token-Protect Mode
 
-Initialise cell:
+Initialize cell:
 
 ```golang
-secureCell := cell.New(secretKey, cell.CELL_MODE_TOKEN_PROTECT)
+secureCell := cell.New(secretKey, cell.ModeTokenProtect)
 ```
 
 Encrypt:
 
 ```golang
-// context is optional
+// context may be "nil"
 protectedData, additionalData, err := secureCell.Protect(data, context)
 ```
 
-In this mode result has additional data (which is opaque to the user, but is necessary for successful decryption):
+In this mode result has additional data (which is opaque to the user, but is necessary for successful decryption).
 
 Decrypt:
 
 The context should be same as in the protect function call for successful decryption.
 
 ```golang
-// context is optional
 data, err := secureCell.Unprotect(protectedData, additionalData, context)
 ```
 
 ##### Secure Cell Context-Imprint Mode
 
-Initialise cell:
+Initialize cell:
 
 ```golang
-secureCell := cell.New(secretKey, cell.CELL_MODE_CONTEXT_IMPRINT)
+secureCell := cell.New(secretKey, cell.ModeContextImprint)
 ```
 
 Encrypt:
 
 ```golang
-// context required
+// context is *required* in context-imprint mode
 protectedData, _, err := secureCell.Protect(data, context)
 ```
 
@@ -261,11 +251,10 @@ Decrypt:
 The context should be same as in the protect function call for successful decryption.
 
 ```golang
-// context required
 data, err := secureCell.Unprotect(protectedData, nil, context)
 ```
 
-#### Secure Session
+### Secure Session
 
 Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is bound to a specific session context.
 
@@ -284,13 +273,13 @@ Put simply, Secure Session takes the following form:
 - Clients and servers will exchange messages until a "connection" is established.
 - Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
-##### Secure Session Workflow
+#### Secure Session Workflow
 
 Secure Session has two parties that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication. 
 
 Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
 
-##### Using Secure Session
+#### Using Secure Session
 
 1. Implement `session.SessionCallbacks` interface:
   * `GetPublicKeyForId` which will return peer's trusted public key when needed by the system
@@ -301,17 +290,21 @@ import "github.com/cossacklabs/themis/gothemis/session"
 import "github.com/cossacklabs/themis/gothemis/keys"
 
 type callbacks struct {
-
+        // ...
 }
 
 func (clb *callbacks) GetPublicKeyForId(ss *session.SecureSession, id []byte) (*keys.PublicKey) {
-    pub := getPublicKeyFromDatabaseOrOtherStorageOrSource(id)
-    
-    return pub /* or nil */
+        pub := getPublicKeyFromDatabaseOrSomeOtherStorageOrSource(id)
+
+        return pub // or nil if key was not found
 }
 
 func (clb *callbacks) StateChanged(ss *session.SecureSession, state int) {
-    // do something
+        // Do something if you wish.
+        // state constants:
+        //   - session.StateIdle
+        //   - session.StateNegotiating
+        //   - session.StateEstablished
 }
 ```
 
@@ -333,81 +326,87 @@ connectRequest, err = session.ConnectRequest();
 ```golang
 // receive some data and store it in receiveBuffer
 
-// receiveBuffer contained encrypted data from your peer, try to decrypt it
+// "receiveBuffer" contains encrypted data from your peer,
+// try decrypting it...
 data, sendPeer, err := session.Unwrap(receiveBuffer)
-// check err
-
+if err != nil {
+        // handle error
+}
 if sendPeer {
-    // receiveBuffer was part of the negotiation protocol,
-    // so data contains the response to this protocol,
-    // which needs to be forwarded to your peer.
-    
-    // just send data to your peer
+        // "receiveBuffer" is a part of the negotiation protocol:
+        // so "data" contains the response to this protocol,
+        // which needs to be forwarded to your peer as is.
+
+        // Just send "data" to your peer.
 } else {
-    // data may be nil on the client when the Secure Session completes the negotiation
-    if data != nil {
-        // now data contains decrypted data
+        // "data" may be nil on the client when the Secure Session
+        // completes connection negotiation.
+        if data != nil {
+                // Now "data" contains decrypted data.
         
-        // process data according to your application
-    }
+                // Process "data" according to your application.
+        }
 }
 ```
 
 5. When protocol negotiation completes, you may send encrypted data to your peer:
 
 ```golang
-wrappedData,err := session.Wrap(yourData);
+wrappedData, err := session.Wrap(yourData);
 // send wrappedData to your peer
 ```
 
 Please refer to the [Secure Session test](https://github.com/cossacklabs/themis/blob/master/gothemis/session/session_test.go) and [Secure Session Examples](https://github.com/cossacklabs/themis/tree/master/docs/examples/go) to get the complete vision how Secure Session works.
 
-
-#### Secure Comparator
+### Secure Comparator
 
 Secure Comparator is an interactive protocol for two parties that compares whether they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
 
 Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is ingrained into the functions and requires minimal integration efforts from the developer. 
 
-##### Secure Comparator workflow
+#### Secure Comparator workflow
 
 Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
 
-##### Secure Comparator client
+#### Secure Comparator client
 
 ```golang
 import "github.com/cossacklabs/themis/gothemis/compare"
 
 // create secure comparator and append secret
 scomparator, err := compare.New()
-err = scomparator.Append(sharedSecret) // byte[]
+err = scomparator.Append(sharedSecret) // some byte[]
 
-// Initiating secure compare (client, step1)
-buf, err := scomparator.Begin()
+// Client initiates secure comparison.
+buffer, err := scomparator.Begin()
 
 for {
-    // check comparison result
-    res, err := scomparator.Result()
-    
-    if compare.COMPARE_NOT_READY == res {
-        // send `buf` on server and receive `readed_bytes`
-
-        // proceed and send again
-        buffer, err := scomparator.Proceed(buf[:readed_bytes])
-    }  else {
-        if compare.COMPARE_MATCH == res {
-            fmt.Println("match")
-        } else {
-            fmt.Println("not match")
+        // Stop if the comparison is ready.
+        res, err := scomparator.Result()
+        if res != compare.NotReady {
+                break
         }
-        break
-    }
+
+        // Send "buffer" to the server and receive "reply".
+
+        // Proceed with comparison...
+        buffer, err = scomparator.Proceed(reply)
+}
+
+res, err := scomparator.Result()
+if err != nil {
+        // handle failed comparison
+}
+if res == compare.Match {
+        fmt.Println("match")
+} else {
+        fmt.Println("not match")
 }
 ```
 
-After the loop finishes, the comparison is over and its result is checked calling `sc.Result()`.
+After the loop finishes, the comparison is over and its result is checked calling `scomparator.Result()`.
 
-##### Secure Comparator server 
+#### Secure Comparator server 
 
 Server part can be described in any language, let's pretend that both client and server are using Go.
 
@@ -418,27 +417,34 @@ import "github.com/cossacklabs/themis/gothemis/compare"
 scomparator, err := compare.New()
 err = scomparator.Append(sharedSecret) // byte[]
 
-for {
-    // check comparison result
-    res, err := scomparator.Result()
-    
-    if compare.COMPARE_NOT_READY == res {
-        // receive `readed_bytes` from client
+// The server does not initiate connection.
 
-        // proceed and send to client
-        buffer, err := scomparator.Proceed(buf[:readed_bytes])
-    }  else {
-        if compare.COMPARE_MATCH == res {
-            fmt.Println("match")
-        } else {
-            fmt.Println("not match")
+for {
+        // Stop if the comparison is ready.
+        res, err := scomparator.Result()
+        if res != compare.NotReady {
+                break
         }
-        break
-    }
+
+        // Receive "buffer" from the client.
+
+        // Proceed with comparison...
+        reply, err = scomparator.Proceed(buffer)
+
+        // Send "reply" back to the client, if not empty.
+}
+
+res, err := scomparator.Result()
+if err != nil {
+        // handle failed comparison
+}
+if res == compare.Match {
+        fmt.Println("match")
+} else {
+        fmt.Println("not match")
 }
 ```
 
-
-After the loop finishes, the comparison is over and its result is checked calling `sc.Result()`.
+After the loop finishes the comparison is over and its result is checked calling `scomparator.Result()`.
 
 Please refer to the [Secure Comparator Examples](https://github.com/cossacklabs/themis/tree/master/docs/examples/go) to get the complete vision how Secure Comparator works.

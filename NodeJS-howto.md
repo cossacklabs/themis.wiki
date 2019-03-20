@@ -37,7 +37,7 @@ In addition to the common set of build tools, Themis currently requires either t
 npm install jsthemis
 ```
 
-### Installing laster version from master branch
+### Installing latest version from master branch
 
 ```bash
 git clone https://github.com/cossacklabs/themis.git
@@ -46,6 +46,7 @@ git clone https://github.com/cossacklabs/themis.git
 Note that the default installation process assumes the use of the standard LibreSSL/OpenSSL library and will install Themis to the standard /usr/lib and /usr/include locations.
 
 In a typical case, all you need to do is (depending on your rights, sudo might be necessary):
+
 ```bash
 make install
 ```
@@ -76,16 +77,13 @@ var themis = require('jsthemis');
 
 to your code and you're good to go!
 
-
 ## Examples
 
 * Some code samples for Themis objects are available in [docs/examples/js](https://github.com/cossacklabs/themis/tree/master/docs/examples/js) folder.
 
 ## Using Themis
 
-#### Key Pair Generation
-
-##### Private/public keypair generation
+### Key Pair Generation
 
 Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
@@ -93,26 +91,41 @@ Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptograp
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
-##### Keypair generation interface 
+#### Key pair generation interface 
 
 ```javascript
-function KeyPair(alg);
+function KeyPair() {
+    function private();
+    function public();
+}
+function KeyPair(private, public);
 ```
 
 Description:
-- `KeyPair()` - return private key and public key strings for Elliptic Curve algorithm. Raises ThemisError on failure.
-- `KeyPair("rsa")` - return private key and public key strings for RSA algorithm. Raises ThemisError on failure.
 
-##### Example
+- `new KeyPair()`<br/>
+  Generates and returns a new Elliptic Curve key pair.<br/>
+  Raises **Error** on failure.
+
+- `private()`<br/>
+  Returns private key as _Buffer_.
+
+- `public()`<br/>
+  Returns public key as _Buffer_.
+
+- `new KeyPair(private, public)`<br/>
+  Constructs an Elliptic Curve key pair from **private** and **public** keys.<br/>
+  Raises **Error** on failure.
+
+#### Example
 
 ```javascript
-// OR themis.KeyPair("rsa")
-key_pair = new themis.KeyPair(); 
-private_key = key_pair.private().toString("base64");
-public_key = key_pair.public().toString("base64");
+var key_pair = new themis.KeyPair()
+var private_key = key_pair.private().toString("base64")
+var public_key = key_pair.public().toString("base64")
 ```
 
-#### Secure Message
+### Secure Message
 
 The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases that don't require frequent sequential message exchange and/or in low-bandwidth contexts. This is secure enough to exchange messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
 
@@ -126,7 +139,7 @@ The mode is selected by the sender supplying a valid public key of the receiver 
 
 Read more about Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
 
-##### Secure Message interface:
+#### Secure Message interface:
 
 ```javascript
 function SecureMessage(private_key, peer_public_key) {
@@ -138,33 +151,51 @@ function SecureMessage(private_key, peer_public_key) {
 ```
 
 Description:
-- `SecureMessage(private_key, peer_public_key)` - initialise Secure Message object with _private_key_ and _peer_public_key_. Raises Error on failure.
-- `encrypt(message)` - encrypt _message_. Return encrypted secure message container as Buffer. Raises Error on failure.
-- `decrypt(message)` - decrypt _message_. Return decrypted message as Buffer. Raises Error on failure.
-- `sign(message)` - Sign _message_. Return signed Secure Message container as Buffer. Raises Error on failure. 
-- `verify(message)` - Verify Buffer contained signed Secure Message container. Return Buffer with plain message. Raises Error on failure.
+
+- `new SecureMessage(private_key, peer_public_key)`<br/>
+  Create a new Secure Message with **private_key** and **peer_public_key**.<br/>
+  Raises **Error** on failure.
+
+- `encrypt(message)`<br/>
+  Encrypt **message**, return encrypted Secure Message container as _Buffer_.<br/>
+  Requires both **private_key** and **peer_public_key** to be set.<br/>
+  Raises **Error** on failure.
+
+- `decrypt(message)`<br/>
+  Decrypt **message**, return decrypted original message as _Buffer_.<br/>
+  Requires both **private_key** and **peer_public_key** to be set.<br/>
+  Raises **Error** on failure.
+
+- `sign(message)`<br/>
+  Sign **message**, return signed Secure Message container as _Buffer_.<br/>
+  Requires **private_key** to be set.<br/>
+  Raises **Error** on failure.
+
+- `verify(message)`<br/>
+  Verify **message** signature, return _Buffer_ with original message.<br/>
+  Requires **peer_public_key** to be set.<br/>
+  Raises **Error** on failure.
  
-##### Example
+#### Example
 
 For detailed explanation of Secure Message, see [Secure Message description](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
 
 Initialise encrypter:
 
 ```javascript
-smessage = themis.SecureMessage(private_key, peer_public_key)
-
+var smessage = new themis.SecureMessage(private_key, peer_public_key)
 // or
-
-smessage = themis.SecureMessage(new Buffer(private_key, "base64"), new Buffer(peer_public_key, "base64"));
+var smessage = new themis.SecureMessage(new Buffer(private_key, "base64"),
+                                        new Buffer(peer_public_key, "base64"))
 ```
 
 Encrypt message: 
 
 ```javascript
 try {
-   encrypted_message = smessage.encrypt(message)
-} catch(error_var) {
-   // error occurred
+    var encrypted_message = smessage.encrypt(message)
+} catch (error) {
+   // handle error
 }
 ```
     
@@ -172,18 +203,18 @@ Decrypt message:
 
 ```javascript
 try {
-   decrypted_message = smessage.decrypt(encrypted_message)
-} catch(error_var) {
-   // error occurred
+   var decrypted_message = smessage.decrypt(encrypted_message)
+} catch (error) {
+   // handle error
 }
 ```
 Sign message:
 
 ```javascript
 try {
-   signed_message = smessage.sign(message)
-} catch(error_var) {
-   // error occurred
+   var signed_message = smessage.sign(message)
+} catch (error) {
+   // handle error
 }
 ```
 
@@ -191,13 +222,13 @@ Verify message:
 
 ```javascript
 try {
-   message = smessage.verify(signed_message)
-} catch(error_var) {
-   // error occurred
+   var message = smessage.verify(signed_message)
+} catch (error) {
+   // handle error
 }
 ```
 
-#### Secure Cell
+### Secure Cell
 
 The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, such as database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
 
@@ -230,13 +261,13 @@ You can learn more about the underlying considerations, limitations, and feature
 
 ```javascript
 function SecureCellSeal(key) {
-   function encrypt(message, context);
-   function decrypt(message, context);
+   function encrypt(message, [context]);
+   function decrypt(message, [context]);
 }
 
 function SecureCellTokenProtect(key) {
-   function encrypt(message, token, context);
-   function decrypt(message, token, context);
+   function encrypt(message, [context]);
+   function decrypt(message, token, [context]);
 }
 
 function SecureCellContextImprint(key) {
@@ -247,85 +278,79 @@ function SecureCellContextImprint(key) {
 
 Description:
 
-- `SecureCellSeal(key)` - initialise Secure Cell Seal mode object with _key_.
-  - `encrypt(message, context)` - encrypt _message_ with optional _context_. Return encrypted Buffer. Raises Error on failure. 
-  - `decrypt(message, context)` - decrypt _message_ with optional _context_. Return decrypted Buffer. Raises Error on failure. 
-- `SecureCellTokenProtect(key)` - initialise Secure Cell Token Protect mode object with _key_.
-  - `encrypt(message, context)` - encrypt _message_ with optional _context_. Return array of two Buffers: encrypted message and token. Raises Error on failure. 
-  - `decrypt(message, token, context)` - decrypt _message_ with token and optional _context_. Return decrypted Buffer. Raises Error on failure. 
-- `SecureCellContextImprint(key)` - initialise Secure Cell Context Imprint mode object with _key_.
-  - `encrypt(message, context)` - encrypt _message_ with _context_. Return encrypted Buffer. Raises Error on failure. 
-  - `decrypt(message, context)` - decrypt _message_ with _context_. Return decrypted Buffer. Raises Error on failure. 
+- `new SecureCellSeal(key)`<br/>
+  Initialize Secure Cell in _seal mode_ with master **key** Buffer (must be non-empty).
 
-##### Examples
+  - `encrypt(message, [context])`<br/>
+    Encrypt **message** with additional **context** (optional argument).<br/>
+    Return encrypted _Buffer_.<br/>
+    Raises **Error** on failure.
 
-###### Secure Cell Seal Mode
+  - `decrypt(message, [context])`<br/>
+    Decrypt **message** with additional **context** (optional argument).<br/>
+    Return decrypted _Buffer_.<br/>
+    Raises **Error** on failure. 
 
-Initialise encrypter/decrypter
+- `SecureCellTokenProtect(key)`<br/>
+  Initialize Secure Cell in _token-protect mode_ with master **key** Buffer (must be non-empty).
 
-```javascript
-scell_seal = new themis.SecureCellSeal(key);
-```
+  - `encrypt(message, [context])`<br/>
+    Encrypt **message** with additional **context** (optional argument).<br/>
+    Returns an object with two _Buffer_ fields: encrypted message (`data`) and authentication token (`token`).<br/>
+    Raises **Error** on failure.
 
-Encrypt
+  - `decrypt(message, token, [context])`<br/>
+    Decrypt **message** with **token** and additional **context** (optional argument).<br/>
+    Return decrypted _Buffer_.<br/>
+    Raises **Error** on failure. 
 
-```javascript
-// context is optional
-encrypted_message = scell_seal.encrypt(message, context)
-```
+- `SecureCellContextImprint(key)`
+  Initialize Secure Cell in _context-imprint mode_ with master **key** Buffer (must be non-empty).
 
-Decrypt
+  - `encrypt(message, context)`<br/>
+    Encrypt **message** with mandatory **context**.<br/>
+    Return encrypted _Buffer_.<br/>
+    Raises **Error** on failure. 
 
-The context should be same as in the encrypt function call for successful decryption.
+  - `decrypt(message, context)`<br/>
+    Decrypt **message** with mandatory **context**.<br/>
+    Return decrypted _Buffer_.<br/>
+    Raises **Error** on failure. 
 
-```javascript
-decrypted_message = scell_seal.decrypt(encrypted_message, context)
-```
+#### Examples
 
-###### Secure Cell Token-protect Mode
-
-Initialise encrypter/decrypter
-
-```javascript
-scell_token_protect = new SecureCellTokenProtect(key);
-```
-
-Encrypt
+Secure Cell seal mode
 
 ```javascript
-// context is optional
-encrypted_array  = scell_token_protect.encrypt(message, context);
+var scell = new themis.SecureCellSeal(key)
+
+var encrypted_message = scell.encrypt(message, context)
+var decrypted_message = scell.decrypt(encrypted_message, context)
 ```
 
-Decrypt
-
-The context should be same as in the encrypt function call for successful decryption.
+Secure Cell token-protect mode:
 
 ```javascript
-decrypted_message = scell_token_protect.decrypt(encrypted_array.data, encrypted_array.token, context);
+var scell = new SecureCellTokenProtect(key)
+
+var encrypted_array  = scell.encrypt(message, context)
+var encrypted_message = encrypted_array.data
+var encrypted_token = encrypted_array.token
+
+var decrypted_message = scell.decrypt(encrypted_message, encrypted_token, context)
 ```
 
-###### Secure Cell Context-Imprint Mode
-
-Initialise encrypter/decrypter
+Secure Cell context-imprint mode:
 
 ```javascript
-scell_context_imprint = new themis.SecureCellContextImprint(key);
+var scell = new themis.SecureCellContextImprint(key)
+
+// "context" is mandatory for context-imprint mode
+var encrypted_message = scell.encrypt(message, context)
+var decrypted_message = scell.decrypt(encrypted_message, context)
 ```
 
-Encrypt
-
-```javascript
-encrypted_message = scell_context_imprint.encrypt(message, context);
-```
-
-Decrypt
-
-```javascript
-decrypted_message = scell_context_imprint.decrypt(encrypted_message, context)
-```
-
-#### Secure Session
+### Secure Session
 
 Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is bound to a specific session context.
 
@@ -344,109 +369,145 @@ Put simply, Secure Session takes the following form:
 - Clients and servers will exchange messages until a "connection" is established.
 - Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
-##### Secure Session interface
+#### Secure Session interface
 
 ```javascript
-function SecureSession(id, private_key, get_pub_key_by_id function(peer_id) {
-   return pub_key_by_id;
-}) {
+function SecureSession(id, private_key, get_pub_key_by_id) {
+  function isEstablished();
   function connectRequest();
   function wrap(message);
   function unwrap(message);
-  function isEstablished();
 }
 ```
+
 Description:
-- `SecureSession(id, private_key, get_pub_key_by_id function(peer_id){})` - initialise Secure Session object with _id_, _private_key_ and a get_pub_key_by_id function(peer_id) - function that gets Buffer with peer identifier and returns public key for it. Raises Error on failure.
 
-- `connect_request()` - Return connection initialisation message;  Raises Error on failure.
-- `wrap(message)` - return ready for sending encrypted message.  Raises Error on failure.
-- `unwrap(message)` - return unwrapped message.  Raises Error on failure. 
+- `new SecureSession(id, private_key, get_pub_key_by_id)`<br/>
+  Initialize Secure Session with peer **id**, **private_key** and a **get_pub_key_by_id** callback.<br/>
+  The callback is `function(peer_id)` that gets _Buffer_ with remote peer ID and should returns public key for it (or `null`).<br/>
+  Raises **Error** on failure.
 
-##### Secure Session Workflow
+- `isEstablished()`<br/>
+  Checks if the connection has been established.
 
-Secure Session has two parties that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication. 
+- `connectRequest()`<br/>
+  Return connection initialization message as a _Buffer_. Send it to the server.<br/>
+  Raises **Error** on failure.
 
-Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
+- `wrap(message)`<br/>
+  Encrypts **message** and returns encrypted _Buffer_.<br/>
+  Raises **Error** on failure.
 
-###### Secure Session client
+- `unwrap(message)`<br/>
+  Decrypts **message**.<br/>
+  Returns _Buffer_ that is either decrypted message (if connection is established), or a connection message that must be sent as is to the peer.<br/>
+  Raises **Error** on failure. 
 
-First, initialisation:
+#### Secure Session Workflow
+
+Secure Session has two parties that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor — the only difference between them is in who starts the communication.
+
+Secure Session relies on user to send and receive messages outside of the session, and to retrieve keys from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
+
+#### Secure Session client
+
+First, initialization:
 
 ```javascript
-client_session = new addon.SecureSession(client_id, client_keypair.private(), function(id) {
-   // get public key for specified id from file, database, etc.
-   return public_key;
-});
-data = client_session.connectRequest()
+var client_session = new themis.SecureSession(client_id, client_keypair.private(),
+  function(id) {
+      // Get public key for specified ID from file, database, etc.
+      return public_key
+  });
+
+var data = client_session.connectRequest()
 do {
-   // send data to peer
-   // receive response from peer
-   data = client_session.unwrap(response);
-} while(!client_session.isEstablished());
+    // send "data" to server, receive "response"
+    data = client_session.unwrap(response)
+} while (!client_session.isEstablished());
 ```
 
-After the loop finishes, Secure Session is established and is ready to be used.
+After the loop finishes Secure Session is established and is ready to be used.
  
-To encrypt the outgoing message, use:
+To encrypt the outgoing message use:
 
 ```javascript
-encrypted_message = client_session.wrap(message);   
-// send encrypted_message by any preferred method
+var encrypted_message = client_session.wrap(message)
+// send "encrypted_message" by any preferred method
 ```
 
-To decrypt the received message, use: 
+To decrypt the received message use: 
 
 ```javascript
-// receive encrypted_message from peer 
-message = client_session.unwrap(encrypted_message)
+// receive "encrypted_message" from peer 
+var message = client_session.unwrap(encrypted_message)
 ```
 
-###### Secure Session server
+#### Secure Session server
 
-First, initialise everything.
+First, initialize everything:
 
 ```javascript
-server_session = new addon.SecureSession(server_id, server_keypair.private(), function(id) {
-   // get public key for specified id from file, database, etc.
-   return public_key;
-});
+var server_session = new themis.SecureSession(server_id, server_keypair.private(),
+  function(id) {
+      // Get public key for specified ID from file, database, etc.
+      return public_key
+  });
 
-while(!client_session.isEstablished()) {
-   // receive response from peer
-   data = client_session.unwrap(response);
-   // send data to peer
+while (!server_session.isEstablished()) {
+    // receive "request" from client
+    reply = server_session.unwrap(request)
+    // send "reply" to client
 }
 ```
 
 Secure Session is ready. See the full example available in [docs/examples/js](https://github.com/cossacklabs/themis/tree/master/docs/examples/js)
 
-
-#### Secure Comparator
+### Secure Comparator
 
 Secure Comparator is an interactive protocol for two parties that compares whether they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
 
 Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is ingrained into the functions and requires minimal integration efforts from the developer. 
 
-##### Secure Comparator workflow
+#### Secure Comparator interface
+
+```javascript
+function SecureComparator(sharedSecret) {
+  function beginCompare();
+  function proceedCompare();
+  function isMatch();
+}
+```
+
+Description:
+
+- `new SecureComparator(sharedSecret)`
+
+- `beginCompare()`
+
+- `proceedCompare(message)`
+
+- `isMatch()`
+
+#### Secure Comparator workflow
 
 Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
 
-##### Secure Comparator client
+#### Secure Comparator client
 
 ```javascript
-var themis = require('jsthemis');
+var client = new themis.SecureComparator(new Buffer("shared secret"))
 
-var client = new themis.SecureComparator(new Buffer("shared secret"));
+// Client initiates comparison
 var data = client.beginCompare()
 
 while (!client.isCompareComplete()) {
-    // send data on server and receive response
-    sendDataOnServer(data);
-    data = receiveFromServer();
+    // Send data to server and receive response
+    sendDataToServer(data)
+    data = receiveFromServer()
 
-    // proceed and send again
-    data = client.proceedCompare(data);
+    // Process response and prepare reply
+    data = client.proceedCompare(data)
 }
 ```
 
@@ -460,7 +521,7 @@ if (client.isMatch()) {
 }
 ```
 
-##### Secure Comparator server 
+#### Secure Comparator server 
 
 Server part can be described in any language, let's pretend that both client and server are using Swift.
 

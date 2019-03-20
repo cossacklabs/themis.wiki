@@ -108,9 +108,17 @@ class GenerateKeyPair(object):
 
 _Description_: 
 
-- `__init__(self, alg)` - Generates key pair. Parameter **alg** sets the algorithm to be used: **KEY_PAIR_TYPE.EC** - for Elliptic Curve  or **KEY_PAIR_TYPE.RSA** for RSA. Throws **ThemisError** on failure.
-- `export_private_key(self)` - Return bytes with generated private key.
-- `export_public_key(self)` - Return bytes with generated public key.
+- `__init__(self, alg)`<br/>
+  Generates key pair. Parameter **alg** sets the algorithm to be used:
+  <ul>
+  <li><b>KEY_PAIR_TYPE.EC</b> — for Elliptic Curve
+  <li><b>KEY_PAIR_TYPE.RSA</b> — for RSA
+  </ul>
+  Throws <b>ThemisError</b> on failure.
+- `export_private_key(self)`<br/>
+  Return bytes with generated private key.
+- `export_public_key(self)`<br/>
+  Return bytes with generated public key.
 
 ##### Example
 
@@ -153,16 +161,16 @@ _Description_:
 
 - `class SMessage` — encrypted secure message
   - `__init__(self, private_key: bytes, peer_public_key: bytes)`<br/>
-    Initialize Secure Message object with `private_key` and `peer_public_key`. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem). Throws **ThemisError** on failure.
+    Initialize Secure Message object with **private_key** and **peer_public_key**. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem). Throws **ThemisError** on failure.
   - `wrap(self, message: bytes) -> bytes`<br/>
-    Encrypt `message`. Return encrypted Secure Message container as binary string. Throws **ThemisError** on failure.
+    Encrypt **message**. Return encrypted Secure Message container as binary string. Throws **ThemisError** on failure.
   - `unwrap(self, message: bytes) -> bytes`<br/>
-    Decrypt encrypted Secure Message container passed as binary string (`message`). Return decrypted string. Throws **ThemisError** on failure.
+    Decrypt encrypted Secure Message container passed as binary string (**message**). Return decrypted string. Throws **ThemisError** on failure.
 - signed Secure Message
   - `ssign(private_key: bytes, message: bytes) -> bytes`<br/>
-    Sign `message` with `private_key`. Return signed Secure Message container as binary string. Throws **ThemisError** on failure.
+    Sign **message** with **private_key**. Return signed Secure Message container as binary string. Throws **ThemisError** on failure.
   - `sverify(public_key: bytes, message: bytes) -> bytes`<br/>
-    Verify binary vector contained signed secure message container (`message`) with `public_key`. Return binary string. Throws **ThemisError** on failure.
+    Verify binary vector contained signed secure message container (**message**) with **public_key**. Return binary string. Throws **ThemisError** on failure.
 
 ##### Example
 
@@ -254,13 +262,16 @@ class SCellSeal(object):
    def decrypt(self, message: bytes, context=None: bytes) -> bytes
 ```
 Description:
-- `__init__(self, key: bytes)` - initialise scell seal mode object with key.
-- `encrypt(self, message: bytes, context=None: bytes) -> bytes` - encrypt message with an optional context. Return encrypted message. Throws **ThemisError** on failure.
-- `def decrypt(self, message: bytes, context=None: bytes) -> bytes` - decrypt message with an optional context. Return plain message. Throws **ThemisError** on failure. 
+- `__init__(self, key: bytes)`<br/>
+  Initialize Secure Cell in _seal mode_ with **key**.
+- `encrypt(self, message: bytes, context=None: bytes) -> bytes`<br/>
+  Encrypt **message** with an optional **context**. Return encrypted message. Throws **ThemisError** on failure.
+- `decrypt(self, message: bytes, context=None: bytes) -> bytes`<br/>
+  Decrypt **message** with an optional **context**. Return plain message. Throws **ThemisError** on failure. 
 
 ###### Example
 
-Initialise encrypter/decrypter:
+Initialize encrypter/decrypter:
 
 ```python
 from pythemis.scell import SCellSeal
@@ -289,13 +300,16 @@ class SCellTokenProtect(object)
    def decrypt(self, message: bytes, additional_auth_data: bytes, context=None: bytes) -> bytes
 ```
 Description:
-- `__init__(self, key)` - initialise scell token-protect mode object with key.
-- `encrypt(self, message: bytes, context=None: bytes) -> (bytes, bytes)` - encrypt message with an optional context. Return two binary strings containing encrypted message and token. Throws **ThemisError** on failure.
-- `decrypt(self, message: bytes, additional_auth_data: bytes, context=None: bytes) -> bytes` - decrypt message with additional_auth_data (aka token) and an optional context. Return plain message. Throws **ThemisError** on failure. 
+- `__init__(self, key)`<br/>
+  Initialize Secure Cell in _token protect mode_ with **key**.
+- `encrypt(self, message: bytes, context=None: bytes) -> (bytes, bytes)`<br/>
+  Encrypt **message** with an optional **context**. Return two binary strings containing encrypted message and token. Throws **ThemisError** on failure.
+- `decrypt(self, message: bytes, additional_auth_data: bytes, context=None: bytes) -> bytes`<br/>
+  Decrypt **message** with **additional_auth_data** (aka _token_) and an optional **context**. Return plain message. Throws **ThemisError** on failure. 
 
 ###### Example
 
-Initialise encrypter/decrypter:
+Initialize encrypter/decrypter:
 
 ```python
 from pythemis.scell import SCellTokenProtect
@@ -324,13 +338,16 @@ class SCellContextImprint(object):
    def decrypt(self, message: bytes, context: bytes) -> bytes
 ```
 Description:
-- `__init__(self, key: bytes)` - initialise scell context imprint mode object with key.
-- `encrypt(self, message: bytes, context: bytes) -> bytes` - encrypt message with context. Return encrypted message. Throws **ThemisError** on failure.
-- `decrypt(self, message: bytes, context: bytes) -> bytes` - decrypt message with context. Return plain message. Throws **ThemisError** on failure. 
+- `__init__(self, key: bytes)`<br/>
+  Initialize Secure Cell in _context imprint mode_ with **key**.
+- `encrypt(self, message: bytes, context: bytes) -> bytes`<br/>
+  Encrypt **message** with **context**. Return encrypted message. Throws **ThemisError** on failure.
+- `decrypt(self, message: bytes, context: bytes) -> bytes`<br/>
+  Decrypt **message** with **context**. Return plain message. Throws **ThemisError** on failure. 
 
 ###### Example
 
-Initialise encrypter/decrypter
+Initialize encrypter/decrypter
 
 ```python
 from pythemis.scell import SCellContextImprint
@@ -372,24 +389,32 @@ Put simply, Secure Session takes the following form:
 ```python
 class SSession(object):
    def __init__(self, id: bytes, private_key: bytes, transport: TransportStruct)
-   def __del__(self)
-   def connect(self)
-   def send(self, message: bytes) -> int
-   def receive(self) -> bytes
+   def is_established(self) -> bool
    def connect_request(self) -> bytes
    def wrap(self, message: bytes) -> bytes
    def unwrap(self, message: bytes) -> bytes
-   def is_established(self) -> bool
+   def connect(self)
+   def send(self, message: bytes) -> int
+   def receive(self) -> bytes
 ```
 Description:
-- `__init__(self, id: bytes, private_key: bytes, transport: TransportStruct)` - initialise Secure Session object with id, private_key and transport. Throws **ThemisError** on failure. 
--  `__del__(self)` - delete Secure Session object correctly.
-- `connect_request(self) -> bytes` - return a Secure Session initialisation message. Throws **ThemisError** on failure. 
-- `connect(self)` - create and send to peer a Secure Session initialisation message. Return nothing. Throws **ThemisError** on failure.
-- `wrap(self, message: bytes) -> bytes` - return wrapped message. Throws **ThemisError** on failure.
-- `send(self, message: bytes) -> int` - create wrapped message and send it to peer. Return internal code status. Throws **ThemisError** on failure. 
-- `unwrap(self, message: bytes) -> bytes` - return pair: unwrapped message status and unwrapped message. If unwrapped message status equals to `THEMIS_CODE.SEND_AS_IS`, the unwrapped message must be sent to peer without any corrections. Throws **ThemisError** on failure. 
-- `receive(self) -> bytes` - return message received from peer (as plain decrypted message). Throws **ThemisError** on failure.  
+- `__init__(self, id: bytes, private_key: bytes, transport: TransportStruct)`<br/>
+  Initialize Secure Session object with **id**, **private_key** and **transport**. Throws **ThemisError** on failure.
+- `is_established(self) -> bool`<br/>
+  Check whether Secure Session connection has been established. Throws **ThemisError** on failure.
+- `connect(self)`<br/>
+  Create and send a Secure Session initialization message to peer. Returns nothing. Throws **ThemisError** on failure.
+- `send(self, message: bytes) -> int`<br/>
+  Encrypt **message** and send it to peer. Returns internal status code. Throws **ThemisError** on failure. 
+- `receive(self) -> bytes`<br/>
+  Receive a message from peer, decrypt and return it. Throws **ThemisError** on failure.  
+- `connect_request(self) -> bytes`<br/>
+  Return a Secure Session initialization message. Throws **ThemisError** on failure. 
+- `wrap(self, message: bytes) -> bytes`<br/>
+  Encrypt **message** for peer. Throws **ThemisError** on failure.
+- `unwrap(self, message: bytes) -> bytes`<br/>
+  Decrypt **message** from peer. Throws **ThemisError** on failure.<br/>
+  Unwrapped message may contain either plaintext data or a control message. If `is_control` property is true then the message must be sent as is to peer.
 
 ##### Secure Session Workflow
 
@@ -401,23 +426,23 @@ Secure Session has two parties that are called client and server for the sake of
 
 Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
 
-#### Communication flow is fully controlled by the Secure Session object
+##### Communication flow is fully controlled by the Secure Session object
 
-##### Send/Receive 
+###### Transport class for send/receive 
 
-Initialise callbacks class
+Implement all methods in the callbacks class:
 
 ```python
 class CustomTransport(object):
     def __init__(self, *args, **kwargs)
-        #init communication channel with peer
+        # init communication channel with peer
 
     def send(self, message):
         # send message to peer
 
     def receive(self, buffer_length):
-        # wait and receive buffer_length bytes from peer 
-        return accepted message
+        # wait and receive at most buffer_length bytes from peer 
+        return accepted_message
 
     def get_pub_key_by_id(self, user_id):
         # retrieve public key for peer user_id from trusted storage (file, db etc.)    
@@ -426,7 +451,7 @@ class CustomTransport(object):
 
 ###### Secure Session client
 
-First, initialise session:
+First, initialize the session:
 
 ```python
 from pythemis.ssession import SSession
@@ -444,7 +469,7 @@ To send a message over the established session, use:
 session.send(message)
 ```
 
-To receive the message from session: 
+To receive a message from the session: 
 
 ```python
 message = ssession.receive()
@@ -452,7 +477,7 @@ message = ssession.receive()
 
 ###### Secure Session server
 
-First, initialise session:
+First, initialize the session:
 
 ```python
 session = SSession(b'some server id', server_private_key, CustomTransport())
@@ -461,27 +486,25 @@ while not session.is_established():
     session.receive()
 ```
 
-Sending/receiving message works in a manner similar to the client side.
+Sending/receiving messages works in a manner similar to the client side after the connection is established.
 
-To encrypt an outgoing message, use:
+To encrypt and send an outgoing message to the client use:
  
 ```python
-encrypted_message = session.wrap(message)
-# send encrypted_message to peer using any method you prefer
+session.send(message)
 ```
 
-To decrypt the received message, use: 
+To receive and decrypt a message from the client use: 
 
 ```python
-# receive encrypted_message from peer 
-message = session.unwrap(encrypted_message)
+message = session.receive()
 ```
 
-#### Communication controlled by user
+##### Communication controlled by user
 
-##### Secure Session wrap/unwrap 
+###### Transport class for wrap/unwrap 
 
-Initialise callback class:
+Implement only required methods in the callback class:
 
 ```python
 from pythemis.ssession import MemoryTransport
@@ -489,9 +512,9 @@ from pythemis.ssession import MemoryTransport
 
 class CustomSimpleTransport(MemoryTransport):
    def __init__(self, *args, **kwargs)
-       # initialise trusted public keys storage
-       super(CustomSimpleTransport, self).__init__()
-       
+       # initialize trusted public keys storage
+       super(CustomSimpleTransport, self).__init__()       
+
    def get_pub_key_by_id(self, user_id):
        # retreive public key for peer user_id from trusted storage (file, db etc.)    
        return public_key
@@ -499,18 +522,18 @@ class CustomSimpleTransport(MemoryTransport):
 
 ###### Secure Session client
 
-First, the initialisation:
+First, the initialization:
 
 ```python
 session = SSession(b'user_id2', client_private_key, CustomSimpleTransport())
-# this call define client part
+# this call is only made by the client
 encrypted_message = session.connect_request()
 
-# send connect request
+# send connect request to the peer
 response_bytes = user_communication_send_method(encrypted_message)    
 message = session.unwrap(response_bytes)
 
-# establish session
+# establish the session
 while not session.is_established():
     response_bytes = user_communication_send_method(message)    
     message = session.unwrap(response_bytes)
@@ -534,18 +557,23 @@ message = session.unwrap(encrypted_message)
 
 ###### Secure Session server
 
-First, initialise everything:
+First, initialize everything:
 
 ```python
 session = SSession(b'server_id_1', server_private_key, CustomSimpleTransport())
-# there is no need to call connect() method on the server side
+# there is no need to call connect() or connect_request() on the server side
+
 encrypted_message = user_communication_recieve_method() 
 message = session.unwrap(encrypted_message)
-# NOTE: The condition is different for the server because we need to send the last piece of data to 
-# the client after establishing the session.
+
+# NOTE: The condition is different for the server because we need to send
+# the last piece of data to the client after establishing the session.
 while message.is_control:
-    # just return the unwrapped message to the user 
+    # just return the unwrapped message to the user
     user_communication_send_method(message)
+
+    encrypted_message = user_communication_recieve_method() 
+    message = session.unwrap(encrypted_message)
 ```
 
 Secure Session is ready.
@@ -563,7 +591,6 @@ Secure Comparator is transport-agnostic and only requires the user(s) to pass me
 ```python
 class SComparator:
    def __init__(self, shared_secret: bytes)
-   def __del__(self)
    def begin_compare(self) -> bytes
    def proceed_compare(self, message: bytes) -> bytes
    def is_compared(self) -> bool
@@ -571,42 +598,54 @@ class SComparator:
    def result(self)
 ```
 Description:
-- `__init__(self, shared_secret: bytes)` - initialise secure comparator object with a shared_secret. Throws **ThemisError** on failure. 
--  `__del__(self)` - delete Secure Comparator object correctly.
-- `begin_compare(self)` - return a Secure Comparator initialisation message. Throws **ThemisError** on failure. 
-- `proceed_compare(self, message)` - proceed with current and create the next comparation messages (when necessary). Throws **ThemisError** on failure.
-- `is_compared(self) -> bool` - return True if comparison is finished. Throws **ThemisError** on failure.
-- `is_equal(self) -> bool` - return True if secrets are equal, otherwise return False. Throws **ThemisError** on failure.   
+- `__init__(self, shared_secret: bytes)`<br/>
+  Initialize Secure Comparator object with a **shared_secret**. Throws **ThemisError** on failure. 
+- `begin_compare(self)`<br/>
+  Return a Secure Comparator initialization message. Throws **ThemisError** on failure. 
+- `proceed_compare(self, message)`<br/>
+  Process **message** and create the next protocol message (when necessary). Throws **ThemisError** on failure.
+- `is_compared(self) -> bool`<br/>
+  Return True if comparison is finished. Throws **ThemisError** on failure.
+- `is_equal(self) -> bool`<br/>
+  Return True if comparison is finished _and_ secrets are equal, otherwise return False. Throws **ThemisError** on failure.
+- `result(self) -> int`<br/>
+  Return the original comparison result code. Throws **ThemisError** on failure.
 
 ##### Secure Comparator workflow
 
 Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
 
-##### Secure Comparator client
+###### Secure Comparator client
 
 ```python
 from pythemis.scomparator import SComparator
+
+
 comparator = SComparator(b'shared_secret')
-# this call defines the client part
-comparation_message = comparator.begin_compare()
+
+# this call is specific to the client
+comparison_message = comparator.begin_compare()
+
 while not comparator.is_compared():
-    user_send_function(comparation_message)
+    user_send_function(comparison_message)
     response = user_recieve_function()
-    comparation_message = comparator.proceed_compare(response)
+    comparison_message = comparator.proceed_compare(response)
 ``` 
 
-After the loop finishes, the comparison is over and its result can be checked by calling: `comparator.is_equal()`
+The comparison is complete when the loop finished. You can check the result by calling `comparator.is_equal()`.
 
-##### Secure Comparator server 
+###### Secure Comparator server 
 
 ```python
 from pythemis.scomparator import SComparator
 
+
 comparator = SComparator(b'shared_secret')
-while comparator.is_compared():
-     comparation_message = user_receive_function()
-     comparation_message = comparator.proceed_compare(comparation_message)
-     user_send_function(comparation_message)
+
+while not comparator.is_compared():
+     comparison_message = user_receive_function()
+     comparison_message = comparator.proceed_compare(comparison_message)
+     user_send_function(comparison_message)
 ``` 
 
-After the loop finishes, the comparison is over and its result can be checked by calling: `comparator.is_equal()`.
+The comparison is complete when the loop finished. You can check the result by calling `comparator.is_equal()`.

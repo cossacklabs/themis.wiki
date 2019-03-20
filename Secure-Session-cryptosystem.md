@@ -68,51 +68,52 @@ Secure Session's interface is described in [src/themis/secure_session.h](https:/
 Secure Session depends on the transport object that must be set by the `secure_session_create` method:
 
 ```c
-secure_session_t *secure_session_create(const void *id, size_t id_length,
-                                        const void *sign_key, size_t sign_key_length,
-                                        const secure_session_user_callbacks_t *user_callbacks);
+secure_session_t* secure_session_create(const void* id,
+                                        size_t id_length,
+                                        const void* sign_key,
+                                        size_t sign_key_length,
+                                        const secure_session_user_callbacks_t* user_callbacks);
 ```
 
 The transport object is represented by the following structure:
 
 ```c
-struct secure_session_user_callbacks_type
-{
-  send_protocol_data_callback send_data;
-  receive_protocol_data_callback receive_data;
-  protocol_state_changed_callback state_changed;
-  get_public_key_for_id_callback get_public_key_for_id;
+struct secure_session_user_callbacks_type {
+    send_protocol_data_callback     send_data;
+    receive_protocol_data_callback  receive_data;
+    protocol_state_changed_callback state_changed;
+    get_public_key_for_id_callback  get_public_key_for_id;
 
-  void *user_data;
+    void* user_data;
 };
 ```
 
 The callbacks' function pointers are:
 
 ```c
-typedef ssize_t (*send_protocol_data_callback)(const uint8_t *data,
+typedef ssize_t (*send_protocol_data_callback)(const uint8_t* data,
                                                size_t data_length,
-                                               void *user_data);
+                                               void* user_data);
 
-typedef ssize_t (*receive_protocol_data_callback)(uint8_t *data,
+typedef ssize_t (*receive_protocol_data_callback)(uint8_t* data,
                                                   size_t data_length,
-                                                  void *user_data);
+                                                  void* user_data);
 
 typedef void (*protocol_state_changed_callback)(int event,
-                                                void *user_data);
+                                                void* user_data);
 
-typedef int (*get_public_key_for_id_callback)(const void *id,
+typedef int (*get_public_key_for_id_callback)(const void* id,
                                               size_t id_length,
-                                              void *key_buffer,
+                                              void* key_buffer,
                                               size_t key_buffer_length,
-                                              void *user_data);
+                                              void* user_data);
 ```
 
-Function `get_public_key_for_id_callback` is used for getting the public key for client ID, so this callback is mandatory. Without it, Secure Session will have no means for authenticating the key exchange.
+Function `get_public_key_for_id_callback` is used for getting the public key for client ID, so this callback is mandatory. Without it Secure Session will have no means for authenticating the key exchange.
 
-The functions `send_protocol_data_callback` and `receive_protocol_data_callback` are used for sending and receiving data from the communication channel. When set, `send_protocol_data_callback` may be triggered by key exchange when the Session is established. The functions `send_protocol_data_callback` and `receive_protocol_data_callback` will both be triggered by `secure_session_send` and `secure_session_receive` to communicate over an actual communication channel. If these functions are not set, Secure Session object can still be used in wrap/unwrap mode (see below).
+Functions `send_protocol_data_callback` and `receive_protocol_data_callback` are used for sending and receiving data from the communication channel. When set, `send_protocol_data_callback` may be triggered by key exchange when the Session is established. Functions `send_protocol_data_callback` and `receive_protocol_data_callback` will both be triggered by `secure_session_send` and `secure_session_receive` to communicate over an actual communication channel. If these functions are not set Secure Session object can still be used in wrap/unwrap mode (see below).
 
-The function `protocol_state_changed_callback` is an optional callback that delivers Secure Session state transitions to client applications.
+Function `protocol_state_changed_callback` is an optional callback that delivers Secure Session state transitions to client applications. You can leave it unimplemented if you are not interested in state change notifications.
 
 ## Usage modes
 
@@ -123,31 +124,31 @@ Secure Session object may be used in three modes.
 In this mode, the Secure Session object manages communication channel on its own, with the help of `send_protocol_data_callback` and `receive_protocol_data_callback` methods.
 
 ```c
-ssize_t secure_session_send(secure_session_t *session_ctx,
-                            const void *message,
+ssize_t secure_session_send(secure_session_t* session_ctx,
+                            const void* message,
                             size_t message_length);
 
-ssize_t secure_session_receive(secure_session_t *session_ctx,
-                               void *message,
+ssize_t secure_session_receive(secure_session_t* session_ctx,
+                               void* message,
                                size_t message_length);
 ```
 
 #### Wrap/Unwrap
 
-In this mode, `send_protocol_data_callback` and `receive_protocol_data_callback` methods are not used. A wrapped message will be returned to the user in a buffer. 
+In this mode, `send_protocol_data_callback` and `receive_protocol_data_callback` methods are not used. A wrapped message will be returned to the user, into the provided buffer. 
 
 ```c
-themis_status_t secure_session_wrap(secure_session_t *session_ctx,
-                                    const void *message,
+themis_status_t secure_session_wrap(secure_session_t* session_ctx,
+                                    const void* message,
                                     size_t message_length,
-                                    void *wrapped_message,
-                                    size_t *wrapped_message_length);
+                                    void* wrapped_message,
+                                    size_t* wrapped_message_length);
 
-themis_status_t secure_session_unwrap(secure_session_t *session_ctx,
-                                      const void *wrapped_message,
+themis_status_t secure_session_unwrap(secure_session_t* session_ctx,
+                                      const void* wrapped_message,
                                       size_t wrapped_message_length,
-                                      void *message,
-                                      size_t *message_length);
+                                      void* message,
+                                      size_t* message_length);
 ```
 
 #### Mixed mode

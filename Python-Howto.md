@@ -16,11 +16,11 @@ There are also example console utils available for the Python wrapper for Themis
 
 ## Quickstart
 
-##### Requirements
+### Requirements
 
 In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages. 
 
-##### Installing Themis
+### Installing Themis
 
 Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
 
@@ -83,7 +83,7 @@ from pythemis import skeygen
  
 ## Using Themis
 
-#### Keypair generation
+### Keypair generation
 
 Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
@@ -91,7 +91,7 @@ Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptograp
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
-##### Keypair generation interface 
+#### Keypair generation interface 
 
 ```python
 class KEY_PAIR_TYPE(object):
@@ -120,7 +120,7 @@ _Description_:
 - `export_public_key(self)`<br/>
   Return bytes with generated public key.
 
-##### Example
+#### Example
 
 ```python
 from pythemis.skeygen import GenerateKeyPair, KEY_PAIR_TYPE
@@ -131,7 +131,7 @@ private_key = obj.export_private_key()
 public_key = obj.export_public_key()
 ```
 
-#### Secure Message
+### Secure Message
 
 The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases that don't require frequent sequential message exchange and/or in low-bandwidth contexts. This is secure enough to exchange messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
 
@@ -145,7 +145,7 @@ The mode is selected by using an appropriate interface.
 
 Read more about Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
 
-##### Secure Message interface
+#### Secure Message interface
 
 ```python
 class SMessage(object):
@@ -172,9 +172,9 @@ _Description_:
   - `sverify(public_key: bytes, message: bytes) -> bytes`<br/>
     Verify binary vector contained signed secure message container (**message**) with **public_key**. Return binary string. Throws **ThemisError** on failure.
 
-##### Example
+#### Example
 
-Initialise encrypter:
+Initialize encrypter:
 
 ```python
 from pythemis.skeygen import KEY_PAIR_TYPE, GenerateKeyPair
@@ -223,7 +223,7 @@ except ThemisError as e:
     print(e)
 ```
 
-#### Secure Cell
+### Secure Cell
 
 The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, such as database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
 
@@ -252,8 +252,7 @@ Secure Cell is available in 3 modes:
 
 You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
  
-##### Secure Cell Seal mode interface
-
+#### Secure Cell Seal mode interface
 
 ```python
 class SCellSeal(object):
@@ -269,7 +268,7 @@ Description:
 - `decrypt(self, message: bytes, context=None: bytes) -> bytes`<br/>
   Decrypt **message** with an optional **context**. Return plain message. Throws **ThemisError** on failure. 
 
-###### Example
+##### Example
 
 Initialize encrypter/decrypter:
 
@@ -290,9 +289,10 @@ Decrypt:
 message = scell.decrypt(encrypted_message, b'context')  
 ```
 
-##### Secure Cell Token-protect Mode
+#### Secure Cell Token-protect Mode
 
-###### Token-protect mode interface
+##### Token-protect mode interface
+
 ```python
 class SCellTokenProtect(object)
    def __init__(self, key: bytes)
@@ -307,7 +307,7 @@ Description:
 - `decrypt(self, message: bytes, additional_auth_data: bytes, context=None: bytes) -> bytes`<br/>
   Decrypt **message** with **additional_auth_data** (aka _token_) and an optional **context**. Return plain message. Throws **ThemisError** on failure. 
 
-###### Example
+##### Example
 
 Initialize encrypter/decrypter:
 
@@ -328,9 +328,10 @@ Decrypt:
 message = scell.decrypt(encrypted_message, additional_auth_data, b'some context') 
 ```
 
-##### Secure Cell Context-Imprint Mode
+#### Secure Cell Context-Imprint Mode
 
-###### Context-imprint mode interface
+##### Context-imprint mode interface
+
 ```python
 class SCellContextImprint(object):
    def __init__(self, key: bytes)
@@ -345,7 +346,7 @@ Description:
 - `decrypt(self, message: bytes, context: bytes) -> bytes`<br/>
   Decrypt **message** with **context**. Return plain message. Throws **ThemisError** on failure. 
 
-###### Example
+##### Example
 
 Initialize encrypter/decrypter
 
@@ -366,7 +367,7 @@ Decrypt
 message = scell.decrypt(encrypted_message, b'test context') 
 ```
 
-#### Secure Session
+### Secure Session
 
 Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is bound to a specific session context.
 
@@ -385,7 +386,8 @@ Put simply, Secure Session takes the following form:
 - Clients and servers will exchange messages until a "connection" is established.
 - Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
-##### Secure Session interface:
+#### Secure Session interface:
+
 ```python
 class SSession(object):
    def __init__(self, id: bytes, private_key: bytes, transport: TransportStruct)
@@ -397,7 +399,9 @@ class SSession(object):
    def send(self, message: bytes) -> int
    def receive(self) -> bytes
 ```
+
 Description:
+
 - `__init__(self, id: bytes, private_key: bytes, transport: TransportStruct)`<br/>
   Initialize Secure Session object with **id**, **private_key** and **transport**. Throws **ThemisError** on failure.
 - `is_established(self) -> bool`<br/>
@@ -416,7 +420,7 @@ Description:
   Decrypt **message** from peer. Throws **ThemisError** on failure.<br/>
   Unwrapped message may contain either plaintext data or a control message. If `is_control` property is true then the message must be sent as is to peer.
 
-##### Secure Session Workflow
+#### Secure Session Workflow
 
 Secure Session can be used in two ways: 
  - send/receive - when communication flow is fully controlled by the Secure Session object.
@@ -426,9 +430,9 @@ Secure Session has two parties that are called client and server for the sake of
 
 Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
 
-##### Communication flow is fully controlled by the Secure Session object
+#### Communication flow is fully controlled by the Secure Session object
 
-###### Transport class for send/receive 
+##### Transport class for send/receive 
 
 Implement all methods in the callbacks class:
 
@@ -449,7 +453,7 @@ class CustomTransport(object):
         return public_key
 ```
 
-###### Secure Session client
+##### Secure Session client
 
 First, initialize the session:
 
@@ -475,7 +479,7 @@ To receive a message from the session:
 message = ssession.receive()
 ```
 
-###### Secure Session server
+##### Secure Session server
 
 First, initialize the session:
 
@@ -500,9 +504,9 @@ To receive and decrypt a message from the client use:
 message = session.receive()
 ```
 
-##### Communication controlled by user
+#### Communication controlled by user
 
-###### Transport class for wrap/unwrap 
+##### Transport class for wrap/unwrap
 
 Implement only required methods in the callback class:
 
@@ -520,7 +524,7 @@ class CustomSimpleTransport(MemoryTransport):
        return public_key
 ```
 
-###### Secure Session client
+##### Secure Session client
 
 First, the initialization:
 
@@ -555,7 +559,7 @@ To decrypt the received message, use:
 message = session.unwrap(encrypted_message)
 ```
 
-###### Secure Session server
+##### Secure Session server
 
 First, initialize everything:
 
@@ -580,13 +584,13 @@ Secure Session is ready.
 
 Send/receive works in the same way as the client's example above.
 
-#### Secure Comparator
+### Secure Comparator
 
 Secure Comparator is an interactive protocol for two parties that compares whether they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
 
 Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is ingrained into the functions and requires minimal integration efforts from the developer. 
 
-###### Secure Comparator interface
+#### Secure Comparator interface
 
 ```python
 class SComparator:
@@ -611,11 +615,11 @@ Description:
 - `result(self) -> int`<br/>
   Return the original comparison result code. Throws **ThemisError** on failure.
 
-##### Secure Comparator workflow
+#### Secure Comparator workflow
 
 Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
 
-###### Secure Comparator client
+#### Secure Comparator client
 
 ```python
 from pythemis.scomparator import SComparator
@@ -634,7 +638,7 @@ while not comparator.is_compared():
 
 The comparison is complete when the loop finished. You can check the result by calling `comparator.is_equal()`.
 
-###### Secure Comparator server 
+#### Secure Comparator server 
 
 ```python
 from pythemis.scomparator import SComparator

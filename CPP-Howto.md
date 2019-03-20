@@ -13,11 +13,11 @@ You can learn more about the Themis library in our [general documentation](https
 
 ## Quickstart
 
-##### Requirements
+### Requirements
 
 In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages.  
 
-##### Installing Themis
+### Installing Themis
 
 Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis)
 
@@ -58,26 +58,22 @@ make themispp_test test_spp
 
 ### Using ThemisPP in your project
 
-Insert
+Include relevant headers in your code:
 
 ```cpp
-#include <themispp/secure_cell.hpp>
-#include <themispp/secure_message.hpp>
-#include <themispp/secure_session.hpp>
 #include <themispp/secure_keygen.hpp>
-#include <themispp/secure_rand.hpp>
+#include <themispp/secure_message.hpp>
+#include <themispp/secure_cell.hpp>
+#include <themispp/secure_session.hpp>
 ```
-
-into your code.
 
 ## Examples
 
-* Some code samples for Themis objects are available in [docs/examples/c++](https://github.com/cossacklabs/themis/tree/master/docs/examples/c%2B%2B) folder and described in [tests/themispp](https://github.com/cossacklabs/themis/tree/master/tests/themispp) folder.
+Some code samples for Themis objects are available in [docs/examples/c++](https://github.com/cossacklabs/themis/tree/master/docs/examples/c%2B%2B) folder and described in [tests/themispp](https://github.com/cossacklabs/themis/tree/master/tests/themispp) folder.
 
+## Using Themis
 
-### Using Themis
-
-#### Keypair generation
+### Keypair generation
 
 Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
@@ -85,27 +81,42 @@ Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptograp
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
-##### Keypair generation interface 
+#### Keypair generation interface 
 
 ```cpp
-enum asym_algs{EC, RSA};
+enum asym_algs { EC, RSA };
 
 template <asym_algs alg_t_p>
-class themispp::secure_key_pair_generator_t {
+class themispp::secure_key_pair_generator_t
+{
+     secure_key_pair_generator_t();
+
      void gen();
      const std::vector<uint8_t>& get_priv();
      const std::vector<uint8_t>& get_pub();	 
 };
 ```
 
-_Description_: 
+Description:
 
-- `alg_t_p` - template argument that sets the algorithm to be used. Value `themispp::EC` for Elliptic Curve  or `themispp::RSA` for RSA
-- `gen()` - Generates key pair.
-- `get_priv()` - Returns generated private key.
-- `get_pub()` - Returns generated public key.
+- `template <asym_algs alg_t_p>`<br/>
+  Template argument that sets the algorithm to be used:
+  - `themispp::EC` for Elliptic Curve
+  - `themispp::RSA` for RSA
 
-##### Example
+- `secure_key_pair_generator_t<asym_algs>()`<br/>
+  A random key pair is generated on construction.
+
+- `void gen()`<br/>
+  Generate a new key pair explicitly.
+
+- `const std::vector<uint8_t>& get_priv()`<br/>
+  Returns generated private key.
+
+- `const std::vector<uint8_t>& get_pub()`<br/>
+  Returns generated public key.
+
+#### Example
 
 ```cpp
 // or themispp::secure_key_pair_generator_t<themispp::RSA> for RSA
@@ -115,7 +126,7 @@ std::vector<uint8_t> private_key = g.get_priv();
 std::vector<uint8_t> pub_key = g.get_pub();
 ```
 
-#### Secure Message
+### Secure Message
 
 The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases that don't require frequent sequential message exchange and/or in low-bandwidth contexts. It is secure enough for exchanging messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
 
@@ -127,11 +138,14 @@ In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly gener
 
 You can [read more](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) about Secure Message's cryptographic internals.
 
-##### Secure Message interface
+#### Secure Message interface
 
 ```cpp
-class themispp::secure_message_t {
-     secure_message_t(const std::vector<uint8_t>& private_key, const std::vector<uint8_t>& peer_public_key);
+class themispp::secure_message_t
+{
+     secure_message_t(const std::vector<uint8_t>& private_key,
+                      const std::vector<uint8_t>& peer_public_key);
+
      const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data);
      const std::vector<uint8_t>& decrypt(const std::vector<uint8_t>& data);
      const std::vector<uint8_t>& sign(const std::vector<uint8_t>& data);
@@ -139,63 +153,87 @@ class themispp::secure_message_t {
 };
 ```
 
-_Description_:
+Description:
 
-- `secure_message_t(const std::vector<uint8_t>& private_key, const std::vector<uint8_t>& peer_public_key)` - initialise Secure Message object with private_key and peer_public_key. Throws `themispp::exception` on failure.
-- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data)` - encrypt message. Returns encrypted Secure Message container as binary vector. Throws `themispp::exception` on failure.
-- `const std::vector<uint8_t>& decrypt(const std::vector<uint8_t>& data)` - decrypt encrypted Secure Message container passed as binary vector. Returns decrypted data. Throws `themispp::exception` on failure.
-- `const std::vector<uint8_t>& sign(const std::vector<uint8_t>& data)` - Sign message with private_key. Returns signed Secure Message container as binary vector. Throws `themispp::exception` on failure.
-- `const std::vector<uint8_t>& verify(const std::vector<uint8_t>& data)` - Verify binary vector contained signed secure message container with public_key. Return verified data. Throws `themispp::exception` on failure.
+- `secure_message_t(const std::vector<uint8_t>& private_key, const std::vector<uint8_t>& peer_public_key)`<br/>
+  Initialize Secure Message object with **private_key** and **peer_public_key** (possibly empty).<br/>
+  Throws `themispp::exception_t` on failure.
 
-##### Example
+- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data)`<br/>
+  Encrypt **data**, return encrypted message container.<br/>
+  Requires both **private_key** and **peer_public_key** to be set.<br/>
+  Throws `themispp::exception_t` on failure.
 
-Initialise encrypter:
+- `const std::vector<uint8_t>& decrypt(const std::vector<uint8_t>& data)`<br/>
+  Decrypt encrypted **data**, return decrypted data.<br/>
+  Requires both **private_key** and **peer_public_key** to be set.<br/>
+  Throws `themispp::exception_t` on failure.
 
-```cppp
-themispp::secure_message_t b(private_key,peer_public_key);
+- `const std::vector<uint8_t>& sign(const std::vector<uint8_t>& data)`<br/>
+  Sign **data** with private key, return signed message container.<br/>
+  Requires **private_key** to be set.<br/>
+  Throws `themispp::exception_t` on failure.
+
+- `const std::vector<uint8_t>& verify(const std::vector<uint8_t>& data)`<br/>
+  Verify signed **data** with public key, return verified data.<br/>
+  Requires **peer_public_key** to be set.<br/>
+  Throws `themispp::exception_t` on failure.
+
+All methods provide additional overloads that accept pairs of iterators instead of vector references.
+
+#### Example
+
+Initialize encrypter:
+
+```cpp
+themispp::secure_message_t b(private_key, peer_public_key);
 ```
 
 Encrypt message: 
 
 ```cpp
 try {
-      std::vector<uint8_t> encrypted_message = b.encrypt(message);
-    } catch(themispp::exception& e) {
-      e.what();
-    }
+    std::vector<uint8_t> encrypted_message = b.encrypt(plaintext_message);
+}
+catch (const themispp::exception_t& e) {
+    e.what();
+}
 ```
 
 Decrypt message:
 
 ```cpp
 try {
-      std::vector<uint8_t> decrypted_message = b.decrypt(message);
-    } catch(themispp::exception& e) {
-      e.what();
-    }
+    std::vector<uint8_t> decrypted_message = b.decrypt(encrypted_message);
+}
+catch (const themispp::exception_t& e) {
+    e.what();
+}
 ```
 
 Sign message: 
 
 ```cpp
 try {
-      std::vector<uint8_t> signed_message = b.sign(message);
-    } catch(themispp::exception& e) {
-      e.what();
-    }
+    std::vector<uint8_t> signed_message = b.sign(plaintext_message);
+}
+catch (const themispp::exception_t& e) {
+    e.what();
+}
 ```
 
 Verify message: 
 
 ```cpp
 try {
-      std::vector<uint8_t> verified_message = b.verify(message);
-    } catch(themispp::exception& e) {
-      e.what();
-    }
+    std::vector<uint8_t> verified_message = b.verify(signed_message);
+}
+catch (const themispp::exception_t& e) {
+    e.what();
+}
 ```
 
-#### Secure Cell
+### Secure Cell
 
 The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, such as database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
 
@@ -224,79 +262,130 @@ Secure Cell is available in 3 modes:
 
 You can [learn more](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) about the underlying considerations, limitations, and features.
  
-##### Secure Cell Seal mode
+#### Secure Cell Seal Mode
 
-###### Secure Cell Seal mode interface
+##### Seal mode interface
 
 ```cpp
-class themispp::secure_cell_seal_t {
+class themispp::secure_cell_seal_t
+{
     secure_cell_seal_t(const std::vector<uint8_t>& password);
-    const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context);
+
     const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data);
-    const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context);
+    const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data,
+                                        const std::vector<uint8_t>& context);
+
     const std::vector<uint8_t>& decrypt(const std::vector<uint8_t>& data);
+    const std::vector<uint8_t>& decrypt(const std::vector<uint8_t>& data,
+                                        const std::vector<uint8_t>& context);
 };
 ```
 
-_Description_:
-- `secure_cell_seal_t(const std::vector<uint8_t>& password)` - initialise scell seal mode object with password
-- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)` - encrypt message with context. Return encrypted message. Throws `themispp::exception` on failure.
-- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data)` - encrypt message without context. Return encrypted message. Throws `themispp::exception` on failure.
-- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)` - decrypt message with context. Return decrypted message. Throws `themispp::exception` on failure.
-- `const std::vector<uint8_t>& decrypt(const std::vector<uint8_t>& data)` - decrypt message without context. Return decrypted message. Throws `themispp::exception` on failure.
+Description:
 
-###### Example
+- `secure_cell_seal_t(const std::vector<uint8_t>& password)`<br/>
+  Construct Secure Cell in _seal mode_ with **password** (must be non-empty).
+  Throws `themispp::exception_t` on failure.
 
-Initialise encrypter/decrypter
+- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)`<br/>
+  Encrypt **data** with additional **context**, return encrypted message.<br/>
+  Throws `themispp::exception_t` on failure.
+
+- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data)`<br/>
+  Encrypt **data** without context, return encrypted message.<br/>
+  Throws `themispp::exception_t` on failure.
+
+- `const std::vector<uint8_t>& decrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)`<br/>
+  Decrypt **data** with additional **context**, return decrypted message.<br/>
+  Throws `themispp::exception_t` on failure.
+
+- `const std::vector<uint8_t>& decrypt(const std::vector<uint8_t>& data)`<br/>
+  Decrypt **data** without context, return decrypted message.<br/>
+  Throws `themispp::exception_t` on failure.
+
+All methods provide additional overloads that accept pairs of iterators instead of vector references.
+
+##### Example
+
+Initialize encrypter/decrypter:
 
 ```cpp
 themispp::secure_cell_seal_t sm(password);
 ```
 
-Encrypt
+Encrypt (with context):
 
 ```cpp
 try {
-     std::vector<uint8_t> encrypted_message = sm.encrypt(message, context);
-   } catch(themispp::exception& e) {
-     e.what();
-   }
+    std::vector<uint8_t> encrypted_message = sm.encrypt(message, context);
+}
+catch (const themispp::exception_t& e) {
+    e.what();
+}
 ```
 
-Decrypt
+Decrypt (without context):
 
 ```cpp
 try {
-     std::vector<uint8_t> decrypted_message = sm.decrypt(message, context);
-   } catch(themispp::exception& e) {
-     e.what();
-   }
+    std::vector<uint8_t> decrypted_message = sm.decrypt(message);
+}
+catch (const themispp::exception_t& e) {
+    e.what();
+}
 ```
 
-##### Secure Cell Token-protect Mode
+#### Secure Cell Token-Protect Mode
 
-###### Token-protect mode interface
+##### Token-Protect mode interface
+
 ```cpp
 class themispp::secure_cell_token_protect_t {
     secure_cell_token_protect_t(const std::vector<uint8_t>& password);
-    const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context);
+
     const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data);
-    const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context);
-    const std::vector<uint8_t>& decrypt(const std::vector<uint8_t>& data);
+    const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data,
+                                        const std::vector<uint8_t>& context);
     const std::vector<uint8_t>& get_token();
+
     void set_token(const std::vector<uint8_t>& token);
+    const std::vector<uint8_t>& decrypt(const std::vector<uint8_t>& data);
+    const std::vector<uint8_t>& decrypt(const std::vector<uint8_t>& data,
+                                        const std::vector<uint8_t>& context);
 };
 ```
-Description:
-- `secure_cell_token_protect_t(const std::vector<uint8_t>& password)` - initialise scell token-protect mode object with password.
-- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)` - encrypt message with context. Return encrypted message. Throws `themispp::exception` on failure.
-- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data)` - encrypt message without context. Return encrypted message. Throws `themispp::exception` on failure.
-- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)` - decrypt message with context. Return decrypted message. Throws `themispp::exception` on failure.
-- `const std::vector<uint8_t>& decrypt(const std::vector<uint8_t>& data)` - decrypt message without context. Return decrypted message. Throws `themispp::exception` on failure.
-- `const std::vector<uint8_t>& get_token()` - return token after encryption.
-- `void set_token(const std::vector<uint8_t>& token)` - set token before decryption;
 
-###### Example
+Description:
+
+- `secure_cell_token_protect_t(const std::vector<uint8_t>& password)`<br/>
+  Initialize Secure Cell in _token-protect mode_ with **password** (must be non-empty).<br/>
+  Throws `themispp::exception_t` on failure.
+
+- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)`<br/>
+  Encrypt **data** with additional **context**, return encrypted message.<br/>
+  Throws `themispp::exception_t` on failure.
+
+- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data)`<br/>
+  Encrypt **data** without context, return encrypted message.<br/>
+  Throws `themispp::exception_t` on failure.
+
+- `const std::vector<uint8_t>& get_token()`<br/>
+  Get authentication **token** after encryption.
+
+- `void set_token(const std::vector<uint8_t>& token)`<br/>
+  Set authentication **token** before decryption.
+
+- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)`<br/>
+  Decrypt **data** with additional **context**, return decrypted message.<br/>
+  Throws `themispp::exception_t` on failure.
+
+- `const std::vector<uint8_t>& decrypt(const std::vector<uint8_t>& data)`<br/>
+  Decrypt **data** without context, return decrypted message.<br/>
+  Throws `themispp::exception_t` on failure.
+
+All methods provide additional overloads that accept pairs of iterators instead of vector references.
+
+##### Example
 
 Initialise encrypter/decrypter:
 
@@ -304,72 +393,94 @@ Initialise encrypter/decrypter:
 themispp::secure_cell_token_protect_t sm(password);
 ```
 
-Encrypt
+Encrypt:
 
 ```cpp
 try {
-     std::vector<uint8_t> encrypted_message = sm.encrypt(message, context);
-     std::vector<uint8_t> token = sm.get_token();	
-   } catch(themispp::exception& e) {
-     e.what();
-   }
+    std::vector<uint8_t> encrypted_message = sm.encrypt(message, context);
+    std::vector<uint8_t> token = sm.get_token();	
+}
+catch (const themispp::exception_t& e) {
+    e.what();
+}
 ```
 
-Decrypt
+Decrypt:
 
 ```cpp
 try {
-      sm.set_token(token);	
-      std::vector<uint8_t> decrypted_message = sm.decrypt(message, context);
-   } catch(themispp::exception& e) {
-      e.what();
-   }
+    sm.set_token(token);	
+    std::vector<uint8_t> decrypted_message = sm.decrypt(encrypted_message, context);
+}
+catch (const themispp::exception_t& e) {
+    e.what();
+}
 ```
 
-##### Secure Cell Context-Imprint Mode
+#### Secure Cell Context-Imprint Mode
 
-###### Context-imprint mode interface
+##### Context-Imprint mode interface
+
 ```cpp
 class themispp::secure_cell_context_imprint_t {
     secure_cell_context_imprint_t(const std::vector<uint8_t>& password);
-    const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context);
-    const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context);
+
+    const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data,
+                                        const std::vector<uint8_t>& context);
+    const std::vector<uint8_t>& decrypt(const std::vector<uint8_t>& data,
+                                        const std::vector<uint8_t>& context);
 };
 ```
+
 Description:
-- `secure_cell_context_imprint_t(const std::vector<uint8_t>& password)` - initialise scell context_imprint mode object with password.
-- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)` - encrypt message with context. Return encrypted message. Throws `themispp::exception` on failure.
-- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)` - decrypt message with context. Return decrypted message. Throws `themispp::exception` on failure.
 
-###### Example
+- `secure_cell_context_imprint_t(const std::vector<uint8_t>& password)`<br/>
+  Initialize Secure Cell in _context-imprint mode_ with **password** (must be non-empty).<br/>
+  Throws `themispp::exception_t` on failure.
 
-Initialise encrypter/decrypter
+- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)`<br/>
+  Encrypt **data** with additional **context**, return encrypted message.<br/>
+  Throws `themispp::exception_t` on failure.
+
+- `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)`<br/>
+  Decrypt **data** with additional **context**, return decrypted message.<br/>
+  Throws `themispp::exception_t` on failure.
+
+All methods provide additional overloads that accept pairs of iterators instead of vector references.
+
+Note that context-imprint mode always _requires_ a non-empty context.
+
+##### Example
+
+Initialize encrypter/decrypter:
 
 ```cpp
 themispp::secure_cell_context_imprint_t sm(password);
 ```
 
-Encrypt
+Encrypt:
 
 ```cpp
 try {
-     std::vector<uint8_t> encrypted_message = sm.encrypt(message, context);
-   } catch(themispp::exception& e) {
-     e.what();
-   }
+    std::vector<uint8_t> encrypted_message = sm.encrypt(message, context);
+}
+catch (const themispp::exception_t& e) {
+    e.what();
+}
 ```
 
-Decrypt
+Decrypt:
 
 ```cpp
 try {
-     std::vector<uint8_t> decrypted_message = sm.decrypt(message, context);
-   } catch(themispp::exception& e) {
-     e.what();
-   }
+    std::vector<uint8_t> decrypted_message = sm.decrypt(message, context);
+}
+catch (const themispp::exception& e) {
+    e.what();
+}
 ```
 
-#### Secure Session
+### Secure Session
 
 Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is bound to a specific session context.
 
@@ -388,29 +499,60 @@ Put simply, Secure Session takes the following form:
 - Clients and servers will exchange messages until a "connection" is established.
 - Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
+#### Secure Session interface
 
-##### Secure Session interface:
 ```cpp
 class themispp::secure_session_t {
-   secure_session_t(const std::vector<uint8_t>& id, const std::vector<uint8_t>& private_key, secure_session_transport_interface_t* transport);
-   const std::vector<uint8_t>& wrap(const std::vector<uint8_t>& data);
-   const std::vector<uint8_t>& unwrap(const std::vector<uint8_t>& data);
-   const std::vector<uint8_t>& init();
-   bool is_established();
-   void connect();
-   const std::vector<uint8_t>& receive();
-   void send(const std::vector<uint8_t>& data);
+    secure_session_t(const std::vector<uint8_t>& id,
+                     const std::vector<uint8_t>& private_key,
+                     std::shared_ptr<themispp::secure_session_callback_interface_t> transport);
+
+    bool is_established() const;
+
+    const std::vector<uint8_t>& init();
+    const std::vector<uint8_t>& wrap(const std::vector<uint8_t>& data);
+    const std::vector<uint8_t>& unwrap(const std::vector<uint8_t>& data);
+
+    void connect();
+    const std::vector<uint8_t>& receive();
+    void send(const std::vector<uint8_t>& data);
 };
 ```
-- `secure_session_t(const std::vector<uint8_t>& id, const std::vector<uint8_t>& private_key, secure_session_transport_interface_t* transport)` - initialise Secure Session object with id, private_key and transport. Throws `themispp::exception` on failure. 
-- `const std::vector<uint8_t>& init()` - return a Secure Session initialisation message. Throws `themispp::exception` on failure. 
-- `void connect()` - create and send to peer a Secure Session initialisation message. Return nothing. Throws `themispp::exception` on failure.
-- `const std::vector<uint8_t>& wrap(const std::vector<uint8_t>& data)` - return wrapped message. Throws `themispp::exception` on failure.
-- `void send(const std::vector<uint8_t>& data)` - create wrapped message and send it to peer. Return nothing. Throws `themispp::exception` on failure. 
-- `const std::vector<uint8_t>& unwrap(const std::vector<uint8_t>& data)` - return unwrapped message. If `is_established()` call return `false` the unwrapped message must be send to peer without any corrections. Throws `themispp::exception` on failure. 
-- `const std::vector<uint8_t>& receive()` - return received from peer and decrypted plain message. Throws `themispp::exception` on failure.
 
-##### Secure Session Workflow
+- `secure_session_t(const std::vector<uint8_t>& id, const std::vector<uint8_t>& private_key, std::shared_ptr<themispp::secure_session_transport_interface_t> transport)`<br/>
+  Initialize Secure Session with (non-empty) peer **id**, **private_key**, and **transport** callbacks.<br/>
+  Throws `themispp::exception_t` on failure.
+
+- `bool is_established() const`<br/>
+  Checks if the session has been established and ready to use.
+
+- `const std::vector<uint8_t>& init()`<br/>
+  Return a Secure Session initialization message, send it to peer.<br/>
+  Throws `themispp::exception_t` on failure.
+
+- `const std::vector<uint8_t>& wrap(const std::vector<uint8_t>& data)`<br/>
+  Encrypt **data**, return wrapped message that can be sent to peer.<br/>
+  Throws `themispp::exception_t` on failure.
+
+- `const std::vector<uint8_t>& unwrap(const std::vector<uint8_t>& data)`<br/>
+  Decrypt **data**, return unwrapped message.<br/>
+  If `is_established()` returns `false` then send result to peer without modifications. Otherwise the decrypted message is returned.<br/>
+  Throws `themispp::exception_t` on failure.
+
+- `void connect()`<br/>
+  Create and send a Secure Session initialization message to peer.<br/>
+  Throws `themispp::exception_t` on failure.
+
+- `void send(const std::vector<uint8_t>& data)`<br/>
+  Encrypt **data** and send it to peer.<br/>
+  Throws `themispp::exception_t` on failure.
+
+- `const std::vector<uint8_t>& receive()`<br/>
+  Receive a message from the peer, decrypt, and return it.<br/>
+  If `is_established()` is false then proceed with connection, returns empty message.<br/>
+  Throws `themispp::exception_t` on failure.
+
+#### Secure Session Workflow
 
 Secure Session can be used in two ways: 
  - send/receive - when communication flow is fully controlled by the Secure Session object.
@@ -420,48 +562,59 @@ Secure Session has two parties that are called client and server for the sake of
 
 Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
 
-##### Send/Receive 
+#### Send/Receive mode
 
-Initialise callbacks class
+Implement and initialize callbacks:
 
 ```cpp
 class transport: public themispp::secure_session_callback_interface_t {
-   transport(...) {
-     // initialise trusted public keys storage
-     // init communication channel with peer
- }
- virtual const data_t get_pub_key_by_id(const data_t& id) {
-     // retrieve public key for peer user_id from trusted storage (file, db etc.)
-     return public_key;
- }
- virtual void send(const data_t& data) {
-     //send message to peer
- }
- virtual const data_t& receive() {
-     // wait and receive buffer_length bytes from peer 
-     return accepted message;
- }
+public:
+    transport(...)
+    {
+        // Initialize trusted public keys storage.
+        // Open communication channel with peer.
+    }
+
+    std::vector<uint8_t> get_pub_key_by_id(const std::vector<uint8_t>& id) override
+    {
+        // Retrieve public key for peer "id" from trusted storage (file, DB, etc.)
+        // Return empty vector if there is no associated key.
+        return public_key;
+    }
+
+    void send(const std::vector<uint8_t>& data) override
+    {
+        // Send "data" to peer.
+    }
+
+    const std::vector<uint8_t>& receive() override
+    {
+        // Receive a message for peer and store it.
+        // Return a reference to the transport object field.
+        return this->received_message;
+    }
 };
 ```
  
-###### Secure Session client
+##### Secure Session client
 
-First, initialise session:
+First, initialize the session:
 
 ```cpp
-transport t;
-themispp::secure_session_t session(client_id, client_private_key, &t); // t - created transport callback object
+auto t = std::make_shared<transport>(...);
+themispp::secure_session_t session(client_id, client_private_key, t);
 
-// this call say that it is client
+// Client initiates connection.
 session.connect();
 
-while !(session.is_established()):
-   session.receive();
+while (!session.is_established()) {
+    session.receive();
+}
 ```
 
-After the loop finishes, Secure Session is established and is ready to be used.
+After the loop finishes Secure Session is established and is ready to be used.
 
-To send a message over established session, use: 
+To send a message over established session use: 
 
 ```cpp
 session.send(message);
@@ -470,140 +623,164 @@ session.send(message);
 To receive the message from session: 
 
 ```cpp
-std::vector<uint8_t> message=ssession.receive();
+std::vector<uint8_t> message = session.receive();
 ```
 
-###### Secure Session server
+##### Secure Session server
 
-First, initialise session:
+First, initialize the session:
 
 ```cpp
-transport t;
-themispp::secure_session_t session(server_id, server_private_key, &t); // t - created transport callback object
+auto t = std::make_shared<transport>(...);
+themispp::secure_session_t session(server_id, server_private_key, t);
 
-// there is not connect() method call - it is server.
-
-while !(session.is_established()):
-   session.receive();
+// There is no connect() call for server, just wait for the client.
+while (!session.is_established()) {
+    session.receive();
+}
 ```
 
-Sending/receiving message works in a manner similar to the client side.
+Sending/receiving messages is exactly the same as for the client.
 
-##### Secure Session wrap/unwrap 
+#### Wrap/Unwrap mode
 
-Initialise callbacks class:
+Implement and initialize callbacks. You need to implement only one of them:
 
 ```cpp
-class pub_key_storage: public themispp::secure_session_callback_interface_t {
-   transport(...) {
-     // initialise trusted public keys storage
- }
- virtual const data_t get_pub_key_by_id(const data_t& id) {
-     //retrieve public key for peer user_id from trusted storage (file, db etc.
-     return public_key;
- }
+class pub_key_storage: public themispp::secure_session_callback_interface_t
+{
+public:
+    pub_key_storage(...)
+    {
+        // Initialize trusted public keys storage.
+    }
+
+    std::vector<uint8_t> get_pub_key_by_id(const std::vector<uint8_t>& id) override
+    {
+        // Retrieve public key for peer "id" from trusted storage (file, DB, etc.)
+        // Return empty vector if there is no associated key.
+        return public_key;
+    }
 };
 ```
 
-###### Secure Session client
+##### Secure Session client
 
-First, initialisation:
+First, initialization:
 
 ```cpp
- pub_key_storage t;
- themispp::secure_session_t session(client_id, client_private_key, &t); //t - created transport callback object
- std::vector<uint8_t> message=session.init();
+auto t = std::make_shared<pub_key_storage>(...);
+themispp::secure_session_t session(client_id, client_private_key, t);
+
+// The client initiates connection.
+std::vector<uint8_t> message = session.init();
 do {
-   // send message to server
-   // receive answer_message from server
-   message=session.unwrap(answer_message);
-} while(!session.is_established());
+   send_to_server(message);
+   message = receive_from_server();
+   message = session.unwrap(message);
+} while (!session.is_established());
 ``` 
 
-After the loop finishes, Secure Session is established and is ready to be used.
+After the loop finishes Secure Session is established and is ready to be used.
  
-To encrypt the outgoing message, use:
+To encrypt the outgoing message use:
  
 ```cpp
 std::vector<uint8_t> encrypted_message = session.wrap(message);
-// send encrypted_message to peer by any preffered method
+send_to_server(encrypted_message);
 ```
 
-To decrypt the received message, use: 
+To decrypt the received message use: 
 
 ```cpp
-//receive encrypted_message from peer 
+std::vector<uint8_t> encrypted_message = receive_from_server(); 
 std::vector<uint8_t> message = session.unwrap(encrypted_message);
 ```
 
-###### Secure Session server
+##### Secure Session server
 
-First, initialise everything:
+First, initialize everything:
 
 ```cpp
- pub_key_storage t;
- themispp::secure_session_t session(client_id, client_private_key, &t); //t - created transport callback object
- // there is not connection_request method call - it is a server
+auto t = std::make_shared<pub_key_storage>(...);
+themispp::secure_session_t session(server_id, server_private_key, t);
 
- while(!session.is_established()) {
-     // receive message from server
-     std::vector<uint8_t> answer_message=session.unwrap(message);
-     // send answer_message to server
+// The server simply waits for the client to arrive.
+while (!session.is_established()) {
+     std::vector<uint8_t> request = receive_from_client();
+     std::vector<uint8_t> reply = session.unwrap(request);
+     send_to_client(reply);
 }
 ```
 
 Secure Session is ready.
 Send/receive works in the same way as the client's example above. See the full example available in [docs/examples/c++](https://github.com/cossacklabs/themis/tree/master/docs/examples/c%2B%2B).
 
-#### Secure Comparator
+### Secure Comparator
 
 Secure Comparator is an interactive protocol for two parties that compares whether they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
 
 Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is ingrained into the functions and requires minimal integration efforts from the developer. 
 
-###### Secure Comparator interface
+#### Secure Comparator interface
 
 ```cpp
-class secure_comparator_t {
-   secure_comparator_t(const data_t& shared_secret);
-   const data_t& init();
-   const data_t& proceed(const std::vector<uint8_t>& data);
-   const bool get();
+class secure_comparator_t
+{
+   secure_comparator_t(const std::vector<uint8_t>& shared_secret);
+
+   const std::vector<uint8_t>& init();
+   const std::vector<uint8_t>& proceed(const std::vector<uint8_t>& data);
+
+   bool get() const;
 };
 ```
-Description:
-- `secure_comparator_t(const data_t& shared_secret)` - initialise secure comparator object with a shared_secret. 
-- `init()` - return a Secure Comparator initialisation message.
-- `proceed(const std::vector<uint8_t>& data)` - proceed with current and create the next comparation messages (when necessary). 
-- `get()` - return `true` if result of comparison matches, `false` if doesn't.  
 
-##### Secure Comparator workflow
+Description:
+
+- `secure_comparator_t(const std::vector<uint8_t>& shared_secret)`<br/>
+  Initialize Secure Comparator with a **shared_secret** to compare.<br/>
+  Throws `themispp::exception_t` on failure.
+ 
+- `const std::vector<uint8_t>& init()`<br/>
+  Start comparison and return an initialization message to send.<br/>
+  Throws `themispp::exception_t` on failure.
+
+- `const std::vector<uint8_t>& proceed(const std::vector<uint8_t>& data)`<br/>
+  Process **data** and return the next message to send (empty if comparison is complete). <br/>
+  Throws `themispp::exception_t` on failure.
+
+- `bool get() const`<br/>
+  Return `true` if compared data matches, `false` otherwise.
+
+#### Secure Comparator workflow
 
 Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
 
-##### Secure Comparator client and server
+#### Example
 
 ```cpp
-std::string shared_secret("shared_secret");
+std::string secret_string("shared_secret");
+std::vector<uint8_t> secret_bytes(secret_string.begin(), secret_string.end());
 
-themispp::secure_comparator_t client(STR_2_VEC(shared_secret));
-themispp::secure_comparator_t server(STR_2_VEC(shared_secret));
+themispp::secure_comparator_t client(secret_bytes);
+themispp::secure_comparator_t server(secret_bytes);
 
+// Think of this shared buffer as the network channel.
 std::vector<uint8_t> buf;
 
-// this defines client call
+// The client initiates the comparison.
 buf = client.init();
 
-// checks in a loop, imagine sending `buf` from client to server and back
-buf = server.proceed(buf);
-buf = client.proceed(buf);
-buf = server.proceed(buf);
-buf = client.proceed(buf);
+while (!buf.empty()) {
+    buf = server.proceed(buf);
+    buf = client.proceed(buf);
+}
 
 bool result_client = client.get();
 bool result_server = server.get();
 ``` 
 
-After the loop finishes, the comparison is over and its result can be checked by calling: `comparator.get()`.
+After the loop finishes the comparison is over and its result can be checked by calling `comparator.get()`.
 
 That's it! See the full example available in [docs/examples/cpp](https://github.com/cossacklabs/themis/tree/master/docs/examples/c%2B%2B).

@@ -39,46 +39,44 @@ In **encrypt/decrypt** mode the message will be encrypted by a randomly generate
 
 The Secure Message interface is described in [src/themis/secure_message.h](https://github.com/cossacklabs/themis/blob/master/src/themis/secure_message.h).
 
-Select the Secure Message mode by setting key parameters to `themis_secure_message_wrap` function. If the `peer_public_key` parameter is set to `NULL`, Secure Message will work in **sign/verify** mode, and the message will be signed and packed ("wrapped") into the `THEMIS_SIGNED_MESSAGE_CONTAINER`:
+If you need **sign/verify** mode of Secure Message then use the following API. Note that it uses either private key for signing messages, or public key for verifying signatures.
 
 ```c
-// sign message
-themis_status_t themis_secure_message_wrap(const uint8_t* private_key,
-					   const size_t private_key_length,
-					   NULL,                             // peer_public_key
-					   0,                                // peer_public_key_length
-					   const uint8_t* message,
-					   const size_t message_length,
-					   uint8_t* wrapped_message,
-					   size_t* wrapped_message_length);
+themis_status_t themis_secure_message_sign(const uint8_t* private_key,
+                                           size_t private_key_length,
+                                           const uint8_t* message,
+                                           size_t message_length,
+                                           uint8_t* signed_message,
+                                           size_t* signed_message_length);
+
+themis_status_t themis_secure_message_verify(const uint8_t* public_key,
+                                             size_t public_key_length,
+                                             const uint8_t* signed_message,
+                                             size_t signed_message_length,
+                                             uint8_t* message,
+                                             size_t* message_length);
 ```
 
-If `peer_public_key` parameter is set to using peer's public key, Secure Message will work in **encrypt/decrypt** mode, and the message will be encrypted and packed ("wrapped") into the `THEMIS_ENCRYPTED_MESSAGE_CONTAINER`:
+For **encrypt/decrypt** mode of Secure Message use the following API instead. It requires both private and public keys to be available for both parties.
 
 ```c
-// encrypt message
-themis_status_t themis_secure_message_wrap(const uint8_t* private_key,
-					   const size_t private_key_length,
-					   const uint8_t* public_key,
-					   const size_t public_key_length,
-					   const uint8_t* message,
-					   const size_t message_length,
-					   uint8_t* wrapped_message,
-					   size_t* wrapped_message_length);
+themis_status_t themis_secure_message_encrypt(const uint8_t* private_key,
+                                              size_t private_key_length,
+                                              const uint8_t* public_key,
+                                              size_t public_key_length,
+                                              const uint8_t* message,
+                                              size_t message_length,
+                                              uint8_t* encrypted_message,
+                                              size_t* encrypted_message_length);
+
+themis_status_t themis_secure_message_decrypt(const uint8_t* private_key,
+                                              size_t private_key_length,
+                                              const uint8_t* public_key,
+                                              size_t public_key_length,
+                                              const uint8_t* encrypted_message,
+                                              size_t encrypted_message_length,
+                                              uint8_t* message,
+                                              size_t* message_length);
 ```
 
-The unwrapping mode is activated by parsing the `wrapped_message` header. 
-
-> NOTE: The current `verify` implementation doesn't signal about appending extra data to the end of a signed message and returns correct signed data, excluding the extra data at the end.
-
-```c
-// verify or decrypt, depending on `wrapped_message` header
-themis_status_t themis_secure_message_unwrap(const uint8_t* private_key,
-					   const size_t private_key_length,
-					   const uint8_t* public_key,
-					   const size_t public_key_length,
-					   const uint8_t* wrapped_message,
-					   const size_t wrapped_message_length,
-					   uint8_t* message,
-					   size_t* message_length);
-```
+> NOTE: The current implementations of `verify` and `decrypt` do not signal about extra data at the end of the wrapped message. Extra data is silently ignored and only correctly signed or encrypted data is returned.

@@ -17,11 +17,11 @@ There are also example console utils available for the Ruby wrapper for Themis (
 
 ### Building Themis for Ruby
 
-##### Requirements
+#### Requirements
 
 In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (because it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages.
 
-##### Installing Themis
+#### Installing Themis
 
 Get the source code of Themis from [GitHub](https://www.github.com/cossacklabs/themis):
 
@@ -45,7 +45,7 @@ make test
 
 All the tests need to be passed with no errors.
 
-##### Installing Rubythemis
+#### Installing Rubythemis
 
 To install Themis for Ruby, type:
 
@@ -90,7 +90,7 @@ make prepare_tests_all test_ruby
 
 ## Using Themis
 
-#### Keypair generation
+### Keypair generation
 
 Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
@@ -98,7 +98,7 @@ Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptograp
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
-##### Keypair generation interface
+#### Keypair generation interface
 
 ```ruby
 class SKeyPairGen
@@ -107,18 +107,24 @@ class SKeyPairGen
 end
 ```
 Description:
-- `ec` - return private key and public key strings for Elliptic Curve algorithm. Raises ThemisError on failure.
-- `rsa` - return private key and public key strings for RSA algorithm. Raises ThemisError on failure.
 
-##### Example
+- `ec`<br/>
+  Return private key and public key strings for Elliptic Curve algorithm.<br/>
+  Raises **ThemisError** on failure.
+
+- `rsa`<br/>
+  Return private key and public key strings for RSA algorithm.<br/>
+  Raises **ThemisError** on failure.
+
+#### Example
 
 ```ruby
 generator = Themis::SKeyPairGen.new
-private_key, public_key generator.ec
-private_key, public_key generator.rsa
+private_key, public_key = generator.ec
+private_key, public_key = generator.rsa
 ```
 
-#### Secure Message
+### Secure Message
 
 The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases that don't require frequent sequential message exchange and/or in low-bandwidth contexts. It is secure enough for exchanging messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
 
@@ -130,7 +136,7 @@ In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly gener
 
 You can [read more](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) about Secure Message's cryptographic internals.
 
-##### Secure Message interface:
+#### Secure Message interface:
 
 ```ruby
 class Smessage
@@ -144,15 +150,34 @@ def s_verify(peer_public_key, message)
 ```
 
 Description:
-- `Smessage` - encrypted secure message.
-  - `initialize(private_key, peer_public_key)` - initialise encrypted Secure Message object with _private_key_ and _peer_public_key_. Raises ThemisError on failure.
-  - `wrap(message)` - wrap _message_. Return encrypted Secure Message container as a binary string. Raises ThemisError on failure.
-  - `unwrap(message)` - unwrap _message_. Return decrypted message. Raises ThemisError on failure.
-- signed secure message
-  - s_sign(private_key, message) - Sign message with private_key. Return signed Secure Message container as a binary string. Raises ThemisError on failure.
-  - s_verify(peer_public_key, message) - Verify binary string containing signed Secure Message container with public_key. Return plain string. Raises ThemisError on failure.
 
-##### Example
+- `Smessage`: encrypted secure message.
+
+  - `initialize(private_key, peer_public_key)`<br/>
+    Initialize encrypted Secure Message object with **private_key** and **peer_public_key**.<br/>
+    Raises **ThemisError** on failure.
+  - `wrap(message)`<br/>
+    Encrypt **message**.<br/>
+    Return encrypted Secure Message container as a binary string.<br/>
+    Raises **ThemisError** on failure.
+
+  - `unwrap(message)`<br/>
+    Decrypt binary **message**. Return plaintext.
+    Raises **ThemisError** on failure.
+
+- Signed secure message
+
+  - `s_sign(private_key, message)`<br/>
+    Sign **message** with **private_key**.<br/>
+    Return signed Secure Message container as a binary string.<br/>
+    Raises **ThemisError** on failure.
+
+  - `s_verify(peer_public_key, message)`<br/>
+    Verify **message** with **peer_public_key**.<br/>
+    Return original message without signature.<br/>
+    Raises **ThemisError** on failure.
+
+#### Example
 
 For a detailed explanation of Secure Message, see [Secure Message description](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
 
@@ -201,8 +226,7 @@ rescue ThemisError => e
 end
 ```
 
-#### Secure Cell
-
+### Secure Cell
 
 The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, such as database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
 
@@ -231,7 +255,7 @@ Secure Cell is available in 3 modes:
 
 You can [learn more](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) about the underlying considerations, limitations, and features.
 
-##### Secure Cell interface:
+#### Secure Cell interface:
 
 ```ruby
 class Scell
@@ -243,76 +267,59 @@ end
 
 Description:
 
-- `initialize(key, mode)` - initialise Secure Cell object with _key_ and _mode_. _mode_ can be:
-  - `FULL_MODE` - for Seal mode.
-  - `AUTO_SPLIT_MODE` - for Token-protect mode.
-  - `USER_SPLIT_MODE` - for Context-imprint mode.
-- `encrypt(message, context = nil)` - encrypt _message_ with optional _context_. Return encrypted string in Seal and Context_imprint modes and an array of two strings (encrypted string and token) in Token-protect mode. Raises ThemisError on failure.
-- `decrypt(message, context = nil)` - decrypt _message_ with optional _context_. Return decrypted string. Raises ThemisError on failure.
+- `initialize(key, mode)`<br/>
+  Initialize Secure Cell object with master **key** and **mode**. Where _mode_ is one of:
+  - `SEAL_MODE` - for Seal mode.
+  - `TOKEN_PROTECT_MODE` - for Token-Protect mode.
+  - `CONTEXT_IMPRINT_MODE` - for Context-Imprint mode.
 
-##### Examples
+- `encrypt(message, context = nil)`<br/>
+  Encrypt **message** with optional **context**.<br/>
+  Return encrypted string in _seal_ and _context-imprint_ modes.<br/>
+  Return an array of two strings (encrypted string and token) in _token-protect_ mode.<br/>
+  Raises **ThemisError** on failure.
 
-###### Secure Cell Seal Mode
+- `decrypt(message, context = nil)`<br/>
+  Decrypt **message** with optional **context**.<br/>
+  (For _token-protect_ mode pass an array of message and token.)<br/>
+  Return decrypted string.<br/>
+  Raises **ThemisError** on failure.
 
-Initialise encrypter/decrypter
+#### Examples
 
-```ruby
-scell_full = Themis::Scell.new(key, Themis::Scell::SEAL_MODE)
-```
-
-Encrypt
-
-```ruby
-encrypted_message = scell_full.encrypt(message, context)
-```
-
-Decrypt
+##### Secure Cell Seal Mode
 
 ```ruby
-decrypted_message = scell_full.decrypt(encrypted_message, context)
+scell_seal = Themis::Scell.new(key, Themis::Scell::SEAL_MODE)
+
+encrypted_message = scell_seal.encrypt(message, context)
+
+decrypted_message = scell_seal.decrypt(encrypted_message, context)
 ```
 
-###### Secure Cell Token-protect Mode
-
-Initialise encrypter/decrypter
+##### Secure Cell Token-Protect Mode
 
 ```ruby
-scell_auto_split = Themis::Scell.new(key, Themis::Scell::TOKEN_PROTECT_MODE)
+scell_token = Themis::Scell.new(key, Themis::Scell::TOKEN_PROTECT_MODE)
+
+encrypted_message, token = scell_token.encrypt(message, context)
+
+decrypted_message = scell_token.decrypt([encrypted_message, token], context)
 ```
 
-Encrypt
+##### Secure Cell Context-Imprint Mode
+
+> NOTE: Context is _required_ in context-imprint mode.
 
 ```ruby
-encrypted_message, additional_auth_data = scell_auto_split.encrypt(message, context)
+scell_context = Themis::Scell.new(key, Themis::Scell::CONTEXT_IMPRINT_MODE)
+
+encrypted_message = scell_context.encrypt(message, context)
+
+decrypted_message = scell_context.decrypt(encrypted_message, context)
 ```
 
-Decrypt
-
-```ruby
-decrypted_message = scell_auto_split.decrypt([encrypted_message, additional_auth_data], context)
-```
-
-###### Secure Cell Context-Imprint Mode
-
-Initialise encrypter/decrypter
-
-```ruby
-scell_user_split = Themis::Scell.new(key, Themis::Scell::CONTEXT_IMPRINT_MODE)
-```
-
-Encrypt
-
-```ruby
-encrypted_message = scell_user_split.encrypt(message, context)
-```
-
-Decrypt
-
-```ruby
-decrypted_message = scell_user_split.decrypt(encrypted_message, context)
-```
-
-#### Secure Session
+### Secure Session
 
 Secure Session is a sequence- and session-dependent, stateful messaging system. It is suitable for protecting long-lasting peer-to-peer message exchanges where the secure data exchange is bound to a specific session context.
 
@@ -331,8 +338,8 @@ Put simply, Secure Session takes place as follows:
 - Clients and servers will exchange messages until a "connection" is established.
 - Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
+#### Secure Session interface
 
-##### Secure Session interface
 ```ruby
 class Ssession
   def initialize(id, private_key, transport)
@@ -340,39 +347,52 @@ class Ssession
   def connect_request
   def wrap(message)
   def unwrap(message)
-  def finalize
 end
 ```
+
 Description:
-- `initialize(id, private_key, transport)` - initialise Secure Session object with _id_, _private_key_ and a _transport_ - refference to callback object with interface:
-```ruby
-class transport < Themis::Callbacks
-  def get_pub_key_by_id(id) # return public key string assosiated with id
-  def send(message) # send message string to peer
-  def receive # return receiver from peer message string
-end
-```
-Raises ThemisError on failure.
 
-- `connect_request` - Create connection initialisation message and send it to peer. Raises ThemisError on failure.
-- `wrap(message)` - return ready for sending encrypted message. Raises ThemisError on failure.
-- `unwrap(message)` - return a pair with unwrapped message status and unwrapped message. If unwrapped message status is equal to Themis::SEND_AS_IS unwrapped message must be sent to the peer without any corrections. In other cases, an unwrapped message is a plain message received from the peer. Raises ThemisError on failure.
+- `initialize(id, private_key, transport)`<br/>
+  Initialize Secure Session object with peer **id**, **private_key** and a **transport** — reference to callback object with the following interface:
+  ```ruby
+  class transport < Themis::Callbacks
+    def get_pub_key_by_id(id) # - return public_key associated with id
+  end
+  ```
+  Raises **ThemisError** on failure.
 
-##### Secure Session Workflow
+- `established?`<br/>
+  Checks whether the connection has been established.<br/>
+  Raises **ThemisError** on failure.
+
+- `connect_request`<br/>
+  Create connection initialization message, send it to the peer.<br/>
+  Raises **ThemisError** on failure.
+
+- `wrap(message)`<br/>
+  Encrypts user **message** for sending.<br/>
+  Raises **ThemisError** on failure.
+
+- `unwrap(message)`<br/>
+  Decrypts **message** from the peer.<br/>
+  Return a pair of status code and message. If status is `Themis::SEND_AS_IS` then the returned message is a connection reply that must be sent to the peer without any corrections. Otherwise it is a decrypted user message received from the peer.<br/>
+  Raises **ThemisError** on failure.
+
+#### Secure Session Workflow
 
 Secure Session can be used in two ways:
  - send/receive - when communication flow is fully controlled by a Secure Session object.
  - wrap/unwrap - when communication is controlled by the user.
 
-> NOTE: We consider **wrap/unwrap** more fit for typical Ruby frameworks (we've looked into Ruby on Rails and Eventmachine), so the present examples are for wrap/unwrap only. However, if you find that a fully-automatic send/receive might be a good use case for something, [let us know](https://github.com/cossacklabs/themis/wiki/contact-us).
+> NOTE: We consider **wrap/unwrap** more fit for typical Ruby frameworks (we've looked into Ruby on Rails and Eventmachine), so currently Secure Session supports wrap/unwrap mode only. However, if you find that a fully-automatic send/receive mode might be a good use case for something, [let us know](https://github.com/cossacklabs/themis/wiki/contact-us).
 
-Secure Session has two parts that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication.
+Secure Session has two parties that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication.
 
-Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from a local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
+Secure Session relies on the user to send/receive messages and retrieve the keys from a local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
 
-##### Wrap/Unwrap
+#### Wrap/Unwrap
 
-Initialise callbacks class:
+Initialize callbacks:
 
 ```ruby
 class CallbacksForThemis < Themis::Callbacks
@@ -383,55 +403,64 @@ class CallbacksForThemis < Themis::Callbacks
 end
 ```
 
-###### Secure Session client
+##### Secure Session client
 
-First, initialisation:
+First, initialization:
 
 ```ruby
 @callbacks = CallbacksForThemis.new
 @session = Themis::Ssession.new(id, client_private_key, @callbacks)
 
-# key method call - it is a client
+# only the client calls this method
 connect_request = @session.connect_request
+send_to_server(connect_request)
 
-# send connect_request to server
-# receive message from server
-res, message = @session.unwrap(message)
+connection_message = receive_from_server()
+res, message = @session.unwrap(connection_message)
 
 while res == Themis::SEND_AS_IS
-  # send message to server
+  send_to_server(message)
+
+  connection_message = receive_from_server()
+  res, message = @session.unwrap(connection_message)
 end
 ```
 
-After the loop finishes, Secure Session is established and is ready to be used.
+After the loop finishes Secure Session is established and is ready to be used.
 
-To encrypt an outgoing message, use:
+To encrypt an outgoing message use:
 
 ```ruby
-# send encrypted_message by any prefered method
 encrypted_message = @session.wrap(message)
+send_to_server(encrypted_message)
 ```
 
-To decrypt the received message, use:
+To decrypt the received message use:
 
 ```ruby
-# receive encrypted_message from peer
-message = session.unwrap(encrypted_message)
+encrypted_message = receive_from_server()
+message = @session.unwrap(encrypted_message)
 ```
 
-###### Secure Session server
+##### Secure Session server
 
-First, initialise everything.
+First, initialize everything:
 
 ```ruby
 @callbacks = CallbacksForThemis.new
 @session = Themis::Ssession.new(id, server_private_key, @callbacks)
 
 # there is not connect_request call - it is a server
+
 # receive message from client
-res, message = @session.unwrap(message)
+connection_message = receive_from_client()
+res, message = @session.unwrap(connection_message)
+
 while res == Themis::SEND_AS_IS
-  # send message to client
+  send_to_client(message)
+
+  connection_message = receive_from_client()
+  res, message = @session.unwrap(connection_message)
 end
 ```
 
@@ -440,26 +469,26 @@ Secure Session is ready. Sending and receiving encrypted messages are the same.
 Send encrypted:
 
 ```ruby
-# send encrypted_message by any prefered method
 encrypted_message = @session.wrap(message)
+send_to_client(encrypted_message)
 ```
 
 Receive and decrypt:
 
 ```ruby
-# receive encrypted_message from peer
-message = session.unwrap(encrypted_message)
+encrypted_message = receive_from_client()
+message = @session.unwrap(encrypted_message)
 ```
 
 That's it! See the full example available in [docs/examples/ruby](https://github.com/cossacklabs/themis/tree/master/docs/examples/ruby).
 
-#### Secure Comparator
+### Secure Comparator
 
 Secure Comparator is an interactive protocol for two parties that compares whether they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
 
 Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is ingrained into the functions and requires minimal integration efforts from the developer. 
 
-###### Secure Comparator interface
+#### Secure Comparator interface
 
 ```ruby
 class Scomparator
@@ -467,50 +496,61 @@ class Scomparator
    def begin_compare
    def proceed_compare(control_message)
    def result
-   def finalize
 end
 ```
-Description:
-- `initialize(shared_secret)` - initialise secure comparator object with a shared_secret. 
-- `begin_compare` - return a Secure Comparator initialisation message.
-- `proceed_compare(control_message)` - proceed with current and create the next comparation messages (when necessary). 
-- `result` - return `NOT_READY`/`MATCH`/`NOT_MATCH` result of comparasion.  
 
-##### Secure Comparator workflow
+Description:
+
+- `initialize(shared_secret)`<br/>
+  Initialize Secure Comparator object with a **shared_secret** to compare.<br/>
+  Raises **ThemisError** on failure.
+
+- `begin_compare`<br/>
+  Return a Secure Comparator initialization message.<br/>
+  Raises **ThemisError** on failure.
+
+- `proceed_compare(control_message)`<br/>
+  Process **control_message** and return the next one.<br/>
+  Raises **ThemisError** on failure.
+
+- `result`<br/>
+  Return the status of comparison:
+  - `NOT_READY` – continue calling `proceed_compare`
+  - `MATCH` or `NOT_MATCH` – comparison result
+
+#### Secure Comparator workflow
 
 Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
 
-##### Secure Comparator client
+#### Secure Comparator client
 
 ```ruby
 @comparator = Themis::Scomparator.new('Test shared secret')
 
-# this call defines the client part
-comparation_message = @comparator.begin_compare
+# this call is specific to the client
+comparison_message = @comparator.begin_compare
 
 while @comparator.result == Themis::Scomparator::NOT_READY do
-    user_send_function(comparation_message)
-    comparation_message = user_receive_function()
-
-    comparation_message = @comparator.proceed_compare(comparation_message)
+    user_send_function(comparison_message)
+    comparison_message = user_receive_function()
+    comparison_message = @comparator.proceed_compare(comparison_message)
 end
 ``` 
 
-After the loop finishes, the comparison is over and its result can be checked by calling: `@comparator.result`.
+After the loop finishes the comparison is over and its result can be checked by calling `@comparator.result`.
 
-##### Secure Comparator server 
+#### Secure Comparator server 
 
 ```ruby
 @comparator = Themis::Scomparator.new('Test shared secret')
 
 while @comparator.result == Themis::Scomparator::NOT_READY do
-    comparation_message = user_receive_function()
-    comparation_message = @comparator.proceed_compare(comparation_message)
-    user_send_function(comparation_message)
+    comparison_message = user_receive_function()
+    comparison_message = @comparator.proceed_compare(comparison_message)
+    user_send_function(comparison_message)
 end
 ``` 
 
-After the loop finishes, the comparison is over and its result can be checked by calling: `@comparator.result`.
-
+After the loop finishes the comparison is over and its result can be checked by calling `@comparator.result`.
 
 That's it! See the full example available in [docs/examples/ruby](https://github.com/cossacklabs/themis/tree/master/docs/examples/ruby).

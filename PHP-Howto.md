@@ -20,6 +20,7 @@ There are also example console utils available for the PHP wrapper for Themis (a
 If you prefer building from sources — dive [here](#building-themis-for-php).
 
 #### Requirements
+
 PHP versions 5.6, 7.0, 7.1 or 7.2 installed in your system.
 
 #### For Debian or Ubuntu
@@ -63,11 +64,11 @@ php --ri phpthemis
 <a id="building-themis-for-php"/></a>
 ### Building PHPThemis from source code
 
-##### Requirements
+#### Requirements
 
 In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages.
 
-##### Installing Themis
+#### Installing Themis
 
 Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis)
 
@@ -94,7 +95,7 @@ make test
 
 All the tests need to be passed with no errors.
 
-##### Building phpthemis
+#### Building phpthemis
 
 Once the Themis library is installed, do:
 
@@ -120,7 +121,7 @@ php --ri phpthemis
 ```
 
 <a id='samples'></a>
-### Examples and Tests
+## Examples and Tests
 
 Some code samples for Themis objects are available in [docs/examples/php](https://github.com/cossacklabs/themis/tree/master/docs/examples/php) folder.
 
@@ -129,9 +130,9 @@ We've also prepared tests in [tests/phpthemis](https://github.com/cossacklabs/th
 ./tests/phpthemis/run_tests.sh
 ```
 
-### Using Themis
+## Using Themis
 
-#### Private/public key pair generation
+### Private/public key pair generation
 
 Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
@@ -139,9 +140,9 @@ Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptograp
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
-##### Keypair generation interface  
+#### Keypair generation interface  
 
-_EC_
+##### EC
 
 To generate an Elliptic Curve key pair:
 
@@ -153,17 +154,17 @@ _Return Values_
 
 Returns an associative array containing a public and private 256 bit EC keys on success. NULL is returned on error. The keys contained in the array values are strings containing binary data.
 
-##### Examples
+###### Examples
 
 ```php
 $keys = phpthemis_gen_ec_key_pair();
 if ($keys !== NULL) {
-	$private_key = $keys['private_key'];
-	$public_key  = $keys['public_key'];
+    $private_key = $keys['private_key'];
+    $public_key  = $keys['public_key'];
 }
 ```
 
-_RSA_
+##### RSA
 
 To generate an RSA key pair:
 
@@ -175,17 +176,17 @@ _Return Values_
 
 Returns an associative array containing a public and private key on success. NULL is returned on error. The keys contained in the array values are strings containing binary data.
 
-##### Examples
+###### Examples
 
 ```php
 $keys = phpthemis_gen_rsa_key_pair();
 if ($keys !== NULL) {
-	$private_key = $keys['private_key'];
-	$public_key  = $keys['public_key'];
+    $private_key = $keys['private_key'];
+    $public_key  = $keys['public_key'];
 }
 ```
 
-#### Secure Message
+### Secure Message
 
 The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases that don't require frequent sequential message exchange and/or in low-bandwidth contexts. This is secure enough to exchange messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
 
@@ -199,27 +200,33 @@ The mode is selected by the sender supplying a valid public key of the receiver 
 
 Read more about Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
 
-##### Secure Message interface
+#### Secure Message interface
 
 ```php
-mixed phpthemis_secure_message_wrap( string $senders_private_key, string $receivers_public_key, string $message )
-mixed phpthemis_secure_message_unwrap( string $receivers_private_key, string $senders_public_key, string $secure_message )
+mixed phpthemis_secure_message_wrap( string $senders_private_key,
+                                     string $receivers_public_key,
+                                     string $message )
+
+mixed phpthemis_secure_message_unwrap( string $receivers_private_key,
+                                       string $senders_public_key,
+                                       string $secure_message )
 ```
 
 _Parameters:_
 
-- `phpthemis_secure_message_wrap` is used for encryption/signing; returns encrypted or signed message, returns a string of binary data containing the encrypted or signed message on success. NULL is returned on error.
+`phpthemis_secure_message_wrap` is used for encryption/signing; returns encrypted or signed message, returns a string of binary data containing the encrypted or signed message on success. NULL is returned on error.
+
 - `senders_private_key` is the private (EC or RSA) key of the entity sending the message — it is assumed that the receiver has safely acquired the associated public key through other channels.
 - `receivers_public_key` is the public (EC or RSA) key of the entity receiving the message — it is assumed that the sender has safely acquired this key through other channels. 
-- `message` plaintext message. 
+- `message` is plaintext message. 
 
-- `phpthemis_secure_message_unwrap` is used for decryption/verifying; returns a string containing the original message on success. NULL is returned on error.
+`phpthemis_secure_message_unwrap` is used for decryption/verifying; returns a string containing the original message on success. NULL is returned on error.
+
 - `receivers_private_key` is the private (EC or RSA) key of the entity receiving the message. 
 - `senders_public_key` is the public (EC or RSA) key of the entity sending the message - it is assumed that the receiver has safely acquired this key through other means. 
-- `secure_message` encrypted/signed message. 
+- `secure_message` is encrypted/signed message. 
 
-
-##### Examples
+#### Examples
 
 _Encrypt/Decrypt:_
 
@@ -227,8 +234,12 @@ _Encrypt/Decrypt:_
 $sender_keys   = phpthemis_gen_ec_key_pair();
 $receiver_keys = phpthemis_gen_ec_key_pair();
 $message = 'The best laid schemes of mice and men go oft awry';
-$smessage = phpthemis_secure_message_wrap($sender_keys['private_key'],$receiver_keys['public_key'],$message);
-$rmessage = phpthemis_secure_message_unwrap($receiver_keys['private_key'], $sender_keys['public_key'],$message_to_send);
+$smessage = phpthemis_secure_message_wrap($sender_keys['private_key'],
+                                          $receiver_keys['public_key'],
+                                          $message);
+$rmessage = phpthemis_secure_message_unwrap($receiver_keys['private_key'],
+                                            $sender_keys['public_key'],
+                                            $message_to_send);
 echo "Received : $rmessage\n";
 ```
 
@@ -240,12 +251,12 @@ $receiver_keys = phpthemis_gen_ec_key_pair();
 $message = 'The best laid schemes of mice and men go oft awry';
 
 // Passing NULL as receiver keys enables Sign/Verify mode
-$smessage = phpthemis_secure_message_wrap($sender_keys['private_key'],NULL,$message);
+$smessage = phpthemis_secure_message_wrap($sender_keys['private_key'], NULL, $message);
 $rmessage = phpthemis_secure_message_unwrap(NULL, $sender_keys['public_key'], $message_to_send);
 echo "Received : $rmessage\n";
 ```
 
-#### Secure Cell
+### Secure Cell
 
 The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, such as database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
 
@@ -274,9 +285,9 @@ Secure Cell is available in 3 modes:
 
 You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
-##### Secure Cell Seal mode interface
+#### Secure Cell Seal mode interface
 
-_Encryption:_
+##### Encryption
 
 ```php
 mixed phpthemis_scell_seal_encrypt( string $password, string $source_data [, string $context] )
@@ -292,7 +303,7 @@ _Return Values_
 
 Returns a string of binary data containing the encrypted data with the authentication data appended on success. NULL is returned on error.
 
-_Decryption:_
+##### Decryption
 
 ```php
 mixed phpthemis_scell_seal_decrypt( string $password, string $encrypted_data [, string $context] )
@@ -308,7 +319,7 @@ _Return Values_
 
 On success returns a string of binary data containing the original data. NULL is returned on error.
 
-###### Example
+##### Example
 
 ```php
 $password = 'not-so-secret';
@@ -319,11 +330,11 @@ $decrypted   = phpthemis_scell_seal_decrypt($password, $secure_cell, $context);
 echo "Decrypted: $decrypted\n";
 ```
 
-##### Secure Cell Token protect Mode
+#### Secure Cell Token protect Mode
 
 For cases where it is not feasible to simply append authentication data to the encrypted data, the `phpthemis_scell_token_protect_encrypt` and `phpthemis_scell_token_protect_decrypt` functions allow these two elements to be handled separately.
 
-_Encryption:_
+##### Encryption
 
 ```php
 mixed phpthemis_scell_token_protect_encrypt( string $password, string $source_data [, string $context] )
@@ -339,10 +350,10 @@ _Return Values_
 
 Returns an associative array, the elements of which are strings of binary data containing the encrypted data and the authentication data on success. NULL is returned on error.
 
-_Decryption:_
+##### Decryption
 
 ```php
-mixed phpthemis_scell_token_protect_decrypt(string $password, string $encrypted_data, string $token [, string $context] )
+mixed phpthemis_scell_token_protect_decrypt( string $password, string $encrypted_data, string $token [, string $context] )
 ```
 
 _Parameters:_
@@ -356,7 +367,7 @@ _Return Values_
 
 Returns a string of binary data containing the original data on success. NULL is returned on error.
 
-###### Example
+##### Example
 
 ```php
 $password = 'not-so-secret';
@@ -367,13 +378,13 @@ $decrypted = phpthemis_scell_token_protect_decrypt($password, $secure_cell['encr
 echo "Decrypted: $decrypted\n";
 ```
 
-##### Secure Cell Context Imprint Mode
+#### Secure Cell Context Imprint Mode
 
 When it's impossible to simply append authentication data to the encrypted data, and when there are no auxiliary storage media to retain authentication data, the `phpthemis_scell_context_imprint_encrypt` and `phpthemis_scell_context_imprint_decrypt` functions provide encryption with the user supplied context, but without the benefit of authentication. This means that the integrity of the data cannot be enforced and these functions should only be the preferred choice when the alternatives above are not viable.
 
 > Note: In Context Imprint mode the context is mandatory.
 
-_Encryption:_
+##### Encryption
 
 ```php
 mixed phpthemis_scell_context_imprint_encrypt( string $password, string $source_data, string $context )
@@ -389,10 +400,10 @@ _Return Values_
 
 Returns a string of binary data containing the encrypted data without any authentication data on success. NULL is returned on error.
 
-_Decryption:_
+##### Decryption
 
 ```php
-mixed phpthemis_scell_context_imprint_decrypt( string $password, string $encrypted_data , string $context )
+mixed phpthemis_scell_context_imprint_decrypt( string $password, string $encrypted_data, string $context )
 ```
 
 _Parameters:_
@@ -405,8 +416,7 @@ _Return Values_
 
 Returns a string of binary data containing the original data on success. NULL is returned on error.
 
-
-###### Example
+##### Example
 
 ```php
 $password = 'not-so-secret';
@@ -417,7 +427,7 @@ $decrypted   = phpthemis_scell_context_imprint_decrypt($password, $secure_cell, 
 echo "Decrypted: $decrypted\n";
 ```
 
-#### Secure Session
+### Secure Session
 
 Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is bound to a specific session context.
 
@@ -448,22 +458,22 @@ Put simply, Secure Session takes the following form:
 
 In order to focus on the specific functionality of Secure session (rather than the communication required between the client and the server), the example code below simulates a client / server interaction.
 
-##### The Callback for Peer Public Key Access
+#### The Callback for Peer Public Key Access
 
 ```php
 function get_pub_key_by_id($id)	{
-	global $key_store;
-	$pubkey = '';
-	if(!empty($key_store[$id])) {
-		$pubkey = $key_store[$id]['public_key'];
-	}
-	return($pubkey);
+    global $key_store;
+    $pubkey = '';
+    if(!empty($key_store[$id])) {
+        $pubkey = $key_store[$id]['public_key'];
+    }
+    return($pubkey);
 }
 ```
 
 The function name `get_pub_key_by_id` is required. The function should return a public key generated by `phpthemis_gen_ec_key_pair` or `phpthemis_gen_rsa_key_pair`.
 
-##### Initialisation 
+#### Initialization 
 
 The client and server keys are generated and stored in a global (accessible to the `get_pub_key_by_id`) function above. Both the client and the server session objects are constructed.
 
@@ -479,16 +489,14 @@ $key_store['server'] = phpthemis_gen_ec_key_pair();
 $key_store['client'] = phpthemis_gen_ec_key_pair();
 
 // Create Secure Session Objects
-try
-	{
-	$server_session = new themis_secure_session('server', $key_store['server']['private_key']); 
-	$client_session = new themis_secure_session('client', $key_store['client']['private_key']);
-	}
-catch (Exception $e)
-	{
-	echo "Session setup failed ...".$e->getMessage()."\n";
-	exit;
-	}
+try {
+    $server_session = new themis_secure_session('server', $key_store['server']['private_key']); 
+    $client_session = new themis_secure_session('client', $key_store['client']['private_key']);
+}
+catch (Exception $e) {
+    echo "Session setup failed ...".$e->getMessage()."\n";
+    exit;
+}
 
 // Test messages:
 $response=secure_session_client('This is a test message 1',$client_session,$server_session);
@@ -500,68 +508,67 @@ echo "Receiving ... (".$response['status'].") ".$response['message']."\n";
 
 ```	
 
-##### The client side
+#### The client side
 
 Initially, if the session is not established, the client generates a connect request. Subsequently, the client "negotiates" with the server by replying with its stateful interpretation of the server's response. Once "negotiation" is complete, the initial application level message is sent and the server's response is processed. 
 
 ```php
 function secure_session_client($message_to_send,$client_session,$server_session) {
-	$client_message = '';
-	$server_response = array('status' => 0, 'message' => '');
-	try {
-		if (!$client_session->is_established()) {
-			echo "Connecting ... \n";
-			$client_message = $client_session->connect_request();
-		}
-	
-		$ii = 1;
-		while (!$client_session->is_established()) {
-			echo "Negotiating ... ".$ii++."\n";
-			$server_response=secure_session_server($client_message,$server_session);
-			if ($server_response['status'] != 0) {return($server_response);}
-			$client_message=$client_session->unwrap($server_response['message']);
-		}
-	
-		//With the session established handle the actual message to send
-		echo "Sending ... ".$message_to_send." \n";
-		$client_message = $client_session->wrap($message_to_send);
-		$server_response = secure_session_server($client_message,$server_session);
-		if ($server_response['status'] != 0) {
-		    return($server_response);
+    $client_message = '';
+    $server_response = array('status' => 0, 'message' => '');
+    try {
+        if (!$client_session->is_established()) {
+            echo "Connecting ... \n";
+            $client_message = $client_session->connect_request();
         }
-		$server_response['message'] = $client_session->unwrap($server_response['message']);
-	}
-	catch (Exception $e) {
-    	$server_response['status'] =-2; // A Client Error
-    	$server_response['message']=$e->getMessage();
-	}
-	return($server_response);
-}
+
+        $ii = 1;
+        while (!$client_session->is_established()) {
+            echo "Negotiating ... ".$ii++."\n";
+            $server_response=secure_session_server($client_message,$server_session);
+            if ($server_response['status'] != 0) {
+                return($server_response);
+            }
+            $client_message=$client_session->unwrap($server_response['message']);
+        }
 	
+        // With the session established handle the actual message to send
+        echo "Sending ... ".$message_to_send." \n";
+        $client_message = $client_session->wrap($message_to_send);
+        $server_response = secure_session_server($client_message,$server_session);
+        if ($server_response['status'] != 0) {
+            return($server_response);
+        }
+        $server_response['message'] = $client_session->unwrap($server_response['message']);
+    }
+    catch (Exception $e) {
+        $server_response['status'] = -2; // A Client Error
+        $server_response['message'] = $e->getMessage();
+    }
+    return($server_response);
+}
 ```
 
-##### The server side
+#### The server side
 
 A minimal "application" level protocol returns an associative array containing "status" (0 for success, -1 on error) and "message" containing either the negotiation phase data, the application level response, or the exception message on error.
 
 ```php
 function secure_session_server($client_message,$server_session) {
-	$server_response = array('status' => 0, 'message' => '');
-	try {
-		if (!$server_session->is_established()) {
-			$server_response['message'] = $server_session->unwrap($client_message);
-		}
-		else {
-			$client_message = $server_session->unwrap($client_message);
-			$server_response['message'] = $server_session->wrap('Response to: '.$client_message);
-		}
-	}
-	catch (Exception $e) {
-    	$server_response['status'] =-1; // A Server Error
-    	$server_response['message']=$e->getMessage();
-	}
-		
-	return($server_response);
+    $server_response = array('status' => 0, 'message' => '');
+    try {
+        if (!$server_session->is_established()) {
+            $server_response['message'] = $server_session->unwrap($client_message);
+        } else {
+            $client_message = $server_session->unwrap($client_message);
+            $server_response['message'] = $server_session->wrap('Response to: '.$client_message);
+        }
+    }
+    catch (Exception $e) {
+        $server_response['status'] = -1; // A Server Error
+        $server_response['message'] = $e->getMessage();
+    }	
+    return($server_response);
 }
 ```
 

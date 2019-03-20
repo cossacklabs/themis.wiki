@@ -18,13 +18,14 @@ You can learn more about the Themis library in our [general documentation](https
 * [Building encrypted chat service with Themis and mobile websocket example](https://www.cossacklabs.com/building-secure-chat), which outlines stages necessary for building an encrypted chat service around a Ruby websocket server, with clients in iOS and Android. [Github repository](https://github.com/cossacklabs/mobile-websocket-example) with code for the post. It covers Secure Session / Secure Cell usage.
 
 ## Quickstart
+
 ### Building Themis for Java
 
-##### Requirements
+#### Requirements
 
 In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). JDK is also required for building a Java project. More information on getting and installing JDK is [here](https://docs.oracle.com/cd/E19182-01/820-7851/inst_cli_jdk_javahome_t/).
 
-##### Installing Themis and Themis JNI wrapper
+#### Installing Themis and Themis JNI wrapper
 
 Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
 
@@ -73,13 +74,13 @@ make test
 
 All the tests need to be passed with no errors.
 
-##### Using Themis in your Java project
+#### Using Themis in your Java project
 
 Use reference `.java` files from [src/wrappers/themis/java/com/cossacklabs/themis](https://github.com/cossacklabs/themis/tree/master/src/wrappers/themis/java/com/cossacklabs/themis) in your project build system.
 
 ### Building Themis for Android
 
-##### A quick start using Docker
+#### A quick start using Docker
 
 If you have Docker and you just need to build Themis quickly, you can use our prebuilt `android-build` image:
 
@@ -87,13 +88,13 @@ If you have Docker and you just need to build Themis quickly, you can use our pr
 docker run --rm -it -v $(pwd):/projects cossacklabs/android-build bash -c 'git clone https://github.com/cossacklabs/themis.git && cd themis && git submodule update --init && ./gradlew assembleRelease'
 ```
 
-##### Requirements
+#### Requirements
 
 Themis for Android uses Gradle build system. A Gradle wrapper is included into the root directory of the project. Like the rest of the modern Android ecosystem, Themis uses BoringSSL as a cryptographic backend. BoringSSL is included as a submodule in the Themis repository.  
 
 You should install the latest [Android SDK tools/Android Studio](https://developer.android.com/studio/index.html), but you don't need full Android Studio to build Themis, just the command line SDK tools.
 
-##### Compile Themis AAR
+#### Compile Themis AAR
 
 Specify paths to your SDK for Gradle:
 
@@ -108,7 +109,7 @@ $ANDROID_HOME/tools/bin/sdkmanager --update
 $ANDROID_HOME/tools/bin/sdkmanager 'build-tools;27.0.3' 'platforms;android-27' 'ndk-bundle'
 ```
 
-Since BoringSSL is included as a submodule, make sure all the submodules are initialised in your cloned Themis repository:
+Since BoringSSL is included as a submodule, make sure all the submodules are initialized in your cloned Themis repository:
 
 ```bash
 git submodule update --init
@@ -130,7 +131,7 @@ To run Android tests, connect your device(s) and run (make sure ADB is enabled i
 ./gradlew --info connectedAndroidTest
 ```
 
-##### Using Themis in your Android project
+#### Using Themis in your Android project
 
 Import Themis AAR into your application project in Android Studio or reference it in your `gradle.build` file. More about using libraries [here](https://developer.android.com/studio/projects/android-library.html#AddDependency).
 
@@ -142,7 +143,7 @@ Import Themis AAR into your application project in Android Studio or reference i
 
 ## Using Themis 
 
-#### Keypair generation
+### Keypair generation
 
 Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are necessary for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
@@ -150,7 +151,7 @@ Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptograp
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
-##### Keypair generation interface 
+#### Keypair generation interface 
 
 You can easily generate keypairs for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) this way:
 
@@ -160,7 +161,7 @@ PrivateKey privateKey = pair.getPrivateKey();
 PublicKey publicKey = pair.getPublicKey();
 ```
 
-#### Secure Message
+### Secure Message
 
 The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases that don't require frequent sequential message exchange and/or in low-bandwidth contexts. This is secure enough to exchange messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
 
@@ -174,7 +175,7 @@ The mode is selected by using appropriate methods. The sender uses `wrap` and `u
 
 Read more about the Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
 
-##### Sending many messages to the same recipient
+#### Sending many messages to the same recipient
 
 1. Create a Secure Message object with your PrivateKey and recipient's PublicKey:
 
@@ -194,7 +195,7 @@ byte[] encryptedMessage = encryptor.wrap(messageToSend);
 byte[] receivedMessage = encryptor.unwrap(wrappedMessage);
 ```
 
-##### Sending messages to many recipients
+#### Sending messages to many recipients
 
 1. Create Secure Message object with your PrivateKey:
 
@@ -214,7 +215,7 @@ byte[] encryptedMessage = encryptor.wrap(messageToSend, peerPublicKey);
 byte[] receivedMessage = encryptor.unwrap(wrappedMessage, peerPublicKey);
 ```
 
-##### Signing messages
+#### Signing messages
 
 1. Create Secure Message object with your PrivateKey:
 
@@ -228,7 +229,7 @@ SecureMessage signer = new SecureMessage(yourPrivateKey);
 byte[] signedMessage = signer.sign(message);
 ```
 
-##### Verifying the signed messages
+#### Verifying the signed messages
 
 1. Create Secure Message object with your peer's PublicKey:
 
@@ -246,7 +247,7 @@ try {
 }
 ```
 
-#### Secure Cell
+### Secure Cell
 
 The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, i.e. database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
 
@@ -275,7 +276,7 @@ Secure Cell is available in 3 modes:
 
 You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
-##### Initialising Secure Cell
+#### Initializing Secure Cell
 
 Create Secure Cell using `key` as a String or as a Byte Array.
 
@@ -289,9 +290,9 @@ SecureCell cell = new SecureCell("your secret password string");
 > NOTE: When its unspecified, Secure Cell will use `SecureCell.MODE_SEAL` by default. Read more about the Secure Cell modes and which mode to choose [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
 
-##### Secure Cell Seal Mode
+#### Secure Cell Seal Mode
 
-Initialise cell:
+Initialize cell:
 
 ```java
 SecureCell cell = new SecureCell("your secret password string", SecureCell.MODE_SEAL);
@@ -319,9 +320,9 @@ The context should be same as in the protect function call for successful decryp
 byte[] data = cell.unprotect(context, cellData);
 ```
 
-##### Secure Cell Token-protect Mode
+#### Secure Cell Token-protect Mode
 
-Initialise cell:
+Initialize cell:
 
 ```java
 SecureCell cell = new SecureCell("your secret password string", SecureCell.MODE_TOKEN_PROTECT);
@@ -351,9 +352,9 @@ Decrypt:
 byte[] data = cell.unprotect(context, cellData);
 ```
 
-##### Secure Cell Context-Imprint Mode
+#### Secure Cell Context-Imprint Mode
 
-Initialise cell:
+Initialize cell:
 
 ```java
 SecureCell cell = new SecureCell("your secret password string", SecureCell.MODE_CONTEXT_IMPRINT);
@@ -370,7 +371,7 @@ byte[] protectedData = cellData.getProtectedData();
 
 Decrypt:
 
->Note: For successful decryption, the context should be same as in the protect function call.
+> NOTE: For successful decryption, the context should be same as in the protect function call.
 
 ```java
 // context is required
@@ -386,7 +387,7 @@ SecureCellData cellData2 = cell.protect(key2, context2, data2);
 ...
 ```
 
-#### Secure Session
+### Secure Session
 
 Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is tied to a specific session context.
 
@@ -407,13 +408,13 @@ Put simply, Secure Session takes the following form:
 - Clients and servers will exchange messages until a "connection" is established.
 - Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
-##### Secure Session Workflow
+#### Secure Session Workflow
 
 Secure Session has two parties called "client" and "server" for the sake of simplicity, but they could be more precisely called "initiator" and "acceptor" — the only difference between them is in who starts the communication. 
 
 Secure Session relies on the user's passing a number of callback functions to send/receive messages — and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
 
-##### Secure Sockets
+#### Secure Sockets
 
 If your application already uses Java sockets for communication, you can easily add/increase security by replacing them with our `SecureSocket` and `SecureServerSocket`.
 
@@ -457,7 +458,7 @@ ServerSocket serverSocket = new SecureServerSocket(..., serverId, serverPrivateK
 
 3. Enjoy
 
-##### Basic Secure Session
+#### Basic Secure Session
 
 This API is useful when your application has an already established network processing path and this path is doing more than just use sockets. In this case, you would just want to add some function calls that wrap/unwrap the outgoing/incoming data buffers.
 
@@ -523,7 +524,7 @@ byte[] wrappedData = session.wrap(yourData);
 // send wrappedData to your peer
 ```
 
-##### Secure Session with transport callbacks
+#### Secure Session with transport callbacks
 
 This API is useful when you want to clearly decouple security from the network communication in your application:
 
@@ -576,17 +577,17 @@ That's it!
 
 Please see the [tests](tests/themis/wrappers/android/com/cossacklabs/themis/test) files and [Mobile WebSocket Example](https://github.com/cossacklabs/mobile-websocket-example) to get a more complete understanding of how Secure Session works.
 
-#### Secure Comparator
+### Secure Comparator
 
 Secure Comparator is an interactive protocol for two parties, which compares and defines if they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
 
 Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is already integrated into the functions and requires minimal integration efforts from the developer. 
 
-##### The workflow of Secure Comparator
+#### The workflow of Secure Comparator
 
 Secure Comparator has two participating sides. They are called client and server. The only difference between them is in the order of actions (who starts the comparison).
 
-##### Secure Comparator client
+#### Secure Comparator client
 
 ```java
 byte[] compareData = ... // shared secret to compare
@@ -615,7 +616,7 @@ if (client.getResult() == SecureCompare.CompareResult.MATCH) {
 }
 ```
 
-##### Secure Comparator server 
+#### Secure Comparator server 
 
 The server part can be described in any language, but let's pretend that both client and server are using Java:
 

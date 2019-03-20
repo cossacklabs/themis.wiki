@@ -474,20 +474,31 @@ Secure Comparator is transport-agnostic and only requires the user(s) to pass me
 ```javascript
 function SecureComparator(sharedSecret) {
   function beginCompare();
-  function proceedCompare();
+  function proceedCompare(message);
+  function isCompareComplete();
   function isMatch();
 }
 ```
 
 Description:
 
-- `new SecureComparator(sharedSecret)`
+- `new SecureComparator(shared_secret)`<br/>
+  Initializes secure comparison for provided **shared_secret**.<br/>
+  Raises **Error** on failure.
 
-- `beginCompare()`
+- `beginCompare()`<br/>
+  Returns an initial message for the client, send it to the server.<br/>
+  Raises **Error** on failure.
 
-- `proceedCompare(message)`
+- `proceedCompare(message)`<br/>
+  Processes **message** and returns a reply to send to the peer.<br/>
+  Raises **Error** on failure.
 
-- `isMatch()`
+- `isCompareComplete()`<br/>
+  Returns `true` if the comparison is complete.
+
+- `isMatch()`<br/>
+  Returns boolean result of the comparison.
 
 #### Secure Comparator workflow
 
@@ -511,7 +522,7 @@ while (!client.isCompareComplete()) {
 }
 ```
 
-After the loop finishes, the comparison is over and its result can be checked calling `isMatch()`: 
+After the loop finishes the comparison is over and its result can be checked calling `isMatch()`:
 
 ```javascript
 if (client.isMatch()) {
@@ -523,24 +534,20 @@ if (client.isMatch()) {
 
 #### Secure Comparator server 
 
-Server part can be described in any language, let's pretend that both client and server are using Swift.
+Server part can be described in any language, let's pretend that both client and server are using JavaScript.
 
 ```javascript
-var themis = require('jsthemis');
+var server = new themis.SecureComparator(new Buffer("shared secret"))
 
-var server = new themis.SecureComparator(new Buffer("shared secret"));
-var data;
-
+// Receive request, process it, and send back reply (until completion)
 while (!server.isCompareComplete()) {
-    // receive from client
-    data = receiveFromClient();
-
-    // proceed and send again
-    data = server.proceedCompare(data);
+    var data = receiveFromClient()
+    data = server.proceedCompare(data)
+    sendToClient(data)
 }
 ```
 
-After the loop finishes, the comparison is over and its result can be checked calling `status`:
+After the loop finishes the comparison is over and its result can be checked calling `isMatch`:
 
 ```javascript
 if (server.isMatch()) {

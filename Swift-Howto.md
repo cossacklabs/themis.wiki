@@ -1,8 +1,8 @@
-# Using Themis with Swift (iOS/OSX)
+# Using Themis with Swift (iOS/macOS)
 
 ## Introduction
 
-The **objc-themis** wrapper provides access to the features and functions of the Themis cryptographic library:
+The **Swift** wrapper provides access to the features and functions of the Themis cryptographic library:
 
 - **[Key generation](#keypair-generation)**: the creation of public/private key pairs, used in Secure Message and Secure Session.
 - **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
@@ -13,18 +13,15 @@ You can learn more about the Themis library in our [general documentation](https
 
 Now using Themis in Swift is easy!
 
-
 ## Quickstart
 
-### Building Themis
-
-#### Requirements
+### Requirements
 
 In addition to the common set of build tools, Themis currently uses [OpenSSL](https://www.openssl.org) under the hood. It is already included in CocoaPods dependencies so you don't have to worry about that!
 
-#### Installing Themis
+### Installing Themis
 
-Themis for iOS/OSX uses [CocoaPods](https://cocoapods.org/) dependency manager. 
+Themis for iOS/macOS uses [CocoaPods](https://cocoapods.org/) dependency manager. 
 
 Add the following lines to your `.podfile`:
 
@@ -34,7 +31,7 @@ platform :ios
 pod 'themis'
 ```
 
-#### Using Secure Comparator
+### Using Secure Comparator
 
 If you want to use [Secure Comparator](https://github.com/cossacklabs/themis/wiki/Advanced-features#secure-comparator), you should enable it passing compiler flag. It's easy to do by adding the following lines to your Podfile:
 
@@ -49,14 +46,7 @@ post_install do |installer_representation|
 end
 ```
 
-And add this to the Bridging Header file:
-
-```objc
-#define SECURE_COMPARATOR_ENABLED
-#import <objcthemis/scomparator.h>
-```
-
-##### Using BoringSSL
+### Using BoringSSL
 
 By default Themis uses OpenSSL as crypto-engine. If your project uses BoringSSL or GRPC libraries, you might want to switch to BoringSSL crypto-engine for Themis as well (available since `0.10.1`):
 
@@ -72,13 +62,13 @@ pod 'themis/themis-boringssl'
 
 ## Using Themis
 
-#### Bridging Header
+In order to use Themis you need to import it first:
 
-Please add `#import <objcthemis/objcthemis.h>` into your project's Bridging Headers (something that looks like `ProjectName-Bridging-Header.h`). Now you can use Themis from any Swift file! ([How to create a Bridging Header file?](https://developer.apple.com/library/ios/documentation/Swift/Conceptual/BuildingCocoaApps/MixandMatch.html))
+```swift
+import themis
+```
 
-#### Keypair generation
-
-##### Private/public keypair generation
+### Keypair generation
 
 Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
@@ -86,22 +76,21 @@ Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptograp
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
-##### Keypair generation interface
+#### Keypair generation interface
 
-To generate a pair of keys, `objcthemis` has a class `TSKeyGen`. Method `init` has one parameter - the algorithm type (Elliptic Curve (EC) or RSA algorithms).
+To generate a pair of keys, Themis has the `TSKeyGen` class. Its `init` method has one parameter: the algorithm type (Elliptic Curve (EC) or RSA algorithms are supported).
 
 ```swift
-/* .EC or .RSA can be used*/
-guard let keyGeneratorEC: TSKeyGen = TSKeyGen(algorithm: .EC) else {
-    print("Error occurred while initialising object keyGeneratorEC", #function)
+// .EC or .RSA can be used to select the key pair type
+guard let keyGeneratorEC = TSKeyGen(algorithm: .EC) else {
+    print("failed to generated keys")
     return
 }
-let privateKeyEC: Data = keyGeneratorEC.privateKey as Data
-let publicKeyEC: Data = keyGeneratorEC.publicKey as Data
+let privateKeyEC = keyGeneratorEC.privateKey as Data
+let publicKeyEC = keyGeneratorEC.publicKey as Data
 ```
 
-
-#### Secure Message
+### Secure Message
 
 The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases that don't require frequent sequential message exchange and/or in low-bandwidth contexts. This is secure enough to exchange messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
 
@@ -113,112 +102,110 @@ In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly gener
 
 Read more about Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem). 
 
-##### Encryption
+#### Encryption
 
-To encrypt a message, use client private key and server public key, and convert them to `NSData`:
+To encrypt a message use client private key and server public key and convert them to `NSData`:
 
 ```swift
-// base64 encoded keys
-let serverPublicKeyString: String = "VUVDMgAAAC2ELbj5Aue5xjiJWW3P2KNrBX+HkaeJAb+Z4MrK0cWZlAfpBUql"
-let clientPrivateKeyString: String = "UkVDMgAAAC13PCVZAKOczZXUpvkhsC+xvwWnv3CLmlG0Wzy8ZBMnT+2yx/dg"
+// base64-encoded keys
+let serverPublicKeyString = "VUVDMgAAAC2ELbj5Aue5xjiJWW3P2KNrBX+HkaeJAb+Z4MrK0cWZlAfpBUql"
+let clientPrivateKeyString = "UkVDMgAAAC13PCVZAKOczZXUpvkhsC+xvwWnv3CLmlG0Wzy8ZBMnT+2yx/dg"
 
-guard let serverPublicKey: Data = Data(base64Encoded: serverPublicKeyString,
-                                           options: .ignoreUnknownCharacters),
-    let clientPrivateKey: Data = Data(base64Encoded: clientPrivateKeyString,
-                                          options: .ignoreUnknownCharacters) else {
-    print("Error occurred during base64 encoding", #function)
+guard
+    let serverPublicKey = Data(base64Encoded: serverPublicKeyString),
+    let clientPrivateKey = Data(base64Encoded: clientPrivateKeyString)
+else {
+    print("failed to decode base64")
     return
 }
 ```
 
-Initialise encrypter: 
+Initialize encrypter: 
 
 ```swift
-let encrypter: TSMessage = TSMessage.init(inEncryptModeWithPrivateKey: clientPrivateKey,
-                                                  peerPublicKey: serverPublicKey)!
+let encrypter = TSMessage(inEncryptModeWithPrivateKey: clientPrivateKey,
+                          peerPublicKey: serverPublicKey)!
 ```
 
 Encrypt message:
 
 ```swift
-let message: String = "- Knock, knock.\n- Who’s there?\n*very long pause...*\n- Java."
+let message = "- Knock, knock.\n- Who’s there?\n*very long pause...*\n- Java."
 
-var encryptedMessage: Data = Data()
 do {
-    encryptedMessage = try encrypter.wrap(message.data(using: .utf8))
-    print("encryptedMessage = \(encryptedMessage)")
-    
-} catch let error as NSError {
-    print("Error occurred while encrypting \(error)", #function)
+    let encryptedMessage = try encrypter.wrap(message.data(using: .utf8))
+    print("encrypted message: \(encryptedMessage)")
+}
+catch let error as NSError {
+    print("failed to encrypt message: \(error)")
     return
 }
 ```
 
 Result (the encryption result for the same data chunk is different every time and can't be used as a test):
 
-```swift
-$ <20270426 53000000 00010140 0c000000 10000000 1f000000 ad443c21 d6d7df98 a101e48b b3757b04 c5710e04 5720b3c2 fe674f54 73e10ad4 ee722d3e 42244b6d c5099ac4 89dfda90 75fae62a aa733872 c8180d>
+```
+encrypted message: <20270426 53000000 00010140 0c000000 10000000 1f000000 ad443c21 d6d7df98 a101e48b b3757b04 c5710e04 5720b3c2 fe674f54 73e10ad4 ee722d3e 42244b6d c5099ac4 89dfda90 75fae62a aa733872 c8180d>
 ```
 
-##### Decryption
+#### Decryption
 
 Use server private key and client public key for decryption:
 
 ```swift
 // base64 encoded keys
-let serverPrivateKeyString: String = "UkVDMgAAAC1FsVa6AMGljYqtNWQ+7r4RjXTabLZxZ/14EXmi6ec2e1vrCmyR"
-let clientPublicKeyString: String = "VUVDMgAAAC1SsL32Axjosnf2XXUwm/4WxPlZauQ+v+0eOOjpwMN/EO+Huh5d"
+let serverPrivateKeyString = "UkVDMgAAAC1FsVa6AMGljYqtNWQ+7r4RjXTabLZxZ/14EXmi6ec2e1vrCmyR"
+let clientPublicKeyString = "VUVDMgAAAC1SsL32Axjosnf2XXUwm/4WxPlZauQ+v+0eOOjpwMN/EO+Huh5d"
 
-guard let serverPrivateKey: Data = Data(base64Encoded: serverPrivateKeyString,
-                                            options: .ignoreUnknownCharacters),
-    let clientPublicKey: Data = Data(base64Encoded: clientPublicKeyString,
-                                         options: .ignoreUnknownCharacters) else {
-    print("Error occurred during base64 encoding", #function)
+guard
+    let serverPrivateKey = Data(base64Encoded: serverPrivateKeyString),
+    let clientPublicKey = Data(base64Encoded: clientPublicKeyString)
+else {
+    print("failed to decode base64")
     return
 }
 
 ```
 
-Initialise decrypter:
+Initialize decrypter:
 
 ```swift
-let decrypter: TSMessage = TSMessage.init(inEncryptModeWithPrivateKey: serverPrivateKey,
-                                          peerPublicKey: clientPublicKey)!
+let decrypter = TSMessage(inEncryptModeWithPrivateKey: serverPrivateKey,
+                          peerPublicKey: clientPublicKey)!
 ```
 
 Decrypt message:
 
 ```swift
 do {
-    let decryptedMessage: Data = try decrypter.unwrapData(encryptedMessage)
-    let resultString: String = String(data: decryptedMessage, encoding: .utf8)!
-    print("decryptedMessage->\n\(resultString)")
-    
-} catch let error as NSError {
-    print("Error occurred while decrypting \(error)", #function)
+    let decryptedMessage = try decrypter.unwrapData(encryptedMessage)
+    print("decrypted message: \(decryptedMessage)")
+}
+catch let error as NSError {
+    print("failed to decrypt message: \(error)")
     return
 }
 ```
 
 Result:
 
-```swift
-$ - Knock, knock.\n- Who’s there?\n*very long pause...*\n- Java.!
+```
+decrypted message: - Knock, knock.\n- Who’s there?\n*very long pause...*\n- Java.!
 ```
 
-##### Sign / verify 
+#### Sign / Verify 
 
-The only code difference from encrypt/decrypt modes is the initialiser methods.
+The only code difference from encrypt/decrypt mode is the initializer:
 
 ```swift
-let encrypter: TSMessage = TSMessage.init(inSignVerifyModeWithPrivateKey: clientPrivateKey,
-                                          peerPublicKey: serverPublicKey)!
+let signer = TSMessage(inSignVerifyModeWithPrivateKey: clientPrivateKey,
+                       peerPublicKey: serverPublicKey)!
 
-let decrypter: TSMessage = TSMessage.init(inSignVerifyModeWithPrivateKey: serverPrivateKey,
-                                          peerPublicKey: clientPublicKey)!
+let verifier = TSMessage(inSignVerifyModeWithPrivateKey: serverPrivateKey,
+                         peerPublicKey: clientPublicKey)!
 ```
 
-#### Secure Cell 
+### Secure Cell 
 
 The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, such as database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
 
@@ -247,157 +234,147 @@ Secure Cell is available in 3 modes:
 
 You can [learn more](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) about the underlying considerations, limitations, and features.
 
-##### Initialising Secure Cell
+#### Initializing Secure Cell
 
-To initialise Secure Cell object, use master key in Data format:
+In order to initialize Secure Cell object you will need to provide master key as NSData:
 
 ```swift
-let masterKeyString: String = "UkVDMgAAAC13PCVZAKOczZXUpvkhsC+xvwWnv3CLmlG0Wzy8ZBMnT+2yx/dg"
-let masterKeyData: Data = Data(base64Encoded: masterKeyString, options: .ignoreUnknownCharacters)!
+let masterKeyString = "UkVDMgAAAC13PCVZAKOczZXUpvkhsC+xvwWnv3CLmlG0Wzy8ZBMnT+2yx/dg"
+let masterKeyData = Data(base64Encoded: masterKeyString)!
 ```
 
-##### Secure Cell Seal Mode
+#### Secure Cell Seal Mode
 
-Initialise encrypter/decrypter:
+Initialize encrypter/decrypter:
 
 ```swift
-guard let cellSeal: TSCellSeal = TSCellSeal(key: masterKeyData) else {
-    print("Error occurred while initializing object cellSeal", #function)
+guard let cellSeal = TSCellSeal(key: masterKeyData) else {
+    print("failed to initialize seal mode")
     return
 }
 ```
 
-Encrypt:
+Encryption:
 
 ```swift
-let message: String = "All your base are belong to us!"
-let context: String = "For great justice"
+let message = "all your base are belong to us"
+let context = "for the great justice"
 
-var encryptedMessage: Data = Data()
 do {
-    // context is optional parameter and may be ignored
-    encryptedMessage = try cellSeal.wrap(message.data(using: .utf8)!,
-                                         context: context.data(using: .utf8)!)
-    print("decryptedMessagez = \(encryptedMessage)")
-    
-} catch let error as NSError {
-    print("Error occurred while encrypting \(error)", #function)
+    // "context" is an optional parameter and may be omitted
+    let encryptedMessage = try cellSeal.wrap(message.data(using: .utf8)!,
+                                             context: context.data(using: .utf8)!)
+    print("encrypted message: \(encryptedMessage)")
+}
+catch let error as NSError {
+    print("failed to encrypt message: \(error)")
     return
 }
 ```
 
-Decrypt:
+Decryption:
 
 ```swift
-let context: String = "For great justice"
 do {
-    let decryptedMessage: Data = try cellSeal.unwrapData(encryptedMessage,
-                                               context: context.data(using: .utf8)!)
-    let resultString: String = String(data: decryptedMessage, encoding: .utf8)!
-    print("decryptedMessage = \(resultString)")
-    
-} catch let error as NSError {
-    print("Error occurred while decrypting \(error)", #function)
+    let decryptedMessage = try cellSeal.unwrapData(encryptedMessage,
+                                                   context: context.data(using: .utf8)!)
+    print("decrypted message: ", String(data: decryptedMessage, encoding: .utf8)!)  
+}
+catch let error as NSError {
+    print("failed to decrypt message: \(error)")
     return
 }
 ```
 
+#### Secure Cell Token-Protect Mode
 
-##### Secure Cell Token-protect Mode
-
-Initialise encrypter/decrypter
+Initialize encrypter/decrypter:
 
 ```swift
-guard let cellToken: TSCellToken = TSCellToken(key: masterKeyData) else {
-    print("Error occurred while initializing object cellToken", #function)
+guard let cellToken = TSCellToken(key: masterKeyData) else {
+    print("failed to initialize token-protect mode")
     return
 }
 ```
 
-Encrypt:
+Encryption:
 
 ```swift
-let message: String = "Roses are grey. Violets are grey."
-let context: String = "I'm a dog"
+let message = "Roses are grey. Violets are grey."
+let context = "I'm a dog"
 
 var encryptedMessage: TSCellTokenEncryptedData = TSCellTokenEncryptedData()
 do {
-    // context is optional parameter and may be ignored
-    encryptedMessage = try cellToken.wrap(message.data(using: .utf8)!,
-                                          context: context.data(using: .utf8)!)
-    print("encryptedMessage.cipher = \(encryptedMessage.cipherText)")
-    print("encryptedMessage.token = \(encryptedMessage.token)")
-    
-} catch let error as NSError {
-    print("Error occurred while encrypting \(error)", #function)
+    // "context" is an optional parameter and may be omitted
+    let encryptedMessage = try cellToken.wrap(message.data(using: .utf8)!,
+                                              context: context.data(using: .utf8)!)
+    print("encrypted message: \(encryptedMessage.cipherText)")
+    print("authentication token: \(encryptedMessage.token)")
+}
+catch let error as NSError {
+    print("failed to encrypt: \(error)")
     return
 }
 ```
 
-Decrypt:
+Decryption:
 
 ```swift
-let context: String = "I'm a dog"
 do {
-    let decryptedMessage: Data = try cellToken.unwrapData(encryptedMessage,
-                                                          context: context.data(using: .utf8)!)
-    let resultString: String = String(data: decryptedMessage, encoding: .utf8)!
-    print("decryptedMessage = \(resultString)")
-    
-} catch let error as NSError {
-    print("Error occurred while decrypting \(error)", #function)
+    let decryptedMessage = try cellToken.unwrapData(encryptedMessage,
+                                                    context: context.data(using: .utf8)!)
+    print("decrypted message: ", String(data: decryptedMessage, encoding: .utf8)!)  
+}
+catch let error as NSError {
+    print("failed to decrypt message: \(error)")
     return
 }
 ```
 
-##### Secure Cell Context-Imprint Mode
+#### Secure Cell Context-Imprint Mode
 
-Initialise encrypter/decrypter
+Initialize encrypter/decrypter:
 
 ```swift
-guard let contextImprint: TSCellContextImprint = TSCellContextImprint(key: masterKeyData) else {
-    print("Error occurred while initializing object contextImprint", #function)
+guard let contextImprint = TSCellContextImprint(key: masterKeyData) else {
+    print("failed to initialize context-imprint mode")
     return
 }
 ```
 
-Encrypt
+Encryption:
 
 ```swift
-let message: String = "Roses are red. My name is Dave. This poem have no sense"
-let context: String = "Microwave"
+let message = "Roses are red. My name is Dave. This poem have no sense"
+let context = "Microwave"
 
-var encryptedMessage: Data = Data()
 do {
-    // context is a REQUIRED parameter here
-    encryptedMessage = try contextImprint.wrap(message.data(using: .utf8)!,
-                                               context: context.data(using: .utf8)!)
-    print("encryptedMessage = \(encryptedMessage)")
-    
-} catch let error as NSError {
-    print("Error occurred while encrypting \(error)", #function)
+    // "context" is a REQUIRED parameter here
+    let encryptedMessage = try contextImprint.wrap(message.data(using: .utf8)!,
+                                                   context: context.data(using: .utf8)!)
+    print("encrypted message: \(encryptedMessage)")
+}
+catch let error as NSError {
+    print("failed to encrypt message: \(error)")
     return
 }
 ```
 
-Decrypt
+Decryption:
 
 ```swift
-let context: String = "Microwave"
 do {
-    // context is a REQUIRED parameter here
-    let decryptedMessage: Data = try contextImprint.unwrapData(encryptedMessage,
-                                                               context: context.data(using: .utf8)!)
-    let resultString: String = String(data: decryptedMessage, encoding: .utf8)!
-    print("decryptedMessage = \(resultString)")
-    
-} catch let error as NSError {
-    print("Error occurred while decrypting \(error)", #function)
+    let decryptedMessage = try contextImprint.unwrapData(encryptedMessage,
+                                                         context: context.data(using: .utf8)!)
+    print("decrypted message: ", String(data: decryptedMessage, encoding: .utf8)!)
+}
+catch let error as NSError {
+    print("failed to decrypt message: \(error)")
     return
 }
 ```
 
-#### Secure Session
+### Secure Session
 
 Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is bound to a specific session context.
 
@@ -416,180 +393,159 @@ Put simply, Secure Session takes place as follows:
 - Clients and servers will exchange messages until a "connection" is established.
 - Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
-##### Secure Session workflow
+#### Secure Session workflow
 
 Secure Session has two parts that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication. 
 
 Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
 
-##### Generate keys
+#### Initialize Secure Session
 
-Generate client public and private key. Public key should be sent to the server, and private key is used to initialise Session.
-
-```swift
-guard let keyGeneratorEC: TSKeyGen = TSKeyGen(algorithm: .EC) else {
-    print("Error occurred while initializing object keyGeneratorEC", #function)
-    return
-}
-let privateKeyEC: Data = keyGeneratorEC.privateKey as Data
-let publicKeyEC: Data = keyGeneratorEC.publicKey as Data
-
-let privateKeyECString = privateKeyEC.base64EncodedString(options: .lineLength64Characters)
-let publicKeyECString = publicKeyEC.base64EncodedString(options: .lineLength64Characters)
-```
-
-##### Initialise Secure Session
-
-ClientId can be obtained from the server or is generated by the client. You can play with [Themis Interactive Simulator](https://themis.cossacklabs.com/interactive-simulator/setup/) to get the keys and simulate whole client-server communication.  
+Client ID can be obtained from the server or is generated by the client. You can play with [Themis Interactive Simulator](https://themis.cossacklabs.com/interactive-simulator/setup/) to get the keys and simulate whole client-server communication.  
 
 ```swift
-guard let clientIdData: Data = clientId.data(using: String.Encoding.utf8),
-    let clientPrivateKey: Data = Data(base64Encoded: kClientPrivateKey,
-                                          options: .ignoreUnknownCharacters) else {
-    print("Error occurred during base64 encoding", #function)
+guard
+    let clientIdData = clientId.data(using: String.Encoding.utf8),
+    let clientPrivateKey = Data(base64Encoded: kClientPrivateKey)
+else {
+    print("failed to decode base64")
     return
 }
 
-self.transport = Transport()
-self.transport?.setupKeys(kServerId, serverPublicKey: kServerPublicKey)
-self.session = TSSession(userId: clientIdData, privateKey: clientPrivateKey, callbacks: self.transport!)
+var transport = Transport()
+transport.setupKeys(kServerId, serverPublicKey: kServerPublicKey)
+
+let session = TSSession(userId: clientIdData, privateKey: clientPrivateKey, callbacks: transport)
 ```
 
-##### Transport callback
+#### Transport interface
 
-Implement transport callback to return server's public key. Transport layer only returns server public key for requests pointed on serverId.
+Implement transport interface to return server's public key. Transport layer simply returns server public key for requests using server ID.
 
 ```swift
 final class Transport: TSSessionTransportInterface {
-    
+
     fileprivate var serverId: String?
     fileprivate var serverPublicKeyData: Data?
-    
+
     func setupKeys(_ serverId: String, serverPublicKey: String) {
         self.serverId = serverId
         self.serverPublicKeyData = Data(base64Encoded: serverPublicKey,
-                                          options: .ignoreUnknownCharacters)
+                                        options: .ignoreUnknownCharacters)
     }
-    
+
     override func publicKey(for binaryId: Data!) throws -> Data {
         let error: Error = NSError(domain: "com.themisserver.example", code: -1, userInfo: nil)
         let stringFromData = String(data: binaryId, encoding: String.Encoding.utf8)
         if stringFromData == nil {
             throw error
         }
-        
+
         if stringFromData == serverId {
             guard let resultData: Data = serverPublicKeyData else {
                 throw error
             }
             return resultData
         }
-        
+
         return Data()
     }
 }
 ```
 
-##### Connect Secure Session
+#### Connect Secure Session
 
 ```swift
-var connectionMessage: Data
 do {
-    guard let resultOfConnectionRequest = try session?.connectRequest() else {
+    guard let connectionMessage = try session!.connectRequest() else {
         throw NSError(domain: "com.themisserver.example", code: -2, userInfo: nil)
     }
-    
-    connectionMessage = resultOfConnectionRequest
-} catch let error {
-    print("Error occurred while connecting to session \(error)", #function)
+    // send "connectionMessage" to server
+}
+catch let error {
+    print("failed to generate connection request: \(error)")
     return
 }
-
-// send `connectionMessage` to the server
 ```
 
-Client should send `sessionEstablishinData`, get response and check if `isSessionEstablished` before sending payload.
+Client should send `connectionMessage`, get response and check if `isSessionEstablished` before sending payload.
 
 ```swift
-let data: Data = ... // received server response data after sending `connectionMessage`
+let data: Data = ... // received server response data after sending "connectionMessage"
 
 do {
-    guard let decryptedMessage = try self.session?.unwrapData(data) else {
+    guard let decryptedMessage = try session!.unwrapData(data) else {
         throw NSError(domain: "com.themisserver.example", code: -4, userInfo: nil)
     }
-    
-    if let session = self.session, session.isSessionEstablished() == true {
-        print("Session established!")
-        // session is established: send payload
+    if session!.isSessionEstablished() {
+        // session is established: break out of loop
     } else {
-        // session is NOT established yet, send `decryptedMessage` to the server again
+        // session is NOT established yet
+        // send "decryptedMessage" to the server
     }
-} catch let error {
-    ...
+}
+catch let error {
+    print("failed to negotiate: \(error)")
+    return
 }
 ```
 
 After the loop finishes, Secure Session is established and is ready to be used.
 
-##### Send and receive data
+#### Send and receive data
 
 ```swift
-var encryptedMessage: Data
 do {
-    guard let wrappedMessage: Data = try self.session?.wrap(message.data(using: String.Encoding.utf8)) else {
-        print("Error occurred during wrapping message ", #function)
-        return
+    guard let encryptedMessage = try session?.wrap(message.data(using: String.Encoding.utf8)) else {
+        throw NSError(domain: "com.themisserver.example", code: -5, userInfo: nil)
     }
-    encryptedMessage = wrappedMessage
-    
-    // send `encryptedMessage` to the server
+    // send "encryptedMessage" to the server
 } catch let error {
-    print("Error occurred while wrapping message \(error)", #function)
+    print("failed to encrypt: \(error)")
+    return
 }
 
-...
+// ...
 
 do {
-    guard let decryptedMessage: Data = try self.session?.unwrapData(data),
-            let resultString: String = String(data: decryptedMessage, encoding: String.Encoding.utf8) else {
-                
-        // handle error
+    guard let decryptedMessage = try session!.unwrapData(data) else {
+        throw NSError(domain: "com.themisserver.example", code: -6, userInfo: nil)
     }
-    // resultString contains server response 
-    
-} catch let error {
-    print("Error occurred while decrypting message \(error)", #function)
+    // "decryptedMessage" contains server response
+}
+catch let error {
+    print("failed to decrypt: \(error)")
+    return
 }
 ```
 
 This is it. See the full example available in [docs/examples/Themis-server/swift](https://github.com/cossacklabs/themis/tree/master/docs/examples/Themis-server/swift)
 
-#### Secure Comparator
+### Secure Comparator
 
 Secure Comparator is an interactive protocol for two parties that compares whether they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
 
 Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is ingrained into the functions and requires minimal integration efforts from the developer. 
 
-##### Secure Comparator workflow
+#### Secure Comparator workflow
 
 Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
 
 First of all, make sure, that you have enabled Secure Comparator, check [steps described above](#using-secure-comparator).
 
-##### Secure Comparator client
+#### Secure Comparator client
 
 ```swift
 let sharedMessage = "shared secret"
-let client: TSComparator = TSComparator.init(messageToCompare: sharedMessage.data(using: .utf8)!)!
+
+let client = TSComparator(messageToCompare: sharedMessage.data(using: .utf8)!)!
 
 var data = try? client.beginCompare()
 
-while (client.status() == TSComparatorStateType.comparatorNotReady ) {
-    // send data on server and receive response
+while (client.status() == TSComparatorStateType.comparatorNotReady) {
+    // send data to the server, receive response, and process it
     self.sendDataOnServer(data)
     data = self.receiveServerResponse()
-    
-    // proceed and send again
     data = try? client.proceedCompare(data)
 }
 ```
@@ -606,22 +562,21 @@ if (client.status() == TSComparatorStateType.comparatorMatch) {
 }
 ```
 
-##### Secure Comparator server 
+#### Secure Comparator server 
 
 Server part can be described in any language, let's pretend that both client and server are using Swift.
 
 ```swift
 let sharedMessage = "shared secret"
-let server: TSComparator = TSComparator.init(messageToCompare: sharedMessage.data(using: .utf8)!)!
+let server = TSComparator(messageToCompare: sharedMessage.data(using: .utf8)!)!
 
 var data: Data
 
 while (server.status() == TSComparatorStateType.comparatorNotReady) {
-	// receive from client
-    data = self.receiveFromClient
-
-    // proceed and send again
+    // receive from client, process, and send reply
+    data = self.receiveFromClient()
     data = try? server.proceedCompare(data)
+    self.sendToClient(data)
 }
 ```
 

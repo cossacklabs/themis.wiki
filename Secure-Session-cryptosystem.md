@@ -133,12 +133,12 @@ In this mode, the Secure Session object manages communication channel on its own
 
 ```c
 ssize_t secure_session_send(secure_session_t* session_ctx,
-                            const void* message,
-                            size_t message_length);
+                            const void*       message,
+                            size_t            message_length);
 
 ssize_t secure_session_receive(secure_session_t* session_ctx,
-                               void* message,
-                               size_t message_length);
+                               void*             message,
+                               size_t            message_length);
 ```
 
 #### Wrap/Unwrap

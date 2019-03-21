@@ -83,7 +83,7 @@ To generate a pair of keys, Themis has the `TSKeyGen` class. Its `init` method h
 ```swift
 // .EC or .RSA can be used to select the key pair type
 guard let keyGeneratorEC = TSKeyGen(algorithm: .EC) else {
-    print("failed to generated keys")
+    print("failed to generate keys")
     return
 }
 let privateKeyEC = keyGeneratorEC.privateKey as Data

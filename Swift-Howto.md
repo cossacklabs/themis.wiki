@@ -31,21 +31,6 @@ platform :ios
 pod 'themis'
 ```
 
-### Using Secure Comparator
-
-If you want to use [Secure Comparator](https://github.com/cossacklabs/themis/wiki/Advanced-features#secure-comparator), you should enable it passing compiler flag. It's easy to do by adding the following lines to your Podfile:
-
-```ruby
-post_install do |installer_representation|
-    installer_representation.pods_project.targets.each do |target|
-        target.build_configurations.each do |config|
-            config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)']
-            config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] << 'SECURE_COMPARATOR_ENABLED'
-        end
-    end
-end
-```
-
 ### Using BoringSSL
 
 By default Themis uses OpenSSL as crypto-engine. If your project uses BoringSSL or GRPC libraries, you might want to switch to BoringSSL crypto-engine for Themis as well (available since `0.10.1`):
@@ -530,8 +515,6 @@ Secure Comparator is transport-agnostic and only requires the user(s) to pass me
 #### Secure Comparator workflow
 
 Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
-
-First of all, make sure, that you have enabled Secure Comparator, check [steps described above](#using-secure-comparator).
 
 #### Secure Comparator client
 

@@ -38,10 +38,13 @@ To make a choice that's better suited to your needs, please see the following ta
 
 | Features | Seal | Token Protect |  Context Imprint |
 | --------- |---------| -----| -----|
-| Preserve text length | - | +<br/>(separate buffer required for auth tag) | + |
-| User context is required | - | - |  + |
-| Enforce integrity<br/>(calculate and verify auth tag) | + | + | - |
-| Separate cypher data and auth tag | - | + | - |
+| Preserve text length | ❌ | ✅ <sup>*caveat</sup> | ✅ |
+| User context is required | ❌ | ❌ |  ✅ |
+| Enforce integrity<br/>(calculate and verify auth tag) | ✅ | ✅ | ❌ |
+| Separate cypher data and auth tag | ❌ | ✅ | ❌ |
+
+> <sup>*</sup> Token protect mode requires an additional buffer for auth tag,
+> but the message length is preserved when encrypted.
 
 # Implementation details
 

@@ -36,11 +36,11 @@ for applications written in Rust:
 You can learn more about the Themis library
 in our [general documentation][wiki].
 
-[keygen]: https://docs.rs/themis/0.0.3/themis/keygen/index.html
-[secure_message]: https://docs.rs/themis/0.0.3/themis/secure_message/index.html
-[secure_cell]: https://docs.rs/themis/0.0.3/themis/secure_cell/index.html
-[secure_session]: https://docs.rs/themis/0.0.3/themis/secure_session/index.html
-[secure_comparator]: https://docs.rs/themis/0.0.3/themis/secure_comparator/index.html
+[keygen]: https://docs.rs/themis/latest/themis/keygen/index.html
+[secure_message]: https://docs.rs/themis/latest/themis/secure_message/index.html
+[secure_cell]: https://docs.rs/themis/latest/themis/secure_cell/index.html
+[secure_session]: https://docs.rs/themis/latest/themis/secure_session/index.html
+[secure_comparator]: https://docs.rs/themis/latest/themis/secure_comparator/index.html
 [wiki]: https://github.com/cossacklabs/themis/wiki
 
 ## Quickstart
@@ -94,13 +94,6 @@ The regular package is sufficient for running applications which use Themis,
 but it does not include C headers, static libraries, and other components
 required for building software with Themis.
 
-> ⚠️ **Building from source**
->
-> Note that currently rust-themis **requires**
-> the latest development version of core Themis.
-> The 0.11 release will include the necessary features,
-> but now you have to build Themis from GitHub source.
-
 If Themis is not packaged for your system then you can build it from source.
 You should generally prefer [the latest stable release][stable].
 Alternatively, you can clone the source code from GitHub
@@ -148,7 +141,7 @@ All tests should pass without any errors.
 
 Themis is available on [crates.io](https://crates.io/crates/themis)
 so you don't need to do anything fancy to add it to your application.
-In order to use the latest development release
+In order to use the latest stable release
 add this line to your dependency list in Cargo.toml:
 
 ```toml
@@ -280,4 +273,4 @@ of the `themis` crate
 to learn what features are provided by Themis
 and how to use them in your code.
 
-[themis-docs]: https://docs.rs/themis/0.0.3/themis/index.html
+[themis-docs]: https://docs.rs/themis/latest/themis/index.html

@@ -64,31 +64,36 @@ For example, you may look at the Python [client](https://github.com/cossacklabs/
 
 Secure Comparator interface is described in [src/themis/secure_comparator.h](https://github.com/cossacklabs/themis/blob/master/src/themis/secure_comparator.h). Implementation doesn't cover the network layer, so it is your responsibility to send and receive the messages from one side to another.
 
-To create Secure Comparator object, use `secure_comparator_create` function, then enter `secret_data` you want to compare using the `secure_comparator_append_secret`:
+Secure Comparator objects are created with the `secure_comparator_create` function and destroyed with the `secure_comparator_destroy` function. After you have a comparator, enter the data you want to compare using the `secure_comparator_append_secret` function.
 
 ```c
 secure_comparator_t* secure_comparator_create(void);
-themis_status_t secure_comparator_append_secret(secure_comparator_t *comp_ctx,
-                                                const void *secret_data,
-                                                size_t secret_data_length);
+themis_status_t secure_comparator_destroy(secure_comparator_t* comp_ctx);
+
+themis_status_t secure_comparator_append_secret(
+        secure_comparator_t*  comp_ctx,
+        const void*           secret_data,
+        size_t                secret_data_length);
 ```
 
 The first step of comparison is made by the initiator. You need to send `compare_data` to the responder.
 
 ```c
-themis_status_t secure_comparator_begin_compare(secure_comparator_t *comp_ctx,
-                                                void *compare_data,
-                                                size_t *compare_data_length);
+themis_status_t secure_comparator_begin_compare(
+        secure_comparator_t*  comp_ctx,
+        void*                 compare_data,
+        size_t*               compare_data_length);
 ```
 
 Then responder and the initiator are proceeding with message calculations. The results of each step should be sent to the other party.
 
 ```c
-themis_status_t secure_comparator_proceed_compare(secure_comparator_t *comp_ctx,
-                                                  const void *peer_compare_data,
-                                                  size_t peer_compare_data_length,
-                                                  void *compare_data,
-                                                  size_t *compare_data_length);
+themis_status_t secure_comparator_proceed_compare(
+        secure_comparator_t*  comp_ctx,
+        const void*           peer_compare_data,
+        size_t                peer_compare_data_length,
+        void*                 compare_data,
+        size_t*               compare_data_length);
 ```
 
 The result of the comparison can be checked calling `secure_comparator_get_result` function, and returns "success" if the secrets match.

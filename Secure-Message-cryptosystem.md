@@ -42,41 +42,45 @@ The Secure Message interface is described in [src/themis/secure_message.h](https
 If you need **sign/verify** mode of Secure Message then use the following API. Note that it uses either private key for signing messages, or public key for verifying signatures.
 
 ```c
-themis_status_t themis_secure_message_sign(const uint8_t* private_key,
-                                           size_t private_key_length,
-                                           const uint8_t* message,
-                                           size_t message_length,
-                                           uint8_t* signed_message,
-                                           size_t* signed_message_length);
+themis_status_t themis_secure_message_sign(
+        const uint8_t*  private_key,
+        size_t          private_key_length,
+        const uint8_t*  message,
+        size_t          message_length,
+        uint8_t*        signed_message,
+        size_t*         signed_message_length);
 
-themis_status_t themis_secure_message_verify(const uint8_t* public_key,
-                                             size_t public_key_length,
-                                             const uint8_t* signed_message,
-                                             size_t signed_message_length,
-                                             uint8_t* message,
-                                             size_t* message_length);
+themis_status_t themis_secure_message_verify(
+        const uint8_t*  public_key,
+        size_t          public_key_length,
+        const uint8_t*  signed_message,
+        size_t          signed_message_length,
+        uint8_t*        message,
+        size_t*         message_length);
 ```
 
 For **encrypt/decrypt** mode of Secure Message use the following API instead. It requires both private and public keys to be available for both parties.
 
 ```c
-themis_status_t themis_secure_message_encrypt(const uint8_t* private_key,
-                                              size_t private_key_length,
-                                              const uint8_t* public_key,
-                                              size_t public_key_length,
-                                              const uint8_t* message,
-                                              size_t message_length,
-                                              uint8_t* encrypted_message,
-                                              size_t* encrypted_message_length);
+themis_status_t themis_secure_message_encrypt(
+        const uint8_t*  private_key,
+        size_t          private_key_length,
+        const uint8_t*  public_key,
+        size_t          public_key_length,
+        const uint8_t*  message,
+        size_t          message_length,
+        uint8_t*        encrypted_message,
+        size_t*         encrypted_message_length);
 
-themis_status_t themis_secure_message_decrypt(const uint8_t* private_key,
-                                              size_t private_key_length,
-                                              const uint8_t* public_key,
-                                              size_t public_key_length,
-                                              const uint8_t* encrypted_message,
-                                              size_t encrypted_message_length,
-                                              uint8_t* message,
-                                              size_t* message_length);
+themis_status_t themis_secure_message_decrypt(
+        const uint8_t*  private_key,
+        size_t          private_key_length,
+        const uint8_t*  public_key,
+        size_t          public_key_length,
+        const uint8_t*  encrypted_message,
+        size_t          encrypted_message_length,
+        uint8_t*        message,
+        size_t*         message_length);
 ```
 
 > NOTE: The current implementations of `verify` and `decrypt` do not signal about extra data at the end of the wrapped message. Extra data is silently ignored and only correctly signed or encrypted data is returned.

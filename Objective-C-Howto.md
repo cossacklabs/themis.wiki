@@ -31,7 +31,7 @@ platform :ios
 pod 'themis'
 ```
 
-#### Using Secure Comparator
+### Using Secure Comparator
 
 If you want to use [Secure Comparator](https://github.com/cossacklabs/themis/wiki/Advanced-features#secure-comparator), you should enable it passing compiler flag. It's easy to do by adding the following lines to your Podfile:
 
@@ -53,9 +53,9 @@ end
 #import <objcthemis/scomparator.h>
 ```
 
-##### Using BoringSSL
+### Using BoringSSL
 
-By default Themis uses OpenSSL as crypto-engine. If your project uses BoringSSL or GRPC libraries, you might want to switch to BoringSSL crypto-engine for Themis as well (available since `0.10.1`):
+By default Themis uses OpenSSL as crypto-engine. If your project uses BoringSSL or gRPC libraries, you might want to switch to BoringSSL crypto-engine for Themis as well (available since `0.10.1`):
 
 ```ruby
 pod 'themis/themis-boringssl'
@@ -69,12 +69,15 @@ pod 'themis/themis-boringssl'
 
 * [Secure client-server communication example](https://www.cossacklabs.com/02-usability-testing.html), which goes a bit into how to use Secure Message for iOS and Python. Go directly into [corresponding GitHub repository](https://github.com/cossacklabs/themis-ux-testing) to play with the code. 
 
-
 ## Using Themis
 
-#### Keypair generation
+In order to use Themis you need to import it first:
 
-##### Private/public keypair generation
+```objc
+#import <objcthemis/objcthemis.h>
+```
+
+### Keypair generation
 
 Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
@@ -82,25 +85,24 @@ Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptograp
 
 > NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
-##### Keypair generation interface
+#### Keypair generation interface
 
-To generate a pair of keys, `objcthemis` has a class `TSKeyGen`. Method `init` has one parameter - the algorithm type (Elliptic Curve (EC) or RSA algorithms).
+To generate a pair of keys, Themis has a class `TSKeyGen`. Its `init` method has one parameter: the algorithm type (Elliptic Curve (EC) or RSA algorithms are supported).
 
 ```objc
-#import <objcthemis/objcthemis.h>
-
 /*TSKeyGenAsymmetricAlgorithmEC or TSKeyGenAsymmetricAlgorithmRSA can be used*/
-TSKeyGen * keygenEC = [[TSKeyGen alloc] initWithAlgorithm:TSKeyGenAsymmetricAlgorithmEC];
+TSKeyGen *keygenEC = [[TSKeyGen alloc] initWithAlgorithm:TSKeyGenAsymmetricAlgorithmEC];
 
 if (!keygenEC) {
-    NSLog(@"%s Error occurred while initialising object keygenEC", sel_getName(_cmd));
+    NSLog(@"failed to generate keys");
     return;
 }
-NSData * privateKey = keygenEC.privateKey;
-NSData * publicKey = keygenEC.publicKey;
+
+NSData *privateKey = keygenEC.privateKey;
+NSData *publicKey = keygenEC.publicKey;
 ```
 
-#### Secure Message
+### Secure Message
 
 The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases that don't require frequent sequential message exchange and/or in low-bandwidth contexts. This is secure enough to exchange messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
 
@@ -112,111 +114,110 @@ In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly gener
 
 Read more about Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem). 
 
-##### Encryption
+#### Encryption
 
 To encrypt a message, use client private key and server public key, and convert them to `NSData`:
 
 ```objc
 // base64 encoded keys
-NSString * serverPublicKeyString = @"VUVDMgAAAC2ELbj5Aue5xjiJWW3P2KNrBX+HkaeJAb+Z4MrK0cWZlAfpBUql";
-NSString * clientPrivateKeyString = @"UkVDMgAAAC13PCVZAKOczZXUpvkhsC+xvwWnv3CLmlG0Wzy8ZBMnT+2yx/dg";
+NSString *serverPublicKeyString = @"VUVDMgAAAC2ELbj5Aue5xjiJWW3P2KNrBX+HkaeJAb+Z4MrK0cWZlAfpBUql";
+NSString *clientPrivateKeyString = @"UkVDMgAAAC13PCVZAKOczZXUpvkhsC+xvwWnv3CLmlG0Wzy8ZBMnT+2yx/dg";
 
-
-NSData * serverPublicKey = [[NSData alloc] initWithBase64EncodedString:serverPublicKeyString 
-                                                               options:NSDataBase64DecodingIgnoreUnknownCharacters];
-NSData * clientPrivateKey = [[NSData alloc] initWithBase64EncodedString:clientPrivateKeyString 
-                                                                options:NSDataBase64DecodingIgnoreUnknownCharacters];    
+NSData *serverPublicKey =
+    [[NSData alloc] initWithBase64EncodedString:serverPublicKeyString 
+                                        options:NSDataBase64DecodingIgnoreUnknownCharacters];
+NSData *clientPrivateKey =
+    [[NSData alloc] initWithBase64EncodedString:clientPrivateKeyString 
+                                        options:NSDataBase64DecodingIgnoreUnknownCharacters];
 ```
 
-Initialise encrypter: 
+Initialize encrypter:
 
 ```objc
-#import <objcthemis/objcthemis.h>
-
-TSMessage * encrypter = [[TSMessage alloc] initInEncryptModeWithPrivateKey:clientPrivateKey 
-                                                             peerPublicKey:serverPublicKey];
+TSMessage *encrypter = [[TSMessage alloc] initInEncryptModeWithPrivateKey:clientPrivateKey 
+                                                            peerPublicKey:serverPublicKey];
 ```
 
 Encrypt message:
 
 ```objc
-NSString * message = @"All your base are belong to us!";
+NSString *message = @"All your base are belong to us!";
 
-NSError * themisError;
-NSData * encryptedMessage = [encrypter wrapData:[message dataUsingEncoding:NSUTF8StringEncoding]
-                                          error:&themisError];
+NSError *themisError;
+NSData *encryptedMessage = [encrypter wrapData:[message dataUsingEncoding:NSUTF8StringEncoding]
+                                         error:&themisError];
 if (themisError) {
-    NSLog(@"%s Error occurred while encrypting %@", sel_getName(_cmd), themisError);
+    NSLog(@"failed to encrypt: %@", themisError);
     return;
 }
-NSLog(@"%@", encryptedMessage);
+NSLog(@"encrypted message: %@", encryptedMessage);
 ```
 
 Result (the encryption result on the same data chunk is different every time and can't be used as a test):
 
-```console
-$ <20270426 53000000 00010140 0c000000 10000000 1f000000 ad443c21 d6d7df98 a101e48b b3757b04 c5710e04 5720b3c2 fe674f54 73e10ad4 ee722d3e 42244b6d c5099ac4 89dfda90 75fae62a aa733872 c8180d>
+```
+encrypted message: <20270426 53000000 00010140 0c000000 10000000 1f000000 ad443c21 d6d7df98 a101e48b b3757b04 c5710e04 5720b3c2 fe674f54 73e10ad4 ee722d3e 42244b6d c5099ac4 89dfda90 75fae62a aa733872 c8180d>
 ```
 
-##### Decryption
+#### Decryption
 
 Use server private key and client public key for decryption:
 
 ```objc
 // base64 encoded keys
-NSString * serverPrivateKeyString = @"UkVDMgAAAC1FsVa6AMGljYqtNWQ+7r4RjXTabLZxZ/14EXmi6ec2e1vrCmyR";
-NSString * clientPublicKeyString = @"VUVDMgAAAC1SsL32Axjosnf2XXUwm/4WxPlZauQ+v+0eOOjpwMN/EO+Huh5d";
+NSString *serverPrivateKeyString = @"UkVDMgAAAC1FsVa6AMGljYqtNWQ+7r4RjXTabLZxZ/14EXmi6ec2e1vrCmyR";
+NSString *clientPublicKeyString = @"VUVDMgAAAC1SsL32Axjosnf2XXUwm/4WxPlZauQ+v+0eOOjpwMN/EO+Huh5d";
 
-NSData * serverPrivateKey = [[NSData alloc] initWithBase64EncodedString:serverPrivateKeyString
-                                                                options:NSDataBase64DecodingIgnoreUnknownCharacters];
-NSData * clientPublicKey = [[NSData alloc] initWithBase64EncodedString:clientPublicKeyString
-                                                               options:NSDataBase64DecodingIgnoreUnknownCharacters];
+NSData *serverPrivateKey =
+    [[NSData alloc] initWithBase64EncodedString:serverPrivateKeyString
+                                        options:NSDataBase64DecodingIgnoreUnknownCharacters];
+NSData *clientPublicKey =
+    [[NSData alloc] initWithBase64EncodedString:clientPublicKeyString
+                                        options:NSDataBase64DecodingIgnoreUnknownCharacters];
 ```
 
-Initialise decrypter:
+Initialize decrypter:
 
 ```objc
-#import <objcthemis/objcthemis.h>
-
-TSMessage * decrypter = [[TSMessage alloc] initInEncryptModeWithPrivateKey:serverPrivateKey
-                                                             peerPublicKey:clientPublicKey];
+TSMessage *decrypter = [[TSMessage alloc] initInEncryptModeWithPrivateKey:serverPrivateKey
+                                                            peerPublicKey:clientPublicKey];
 ```
 
 Decrypt message:
 
 ```objc
-NSData * decryptedMessage = [decrypter unwrapData:encryptedMessage error:&themisError];
+NSError *themisError;
+NSData *decryptedMessage = [decrypter unwrapData:encryptedMessage
+                                           error:&themisError];
 if (themisError) {
-    NSLog(@"%s Error occurred while decrypting %@", sel_getName(_cmd), themisError);
+    NSLog(@"failed to decrypt: %@", themisError);
     return;
 }
 
-NSString * resultString = [[NSString alloc] initWithData:decryptedMessage encoding:NSUTF8StringEncoding];
-NSLog(@"%@", resultString);
+NSString *resultString = [[NSString alloc] initWithData:decryptedMessage
+                                               encoding:NSUTF8StringEncoding];
+NSLog(@"decrypted message: %@", resultString);
 ```
 
 Result:
 
-```console
-$ All your base are belong to us!
+```
+decrypted message: All your base are belong to us!
 ```
 
-##### Sign / verify 
+#### Sign / Verify 
 
-The only code difference from encrypt/decrypt mode is the initialiser methods.
+The only code difference from encrypt/decrypt mode is the initializer methods:
 
 ```objc
-#import <objcthemis/objcthemis.h>
+TSMessage *signer = [[TSMessage alloc] initInSignVerifyModeWithPrivateKey:clientPrivateKey
+                                                            peerPublicKey:serverPublicKey];
 
-TSMessage * encrypter = [[TSMessage alloc] initInSignVerifyModeWithPrivateKey:clientPrivateKey
-                                                                peerPublicKey:serverPublicKey];
-
-TSMessage * decrypter = [[TSMessage alloc] initInSignVerifyModeWithPrivateKey:serverPrivateKey
-                                                                peerPublicKey:clientPublicKey];
-
+TSMessage *verifier = [[TSMessage alloc] initInSignVerifyModeWithPrivateKey:serverPrivateKey
+                                                              peerPublicKey:clientPublicKey];
 ```
 
-#### Secure Cell 
+### Secure Cell 
 
 The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, such as database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
 
@@ -245,158 +246,151 @@ Secure Cell is available in 3 modes:
 
 You can [learn more](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) about the underlying considerations, limitations, and features.
 
-##### Initialising Secure Cell
+#### Initializing Secure Cell
 
-To initialise a Secure Cell object, use the master key in NSData format:
+In order to initialize Secure Cell object you will need to provide master key as NSData:
 
 ```objc
-NSString * masterKeyString = @"UkVDMgAAAC13PCVZAKOczZXUpvkhsC+xvwWnv3CLmlG0Wzy8ZBMnT+2yx/dg";
-NSData * masterKeyData = [[NSData alloc] initWithBase64EncodedString:masterKeyString
-                                                             options:NSDataBase64DecodingIgnoreUnknownCharacters];
+NSString *masterKeyString = @"UkVDMgAAAC13PCVZAKOczZXUpvkhsC+xvwWnv3CLmlG0Wzy8ZBMnT+2yx/dg";
+NSData *masterKeyData =
+    [[NSData alloc] initWithBase64EncodedString:masterKeyString
+                                        options:NSDataBase64DecodingIgnoreUnknownCharacters];
 ```
 
-##### Secure Cell Seal Mode
+#### Secure Cell Seal Mode
 
 Initialise encrypter/decrypter:
 
 ```objc
-#import <objcthemis/objcthemis.h>
-
-TSCellSeal * cellSeal = [[TSCellSeal alloc] initWithKey:masterKeyData];
+TSCellSeal *cellSeal = [[TSCellSeal alloc] initWithKey:masterKeyData];
 ```
 
 Encrypt:
 
 ```objc
-NSString * message = @"All your base are belong to us!";
-NSString * context = @"For great justice";
-NSError * themisError;
+NSString *message = @"All your base are belong to us!";
+NSString *context = @"For great justice";
 
-// context is an optional parameter and may be ignored
-NSData * encryptedMessage = [cellSeal wrapData:[message dataUsingEncoding:NSUTF8StringEncoding]
-                                       context:[context dataUsingEncoding:NSUTF8StringEncoding]
-                                         error:&themisError];
-
+// "context" is an optional parameter and may be omitted
+NSError *themisError;
+NSData *encryptedMessage = [cellSeal wrapData:[message dataUsingEncoding:NSUTF8StringEncoding]
+                                      context:[context dataUsingEncoding:NSUTF8StringEncoding]
+                                        error:&themisError];
 if (themisError) {
-    NSLog(@"%s Error occurred while enrypting %@", sel_getName(_cmd), themisError);
+    NSLog(@"failed to encrypt: %@", themisError);
     return;
 }
-NSLog(@"encryptedMessage = %@", encryptedMessage);
+NSLog(@"encrypted message: %@", encryptedMessage);
 ```
 
 Decrypt:
 
 ```objc
-NSString * context = @"For great justice";
-NSError * themisError;
+NSError *themisError;
+NSData *decryptedMessage = [cellSeal unwrapData:encryptedMessage
+                                        context:[context dataUsingEncoding:NSUTF8StringEncoding]
+                                          error:&themisError];
+if (themisError) {
+    NSLog(@"failed to decrypt: %@", themisError);
+    return;
+}
 
-NSData * decryptedMessage = [cellSeal unwrapData:encryptedMessage
-                                         context:[context dataUsingEncoding:NSUTF8StringEncoding]
+NSString *resultString = [[NSString alloc] initWithData:decryptedMessage
+                                               encoding:NSUTF8StringEncoding];
+NSLog(@"decrypted message: %@", resultString);
+```
+
+#### Secure Cell Token-Protect Mode
+
+Initialize encrypter/decrypter:
+
+```objc
+TSCellToken *cellToken = [[TSCellToken alloc] initWithKey:masterKeyData];
+```
+
+Encryption:
+
+```objc
+NSString *message = @"Roses are grey. Violets are grey.";
+NSString *context = @"I'm a dog";
+
+// "context" is an optional parameter and may be omitted
+NSError *themisError;
+TSCellTokenEncryptedData *encryptedMessage =
+    [cellToken wrapData:[message dataUsingEncoding:NSUTF8StringEncoding]
+                context:[context dataUsingEncoding:NSUTF8StringEncoding]
+                  error:&themisError];
+
+if (themisError) {
+    NSLog(@"failed to encrypt: %@", themisError);
+    return;
+}
+NSLog(@"encrypted message: %@", encryptedMessage.cipherText);
+NSLog(@"authentication token: %@", encryptedMessage.token);
+```
+
+Decryption:
+
+```objc
+NSError *themisError;
+NSData *decryptedMessage = [cellToken unwrapData:encryptedMessage
+                                         context:[context dataUsingEncoding:NSUTF8StringEncoding] 
                                            error:&themisError];
 if (themisError) {
-    NSLog(@"%s Error occurred while decrypting %@", sel_getName(_cmd), themisError);
+    NSLog(@"failed to decrypt: %@", themisError);
     return;
 }
-NSString * resultString = [[NSString alloc] initWithData:decryptedMessage
-                                                encoding:NSUTF8StringEncoding];
-NSLog(@"%s resultString = %@", sel_getName(_cmd), resultString);
+
+NSString *resultString = [[NSString alloc] initWithData:decryptedMessage
+                                               encoding:NSUTF8StringEncoding];
+NSLog(@"decrypted message: %@", resultString);
 ```
 
+#### Secure Cell Context-Imprint Mode
 
-##### Secure Cell Token-protect Mode
-
-Initialise encrypter/decrypter
+Initialize encrypter/decrypter:
 
 ```objc
-#import <objcthemis/objcthemis.h>
-
-TSCellToken * cellToken = [[TSCellToken alloc] initWithKey:masterKeyData];
+TSCellContextImprint *contextImprint = [[TSCellContextImprint alloc] initWithKey:masterKeyData];
 ```
 
-Encrypt:
+Encryption:
 
 ```objc
-NSString * message = @"Roses are grey. Violets are grey.";
-NSString * context = @"I'm a dog";
-NSError * themisError;
+NSString *message = @"Roses are red. My name is Dave. This poem have no sense";
+NSString *context = @"Microwave";
 
-// context is an optional parameter and may be ignored
-TSCellTokenEncryptedData * encryptedMessage = [cellToken wrapData:[message dataUsingEncoding:NSUTF8StringEncoding]
-                                                          context:[context dataUsingEncoding:NSUTF8StringEncoding]
-                                                            error:&themisError];
+// "context" is a REQUIRED parameter for context-imprint mode
+NSError *themisError;
+NSData *encryptedMessage = [contextImprint wrapData:[message dataUsingEncoding:NSUTF8StringEncoding]
+                                            context:[context dataUsingEncoding:NSUTF8StringEncoding]
+                                              error:&themisError];
 if (themisError) {
-    NSLog(@"%s Error occurred while enrypting %@", sel_getName(_cmd), themisError);
+    NSLog(@"failed to encrypt: %@", themisError);
     return;
 }
-NSLog(@"%s\ncipher = %@:\ntoken = %@", sel_getName(_cmd), encryptedMessage.cipherText,encryptedMessage.token);
+
+NSLog(@"encrypted message: %@", encryptedMessage);
 ```
 
-Decrypt:
+Decryption:
 
 ```objc
-NSString * context = @"I'm a dog";
-NSError * themisError;
-
-NSData * decryptedMessage = [cellToken unwrapData:encryptedMessage
-                                          context:[context dataUsingEncoding:NSUTF8StringEncoding] 
-                                            error:&themisError];
+NSError *themisError;
+NSData *decryptedMessage = [contextImprint unwrapData:encryptedMessage
+                                              context:[context dataUsingEncoding:NSUTF8StringEncoding]
+                                                error:&themisError];
 if (themisError) {
-    NSLog(@"%s Error occurred while decrypting %@", sel_getName(_cmd), themisError);
+    NSLog(@"failed to decrypt: %@", themisError);
     return;
 }
-NSString * resultString = [[NSString alloc] initWithData:decryptedMessage
-                                                encoding:NSUTF8StringEncoding];
-NSLog(@"%s resultString = %@", sel_getName(_cmd), resultString);
+
+NSString *resultString = [[NSString alloc] initWithData:decryptedMessage
+                                               encoding:NSUTF8StringEncoding];
+NSLog(@"decrypted message: %@", resultString);
 ```
 
-##### Secure Cell Context-Imprint Mode
-
-Initialise encrypter/decrypter
-
-```objc
-#import <objcthemis/objcthemis.h>
-
-TSCellContextImprint * contextImprint = [[TSCellContextImprint alloc] initWithKey:masterKeyData];
-```
-
-Encrypt
-
-```objc
-NSString * message = @"Roses are red. My name is Dave. This poem have no sense";
-NSString * context = @"Microwave";
-NSError * themisError;
-
-// context is NOT an optional parameter here
-NSData * encryptedMessage = [contextImprint wrapData:[message dataUsingEncoding:NSUTF8StringEncoding]
-                                             context:[context dataUsingEncoding:NSUTF8StringEncoding]
-                                               error:&themisError];
-if (themisError) {
-    NSLog(@"%s Error occurred while enrypting %@", sel_getName(_cmd), themisError);
-    return;
-}
-NSLog(@"%@", encryptedMessage);
-```
-
-Decrypt
-
-```objc
-NSString * context = @"Microwave";
-NSError * themisError;
-
-// context is a REQUIRED parameter here
-NSData * decryptedMessage = [contextImprint unwrapData:encryptedMessage
-                                               context:[context dataUsingEncoding:NSUTF8StringEncoding]
-                                                 error:&themisError];
-if (themisError) {
-    NSLog(@"%s Error occurred while decrypting %@", sel_getName(_cmd), themisError);
-    return;
-}
-NSString * resultString = [[NSString alloc] initWithData:decryptedMessage
-                                                encoding:NSUTF8StringEncoding];
-NSLog(@"%s resultString = %@", sel_getName(_cmd), resultString);
-```
-
-#### Secure Session
+### Secure Session
 
 Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is bound to a specific session context.
 
@@ -415,52 +409,41 @@ Put simply, Secure Session takes place as follows:
 - Clients and servers will exchange messages until a "connection" is established.
 - Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
-##### Secure Session workflow
+#### Secure Session workflow
 
 Secure Session has two parts that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication. 
 
 Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
 
-##### Generate keys
+#### Initialize Secure Session
 
-Generate client public and private key. Public key should be sent to the server, and private key is used to initialise Session.
+Client ID can be obtained from the server or generated by the client. You can play with [Themis Interactive Simulator](https://themis.cossacklabs.com/interactive-simulator/setup/) to get the keys and simulate whole client-server communication.
 
 ```objc
-#import <objcthemis/objcthemis.h>
-TSKeyGen * keygenEC = [[TSKeyGen alloc] initWithAlgorithm:TSKeyGenAsymmetricAlgorithmEC];
-NSData * privateKey = keygenEC.privateKey;
-NSData * publicKey = keygenEC.publicKey;
+
+NSString *userId = [UIDevice currentDevice].name;
+
+Transport *transport = [Transport new];
+TSSession *session = [[TSSession alloc] initWithUserId:[userId dataUsingEncoding:NSUTF8StringEncoding]
+                                            privateKey:privateKey
+                                             callbacks:transport];
 ```
 
-##### Initialise Secure Session
+##### Transport interface
 
-UserId can be obtained from the server or generated by the client. You can play with [Themis Interactive Simulator](https://themis.cossacklabs.com/interactive-simulator/setup/) to get the keys and simulate whole client-server communication.  
-
-```objc
-#import <objcthemis/objcthemis.h>
-NSString * userId = [UIDevice currentDevice].name;
-self.transport = [Transport new];
-self.session = [[TSSession alloc] initWithUserId:[userId dataUsingEncoding:NSUTF8StringEncoding]
-                                      privateKey:privateKey
-                                       callbacks:self.transport];
-```
-
-##### Transport callback
-
-Implement transport callback to return the server's public key.
+Implement transport interface to return server's public key. Transport layer simply returns server public key for requests using server ID.
 
 ```objc
-#import <objcthemis/objcthemis.h>
-NSString * const kServerKey = @"VUVDMgAAAC11WDPUAhLfH+nqSBHh+XGOJBHL/cCjbtasiLZEwpokhO5QTD6g";
+NSString *const kServerKey = @"VUVDMgAAAC11WDPUAhLfH+nqSBHh+XGOJBHL/cCjbtasiLZEwpokhO5QTD6g";
 
 @implementation Transport
 
 - (NSData *)publicKeyFor:(NSData *)binaryId error:(NSError **)error {
-    NSString * stringFromData = [[NSString alloc] initWithData:binaryId encoding:NSUTF8StringEncoding];
+    NSString *stringFromData = [[NSString alloc] initWithData:binaryId
+                                                     encoding:NSUTF8StringEncoding];
     if ([stringFromData isEqualToString:@"server"]) {
-        NSData * key = [[NSData alloc] initWithBase64EncodedString:kServerKey
-                                                           options:NSDataBase64DecodingIgnoreUnknownCharacters];
-        return key;
+        return [[NSData alloc] initWithBase64EncodedString:kServerKey
+                                                   options:NSDataBase64DecodingIgnoreUnknownCharacters];
     }
     return nil;
 }
@@ -468,86 +451,103 @@ NSString * const kServerKey = @"VUVDMgAAAC11WDPUAhLfH+nqSBHh+XGOJBHL/cCjbtasiLZE
 @end
 ```
 
-##### Connect Secure Session
+#### Connect Secure Session
 
 ```objc
-NSError * error = nil;
-NSData * sessionEstablishingData = [self.session connectRequest:&error];
-
-// send `sessionEstablishingData` to the server
-
+NSError *error;
+NSData *sessionEstablishingData = [session connectRequest:&error];
+if (error) {
+    NSLog(@"failed to generate connection request: %@", error);
+    return;
+}
+// send "sessionEstablishingData" to the server
 ```
 
-Client should send `sessionEstablishinData`, get response and check if `isSessionEstablished` before sending payload.
+Client should send `sessionEstablishingData`, get response and check if `isSessionEstablished` before sending payload.
 
 ```objc
-NSData * responseData = ... // received server response data after sending `sessionEstablishingData`
+NSData *responseData = ... // received server response data after sending "sessionEstablishingData"
 
-NSError * wrappingError = nil;
-NSData * unwrappedData = [self.session unwrapData:responseData error:&wrappingError];
-if (wrappingError) {
-    // handle error
+NSError *error;
+NSData *unwrappedData = [session unwrapData:responseData error:&wrappingError];
+if (error) {
+    NSLog(@"failed to negotiate: %@", error);
+    return;
 }
 
-if ([self.session isSessionEstablished]) {
-    // session is established: send payload
+if ([session isSessionEstablished]) {
+    // session is established, break out of the loop
 }
 
-// session is NOT established yet, send `unwrappedData` to the server again
+// session is NOT established yet
+// send "unwrappedData" to the server again
 ```
 
 After the loop finishes, Secure Session is established and is ready to be used.
 
-##### Send and receive data
+#### Send and receive data
 
 ```objc
-NSError * error;
-NSString * message = @"message to send";
-NSData * wrappedData = [self.session wrapData:[message dataUsingEncoding:NSUTF8StringEncoding] error:&error];
-NSString * base64URLEncodedMessage = [[wrappedData base64EncodedStringWithOptions:NSDataBase64EncodingEndLineWithLineFeed] 
-         stringByAddingPercentEncodingWithAllowedCharacters:[NSCharacterSet alphanumericCharacterSet]];
+NSString *message = @"message to send";
 
-// send string using NSURLSession or any other kind of transport
+NSError *error;
+NSData *wrappedData = [session wrapData:[message dataUsingEncoding:NSUTF8StringEncoding]
+                                  error:&error];
+if (error) {
+    NSLog(@"failed to encrypt: %@", error);
+    return;
+}
+
+// send "wrappedData" using NSURLSession or any other kind of transport
 
 ...
 
+NSData *receivedData = ...; // receive data from network here
 
-NSError * error;
-NSData * receivedData = [[NSData alloc] initWithBase64EncodedString:message
-                                                            options:NSDataBase64DecodingIgnoreUnknownCharacters];
-NSData * unwrappedMessage = [self.session unwrapData:receivedData error:&error];
+NSError *error;
+NSData *unwrappedMessage = [session unwrapData:receivedData error:&error];
+
+if (error) {
+    NSLog(@"failed to decrypt: %@", error);
+    return;
+}
+
+NSString * receivedMessage = [[NSString alloc] initWithData:unwrappedMessage
+                                                   encoding:NSUTF8StringEncoding];
+// process "receivedMessage"
 ```
+
 That's it!
 
 Please refer to the [docs/examples/Themis-server/Obj-C](https://github.com/cossacklabs/themis/tree/master/docs/examples/Themis-server/Obj-C) project to get the complete vision how Secure Session works.
 
-#### Secure Comparator
+### Secure Comparator
 
 Secure Comparator is an interactive protocol for two parties that compares whether they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
 
 Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is ingrained into the functions and requires minimal integration efforts from the developer. 
 
-##### Secure Comparator workflow
+#### Secure Comparator workflow
 
 Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
 
 First of all, make sure, that you have enabled Secure Comparator, check [steps described above](#using-secure-comparator).
 
-##### Secure Comparator client
+#### Secure Comparator client
 
 ```objc
-NSString * sharedSecret = @"shared secret";
-NSData * sharedSecretData = [sharedSecret dataUsingEncoding:NSUTF8StringEncoding];
-TSComparator * client = [[TSComparator alloc] initWithMessageToCompare:sharedSecretData];
-NSError * error = nil;
+NSString *sharedSecret = @"shared secret";
+NSData *sharedSecretData = [sharedSecret dataUsingEncoding:NSUTF8StringEncoding];
 
-NSData * data = [client beginCompare:&error];
+TSComparator *client = [[TSComparator alloc] initWithMessageToCompare:sharedSecretData];
+
+NSError *error;
+NSData *data = [client beginCompare:&error];
+
 while ([client status] == TSComparatorNotReady) {
-    // send data on server and receive response
-    [self sendDataOnServer:data];
+    // send data to the server, receive response, and process it
+    [self sendDataToServer:data];
     data = [self receiveResponseFromServer];
-
-    // proceed and send again
     data = [client proceedCompare:data error:&error];
 }
 ```
@@ -560,29 +560,26 @@ if ([client status] == TSComparatorMatch) {
     NSLog(@"SecureComparator secrets match");
 } else {
     // secrets don't match
-    NSLog(@"SecureComparator secrets do not match");
+    NSLog(@"SecureComparator secrets don't match");
 }
 ```
 
-##### Secure Comparator server 
+#### Secure Comparator server 
 
 Server part can be described in any language, let's pretend that both client and server are using Objective-C.
 
 ```objc
-NSString * sharedSecret = @"shared secret";
-NSData * sharedSecretData = [sharedSecret dataUsingEncoding:NSUTF8StringEncoding];
-TSComparator * server = [[TSComparator alloc] initWithMessageToCompare:sharedSecretData];
+NSString *sharedSecret = @"shared secret";
+NSData *sharedSecretData = [sharedSecret dataUsingEncoding:NSUTF8StringEncoding];
 
-NSError * error = nil;
-NSData * data = nil;
+TSComparator *server = [[TSComparator alloc] initWithMessageToCompare:sharedSecretData];
 
+NSError *error;
 while ([server status] == TSComparatorNotReady) {
-    // receive from client
-    data = [self receiveFromClient];
-
-    // proceed and send again
+    // receive from client, process, and send reply
+    NSData *data = [self receiveFromClient];
     data = [server proceedCompare:data error:&error];
-    [self sendDataOnClient:data];
+    [self sendDataToClient:data];
 }
 ```
 

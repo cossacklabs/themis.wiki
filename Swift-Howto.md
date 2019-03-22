@@ -22,19 +22,33 @@ In addition to the common set of build tools, Themis currently uses [OpenSSL](ht
 
 ### Installing Themis
 
-Themis for iOS/macOS uses [CocoaPods](https://cocoapods.org/) dependency manager. 
+#### CocoaPods
 
-Add the following lines to your `.podfile`:
+You can install Themis for iOS/macOS using [CocoaPods](https://cocoapods.org/) dependency manager.
+
+Add the following lines to your `Podfile`:
 
 ```ruby
 source 'https://github.com/CocoaPods/Specs.git'
-platform :ios
+platform :ios # or :osx
 pod 'themis'
+```
+
+#### Carthage
+
+Themis for iOS/macOS is also available via [Carthage](https://github.com/Carthage/Carthage#carthage---) dependency manager.
+
+Add the following line to your `Cartfile`:
+
+```
+github "cossacklabs/themis"
 ```
 
 ### Using BoringSSL
 
-By default Themis uses OpenSSL as crypto-engine. If your project uses BoringSSL or GRPC libraries, you might want to switch to BoringSSL crypto-engine for Themis as well (available since `0.10.1`):
+By default Themis uses OpenSSL as crypto-engine.
+
+If your project uses BoringSSL or gRPC libraries, you might want to switch to BoringSSL crypto-engine for Themis as well (available since `0.10.1`). Currently, BoringSSL is available only via CocoaPods:
 
 ```ruby
 pod 'themis/themis-boringssl'

@@ -146,7 +146,7 @@ add this line to your dependency list in Cargo.toml:
 
 ```toml
 [dependencies]
-themis = "0.11"
+themis = "*"    # or better: an explicit version, like "^0.11"
 ```
 
 After that you can use Themis like this:

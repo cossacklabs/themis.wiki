@@ -14,27 +14,39 @@ You can learn more about the Themis library in our [general documentation](https
 
 ## Quickstart
 
-### Building Themis
+### Requirements
 
-#### Requirements
+In addition to the common set of build tools, Themis currently uses [OpenSSL](https://www.openssl.org) under the hood. We already handle this dependency for you, so you don't have to worry about that!
 
-In addition to the common set of build tools, Themis currently uses [OpenSSL](https://www.openssl.org) under the hood. It is already included in CocoaPods dependencies so you don't have to worry about that!
+### Installing Themis
 
-#### Installing Themis
+#### CocoaPods
 
-Themis for iOS/OSX uses [CocoaPods](https://cocoapods.org/) dependency manager. 
+You can install Themis for iOS/macOS using [CocoaPods](https://cocoapods.org/) dependency manager.
 
-Add the following lines to your `.podfile`:
+Add the following lines to your `Podfile`:
 
 ```ruby
 source 'https://github.com/CocoaPods/Specs.git'
-platform :ios
+platform :ios # or :osx
 pod 'themis'
+```
+
+#### Carthage
+
+Themis for iOS/macOS is also available via [Carthage](https://github.com/Carthage/Carthage#carthage---) dependency manager.
+
+Add the following line to your Cartfile:
+
+```
+github "cossacklabs/themis"
 ```
 
 ### Using BoringSSL
 
-By default Themis uses OpenSSL as crypto-engine. If your project uses BoringSSL or gRPC libraries, you might want to switch to BoringSSL crypto-engine for Themis as well (available since `0.10.1`):
+By default Themis uses OpenSSL as crypto-engine.
+
+If your project uses BoringSSL or gRPC libraries, you might want to switch to BoringSSL crypto-engine for Themis as well (available since `0.10.1`). Currently, BoringSSL is available only via CocoaPods:
 
 ```ruby
 pod 'themis/themis-boringssl'
@@ -50,10 +62,18 @@ pod 'themis/themis-boringssl'
 
 ## Using Themis
 
-In order to use Themis you need to import it first:
+In order to use Themis you need to import it first.
+
+The header file is a bit different with each dependency manager. For **CocoaPods** use the following header:
 
 ```objc
 #import <objcthemis/objcthemis.h>
+```
+
+If you install Themis via **Carthage** then please use this one:
+
+```objc
+#import <themis/themis.h>
 ```
 
 ### Keypair generation

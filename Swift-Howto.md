@@ -18,7 +18,7 @@ Now using Themis in Swift is easy!
 
 ### Requirements
 
-In addition to the common set of build tools, Themis currently uses [OpenSSL](https://www.openssl.org) under the hood. It is already included in CocoaPods dependencies so you don't have to worry about that!
+In addition to the common set of build tools, Themis currently uses [OpenSSL](https://www.openssl.org) under the hood. We already handle this dependency for you, so you don't have to worry about that!
 
 ### Installing Themis
 

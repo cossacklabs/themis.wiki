@@ -22,41 +22,26 @@ In addition to the common set of build tools, Themis currently requires either t
 
 ### Installing Themis
 
-Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
+Installing Themis for Python is a two-step process:
+first you need to install the core native library,
+and after that you can install PyThemis.
 
-```bash
-git clone https://github.com/cossacklabs/themis.git
-```
+#### Installing core Themis library
 
-Note that the default installation process assumes the use of the standard LibreSSL/OpenSSL library and will install Themis to the standard /usr/lib and /usr/include locations.
+The easiest way to install core Themis library is to [use your system repositores][repo].
 
-In a typical case, all you need to do is (depending on your rights, sudo might be necessary):
-```bash
-make install
-```
+If Themis is not available for your system
+then you can [build and install it from source][build].
 
-If your path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it (but basically you'll just need to remember into which folder you directed Themis and navigate there).
+[repo]: https://github.com/cossacklabs/themis#install-themis-from-cossack-labs-repository
+[build]: https://github.com/cossacklabs/themis/wiki/Building-and-installing
 
-To build and run tests, you can use:
-
-```bash
-make test
-```
-
-All the tests need to be passed with no errors.
-
-### Building Themis for Python
+#### Installing Themis for Python
 
 To install Themis for Python, type: 
 
-```python
-pip install pythemis
 ```
-
-To build and run exactly pythemis test suit (after it's installation), you can use:
-
-```bash
-make prepare_tests_all test_python
+pip install pythemis
 ```
 
 ### Using Themis in your Python project

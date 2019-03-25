@@ -16,35 +16,25 @@ There are also example console utils available for the Ruby wrapper for Themis (
 
 ## Quickstart
 
-### Building Themis for Ruby
-
-#### Requirements
+### Requirements
 
 In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (because it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages.
 
-#### Installing Themis
+### Installing Themis
 
-Get the source code of Themis from [GitHub](https://www.github.com/cossacklabs/themis):
+Installing Themis for Ruby is a two-step process:
+first you need to install the core native library,
+and after that you can install RubyThemis.
 
-```console
-git clone https://github.com/cossacklabs/themis.git
-```
+#### Installing core Themis library
 
-Note that the default installation process assumes the use of the standard LibreSSL/OpenSSL library and will install Themis to the standard `/usr/lib` and `/usr/include` locations.
+The easiest way to install core Themis library is to [use your system repositores][repo].
 
-In a typical case, all you need to do is:
-```console
-make && sudo make install
-```
-If your installation path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
+If Themis is not available for your system
+then you can [build and install it from source][build].
 
-To build and run tests, you can use:
-
-```console
-make test
-```
-
-All the tests need to be passed with no errors.
+[repo]: https://github.com/cossacklabs/themis#install-themis-from-cossack-labs-repository
+[build]: https://github.com/cossacklabs/themis/wiki/Building-and-installing
 
 #### Installing Rubythemis
 
@@ -55,18 +45,6 @@ gem install rbthemis
 ```
 
 ⚠️ **Pay attention:** recently we have renamed gem to `rbthemis`. If you were previously using an older version of rubythemis, please uninstall it from your system using `gem uninstall rubythemis` before installing `rbthemis`. This change affects only public gem name, function names and imports remains the same.
-
-You can install `rubythemis` from the following source:
-
-```console
-make rubythemis_install
-```
-
-If you want to install rubythemis in the user folder, use `GEM_INSTALL_OPTIONS` options:
-
-```console
-GEM_INSTALL_OPTIONS=--user-install make rubythemis_install
-```
 
 ### Importing Themis into your project
 

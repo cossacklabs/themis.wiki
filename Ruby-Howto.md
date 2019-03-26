@@ -18,47 +18,92 @@ There are also example console utils available for the Ruby wrapper for Themis (
 
 ### Requirements
 
-In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (because it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages.
+In addition to the common set of build tools,
+Themis currently requires either the [OpenSSL] or [LibreSSL] package
+with the developer version of the package
+(as it provides header files).
+In either case, we **strongly** recommend you using the most recent version of these packages.
 
-### Installing Themis
+[OpenSSL]: https://www.openssl.org
+[LibreSSL]: http://www.libressl.org
 
-Installing Themis for Ruby is a two-step process:
-first you need to install the core native library,
-and after that you can install RubyThemis.
+### Installing stable version from packages
 
-#### Installing core Themis library
+The easiest way to install Themis is to use package managers.
 
-The easiest way to install core Themis library is to [use your system repositores][repo].
+1. [Install OpenSSL, LibreSSL or BoringSSL][deps] as a system library.
+2. [Install Themis as a system library][packages] using your system's package manager.
+3. [Install RubyThemis][rbthemis] gem:
+   ```
+   gem install rbthemis
+   ```
 
-If Themis is not available for your system
-then you can [build and install it from source][build].
+⚠️ **Pay attention:**
+recently we have renamed gem to `rbthemis`.
+If you were previously using an older version of rubythemis,
+please uninstall it from your system using `gem uninstall rubythemis`
+before installing `rbthemis`.
+This change affects only public gem name,
+function names and imports remains the same.
 
-[repo]: https://github.com/cossacklabs/themis#install-themis-from-cossack-labs-repository
-[build]: https://github.com/cossacklabs/themis/wiki/Building-and-installing
+[deps]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#dependencies
+[packages]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#getting-themis
+[rbthemis]: https://rubygems.org/gems/rbthemis
 
-#### Installing Rubythemis
+### Building latest version from source
 
-To install Themis for Ruby, type:
+If the stable package version does not suite your needs
+you can manually build and install the latest version of Themis from source code.
 
-```console
-gem install rbthemis
+Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
+
+```
+git clone https://github.com/cossacklabs/themis.git
 ```
 
-⚠️ **Pay attention:** recently we have renamed gem to `rbthemis`. If you were previously using an older version of rubythemis, please uninstall it from your system using `gem uninstall rubythemis` before installing `rbthemis`. This change affects only public gem name, function names and imports remains the same.
+Note that the default installation process assumes
+the use of the standard LibreSSL/OpenSSL library
+and will install Themis to the standard `/usr/lib` and `/usr/include` locations.
+
+In a typical case, all you need to do next is (with sudo as necessary):
+
+```
+make install
+```
+
+If you need to customize installation path or other options,
+please see [Building and installing][build].
+
+[build]: https://github.com/cossacklabs/themis/wiki/Building-and-installing
+
+You can install RubyThemis afterwards:
+
+```
+make rubythemis_install
+```
+
+If you want to install RubyThemis into the user folder,
+use `GEM_INSTALL_OPTIONS`:
+
+```
+GEM_INSTALL_OPTIONS=--user-install make rubythemis_install
+```
+
+You can then run RubyThemis test suite to verify the installation:
+
+```
+make prepare_tests_all test_ruby
+```
 
 ### Importing Themis into your project
 
-Add the following to your code:
+Add to your code:
 
 ```ruby
 require 'rubythemis'
 ```
 
-To build and run the Ruby test suit (after its installation), you can use:
-
-```console
-make prepare_tests_all test_ruby
-```
+and you're good to go!
 
 ## Examples
 

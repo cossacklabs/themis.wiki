@@ -393,7 +393,7 @@ to php.ini.
 
 If Themis is already installed, type in console:
 
-     sudo gem install rubythemis
+     sudo gem install rbthemis
 
 In some environments rubythemis will install the main Themis library itself, but if it fails, or if Themis is not installed yet, you can install both Themis and rubythemis wrapper via make - just go to the Themis root directory and type:
 

@@ -16,50 +16,98 @@ There are also example console utils available for the Go wrapper for Themis (as
 
 ## Quickstart
 
-### Getting gothemis
+### Requirements
 
-#### Requirements
+In addition to the common set of build tools,
+Themis currently requires either the [OpenSSL] or [LibreSSL] package
+with the developer version of the package
+(as it provides header files).
+In either case, we **strongly** recommend you using the most recent version of these packages.
 
-**gothemis** is a wrapper for **Themis**. You have to install or build Themis before using **gothemis**. In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages. 
+[OpenSSL]: https://www.openssl.org
+[LibreSSL]: http://www.libressl.org
 
-#### Installing Themis
+### Installing stable version from packages
+
+The easiest way to install Themis is to use package managers.
+
+1. [Install OpenSSL, LibreSSL or BoringSSL][deps] as a system library.
+2. [Install Themis as a system library][packages] using your system's package manager.
+3. Use `go get` to install GoThemis wrapper.
+
+[deps]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#dependencies
+[packages]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#getting-themis
+
+### Installing GoThemis with `go get`
+
+If you have [proper Go installation][install-go] and GOPATH set
+then just `go get` to install the latest development version:
+
+```
+go get github.com/cossacklabs/themis/gothemis/...
+```
+
+However, most of the time you should use the latest _stable_ version instead.
+To switch to the stable version,
+visit the GoThemis package in GOPATH and check out the `stable` branch:
+
+```
+cd $GOPATH/src/github.com/cossacklabs/themis/gothemis
+git checkout stable
+```
+
+<!-- TODO: describe Go 1.11 modules here instead of this workaround, once we support them -->
+
+[install-go]: https://golang.org/doc/install
+
+### Building latest version from source
+
+If the stable package version does not suite your needs
+you can manually build and install the latest version of Themis from source code.
 
 Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
 
-```bash
+```
 git clone https://github.com/cossacklabs/themis.git
 ```
 
-Note that the default installation process assumes the use of the standard LibreSSL/OpenSSL library and will install Themis to the standard /usr/lib and /usr/include locations.
+Note that the default installation process assumes
+the use of the standard LibreSSL/OpenSSL library
+and will install Themis to the standard `/usr/lib` and `/usr/include` locations.
 
-In a typical case, all you need to do is (depending on your rights, sudo might be necessary):
-```bash
+In a typical case, all you need to do next is (with sudo as necessary):
+
+```
 make install
 ```
 
-If your path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
+If you need to customize installation path or other options,
+please see [Building and installing][build].
 
-To build and run basic tests, you can use:
+[build]: https://github.com/cossacklabs/themis/wiki/Building-and-installing
 
-```bash
-make test
+After that use `go get` to install GoThemis
+[as described above](#installing-gothemis-with-go-get).
+
+Then you can run GoThemis test suite to verify the installation:
+
 ```
-
-To build and run Go test suit, you can use:
-
-```bash
 make prepare_tests_all test_go
 ```
 
-All the tests need to be passed with no errors.
+### Importing Themis into your project
 
-#### Installing gothemis
+Add relevant modules to your code:
 
-If you have proper [GoLang installation](https://golang.org/doc/install) and `GOPATH` set, then just **go get** gothemis and use it in your Go project: 
-
-```bash
-go get github.com/cossacklabs/themis/gothemis/...
+```go
+import "github.com/cossacklabs/themis/gothemis/cell"
+import "github.com/cossacklabs/themis/gothemis/compare"
+import "github.com/cossacklabs/themis/gothemis/keys"
+import "github.com/cossacklabs/themis/gothemis/message"
+import "github.com/cossacklabs/themis/gothemis/session"
 ```
+
+and you're good to go!
 
 ## Examples
 

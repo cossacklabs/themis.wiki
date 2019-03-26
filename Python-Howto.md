@@ -63,7 +63,7 @@ In a typical case, all you need to do next is (with sudo as necessary):
 make install
 ```
 
-If you need to customize installation path or other options,
+If you need to customise installation path or other options,
 please see [Building and installing][build].
 
 [build]: https://github.com/cossacklabs/themis/wiki/Building-and-installing
@@ -182,7 +182,7 @@ _Description_:
 
 - `class SMessage` — encrypted secure message
   - `__init__(self, private_key: bytes, peer_public_key: bytes)`<br/>
-    Initialize Secure Message object with **private_key** and **peer_public_key**. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem). Throws **ThemisError** on failure.
+    Initialise Secure Message object with **private_key** and **peer_public_key**. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem). Throws **ThemisError** on failure.
   - `wrap(self, message: bytes) -> bytes`<br/>
     Encrypt **message**. Return encrypted Secure Message container as binary string. Throws **ThemisError** on failure.
   - `unwrap(self, message: bytes) -> bytes`<br/>
@@ -195,7 +195,7 @@ _Description_:
 
 #### Example
 
-Initialize encrypter:
+Initialise encrypter:
 
 ```python
 from pythemis.skeygen import KEY_PAIR_TYPE, GenerateKeyPair
@@ -283,7 +283,7 @@ class SCellSeal(object):
 ```
 Description:
 - `__init__(self, key: bytes)`<br/>
-  Initialize Secure Cell in _seal mode_ with **key**.
+  Initialise Secure Cell in _seal mode_ with **key**.
 - `encrypt(self, message: bytes, context=None: bytes) -> bytes`<br/>
   Encrypt **message** with an optional **context**. Return encrypted message. Throws **ThemisError** on failure.
 - `decrypt(self, message: bytes, context=None: bytes) -> bytes`<br/>
@@ -291,7 +291,7 @@ Description:
 
 ##### Example
 
-Initialize encrypter/decrypter:
+Initialise encrypter/decrypter:
 
 ```python
 from pythemis.scell import SCellSeal
@@ -322,7 +322,7 @@ class SCellTokenProtect(object)
 ```
 Description:
 - `__init__(self, key)`<br/>
-  Initialize Secure Cell in _token protect mode_ with **key**.
+  Initialise Secure Cell in _token protect mode_ with **key**.
 - `encrypt(self, message: bytes, context=None: bytes) -> (bytes, bytes)`<br/>
   Encrypt **message** with an optional **context**. Return two binary strings containing encrypted message and token. Throws **ThemisError** on failure.
 - `decrypt(self, message: bytes, additional_auth_data: bytes, context=None: bytes) -> bytes`<br/>
@@ -330,7 +330,7 @@ Description:
 
 ##### Example
 
-Initialize encrypter/decrypter:
+Initialise encrypter/decrypter:
 
 ```python
 from pythemis.scell import SCellTokenProtect
@@ -361,7 +361,7 @@ class SCellContextImprint(object):
 ```
 Description:
 - `__init__(self, key: bytes)`<br/>
-  Initialize Secure Cell in _context imprint mode_ with **key**.
+  Initialise Secure Cell in _context imprint mode_ with **key**.
 - `encrypt(self, message: bytes, context: bytes) -> bytes`<br/>
   Encrypt **message** with **context**. Return encrypted message. Throws **ThemisError** on failure.
 - `decrypt(self, message: bytes, context: bytes) -> bytes`<br/>
@@ -369,7 +369,7 @@ Description:
 
 ##### Example
 
-Initialize encrypter/decrypter
+Initialise encrypter/decrypter
 
 ```python
 from pythemis.scell import SCellContextImprint
@@ -424,22 +424,22 @@ class SSession(object):
 Description:
 
 - `__init__(self, id: bytes, private_key: bytes, transport: TransportStruct)`<br/>
-  Initialize Secure Session object with **id**, **private_key** and **transport**. Throws **ThemisError** on failure.
+  Initialie Secure Session object with **id**, **private_key** and **transport**. Throws **ThemisError** on failure.
 - `is_established(self) -> bool`<br/>
   Check whether Secure Session connection has been established. Throws **ThemisError** on failure.
 - `connect(self)`<br/>
-  Create and send a Secure Session initialization message to peer. Returns nothing. Throws **ThemisError** on failure.
+  Create and send a Secure Session initialisation message to peer. Returns nothing. Throws **ThemisError** on failure.
 - `send(self, message: bytes) -> int`<br/>
   Encrypt **message** and send it to peer. Returns internal status code. Throws **ThemisError** on failure. 
 - `receive(self) -> bytes`<br/>
   Receive a message from peer, decrypt and return it. Throws **ThemisError** on failure.  
 - `connect_request(self) -> bytes`<br/>
-  Return a Secure Session initialization message. Throws **ThemisError** on failure. 
+  Return a Secure Session initialisation message. Throws **ThemisError** on failure. 
 - `wrap(self, message: bytes) -> bytes`<br/>
   Encrypt **message** for peer. Throws **ThemisError** on failure.
 - `unwrap(self, message: bytes) -> bytes`<br/>
   Decrypt **message** from peer. Throws **ThemisError** on failure.<br/>
-  Unwrapped message may contain either plaintext data or a control message. If `is_control` property is true then the message must be sent as is to peer.
+  Unwrapped message may contain either plaintext data or a control message. If `is_control` property is true, the message must be sent to peer as is.
 
 #### Secure Session Workflow
 
@@ -476,7 +476,7 @@ class CustomTransport(object):
 
 ##### Secure Session client
 
-First, initialize the session:
+First, initialise the session:
 
 ```python
 from pythemis.ssession import SSession
@@ -502,7 +502,7 @@ message = ssession.receive()
 
 ##### Secure Session server
 
-First, initialize the session:
+First, initialise the session:
 
 ```python
 session = SSession(b'some server id', server_private_key, CustomTransport())
@@ -547,7 +547,7 @@ class CustomSimpleTransport(MemoryTransport):
 
 ##### Secure Session client
 
-First, the initialization:
+First, the initialisation:
 
 ```python
 session = SSession(b'user_id2', client_private_key, CustomSimpleTransport())
@@ -582,7 +582,7 @@ message = session.unwrap(encrypted_message)
 
 ##### Secure Session server
 
-First, initialize everything:
+First, initialise everything:
 
 ```python
 session = SSession(b'server_id_1', server_private_key, CustomSimpleTransport())
@@ -624,9 +624,9 @@ class SComparator:
 ```
 Description:
 - `__init__(self, shared_secret: bytes)`<br/>
-  Initialize Secure Comparator object with a **shared_secret**. Throws **ThemisError** on failure. 
+  Initialise Secure Comparator object with a **shared_secret**. Throws **ThemisError** on failure. 
 - `begin_compare(self)`<br/>
-  Return a Secure Comparator initialization message. Throws **ThemisError** on failure. 
+  Return a Secure Comparator initialisation message. Throws **ThemisError** on failure. 
 - `proceed_compare(self, message)`<br/>
   Process **message** and create the next protocol message (when necessary). Throws **ThemisError** on failure.
 - `is_compared(self) -> bool`<br/>

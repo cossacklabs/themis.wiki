@@ -16,7 +16,7 @@ You can learn more about the Themis library in our [general documentation](https
 
 * [Themis Java examples](https://github.com/cossacklabs/themis-java-examples) for Android and Desktop Java illustrate how to link library to the project and how to use it. It covers SecureCell, SecureMessage and SecureSession, and works with Themis Interactive Simulator web site.
 
-* [Building encrypted chat service with Themis and mobile websocket example](https://www.cossacklabs.com/building-secure-chat), which outlines stages necessary for building an encrypted chat service around a Ruby websocket server, with clients in iOS and Android. [Github repository](https://github.com/cossacklabs/mobile-websocket-example) with code for the post. It covers Secure Session / Secure Cell usage.
+* [Building encrypted chat service with Themis and mobile websocket example](https://www.cossacklabs.com/building-secure-chat), which outlines stages necessary for building an encrypted chat service around a Ruby websocket server, with clients in iOS and Android. [Github repository](https://github.com/cossacklabs/mobile-websocket-example) with code for the post. It covers the usage of Secure Session / Secure Cell.
 
 ## Quickstart
 
@@ -34,7 +34,7 @@ Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
 git clone https://github.com/cossacklabs/themis.git
 ```
 
-Note that the default installation assumes the use of the standard LibreSSL/OpenSSL library and will install Themis to the standard /usr/lib and /usr/include locations.
+Note that the default installation method assumes the use of the standard LibreSSL/OpenSSL library and will install Themis to the standard /usr/lib and /usr/include locations.
 
 In a typical case, all you need to do is (depending on your rights, sudo might be necessary):
 
@@ -110,7 +110,7 @@ $ANDROID_HOME/tools/bin/sdkmanager --update
 $ANDROID_HOME/tools/bin/sdkmanager 'build-tools;27.0.3' 'platforms;android-27' 'ndk-bundle'
 ```
 
-Since BoringSSL is included as a submodule, make sure all the submodules are initialized in your cloned Themis repository:
+Since BoringSSL is included as a submodule, make sure all the submodules are initialised in your cloned Themis repository:
 
 ```bash
 git submodule update --init
@@ -172,7 +172,7 @@ In **Sign/Verify** mode, the message is signed using the sender's private key an
 
 In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly generated key (in RSA) or a key derived by ECDH (in ECDSA), via symmetric algorithm with Secure Cell in seal mode (keys are 256 bits long).
 
-The mode is selected by using appropriate methods. The sender uses `wrap` and `unwrap` methods for encrypt/decrypt mode. Valid public key of the receiver and private key of the sender are required in this mode. For sign/verify mode `sign` and `verify` methods should be used. They require only private key for signing and public key for verification respectively.
+The mode is selected by using appropriate methods. The sender uses `wrap` and `unwrap` methods for encrypt/decrypt mode. A valid public key of the receiver and a private key of the sender are required in this mode. For sign/verify mode `sign` and `verify` methods should be used. They only require a private key for signing and a public key for verification respectively.
 
 Read more about the Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
 
@@ -277,7 +277,7 @@ Secure Cell is available in 3 modes:
 
 You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
-#### Initializing Secure Cell
+#### Initialising Secure Cell
 
 Create Secure Cell using `key` as a String or as a Byte Array.
 
@@ -293,7 +293,7 @@ SecureCell cell = new SecureCell("your secret password string");
 
 #### Secure Cell Seal Mode
 
-Initialize cell:
+Initialise cell:
 
 ```java
 SecureCell cell = new SecureCell("your secret password string", SecureCell.MODE_SEAL);
@@ -323,7 +323,7 @@ byte[] data = cell.unprotect(context, cellData);
 
 #### Secure Cell Token-protect Mode
 
-Initialize cell:
+Initialise cell:
 
 ```java
 SecureCell cell = new SecureCell("your secret password string", SecureCell.MODE_TOKEN_PROTECT);
@@ -355,7 +355,7 @@ byte[] data = cell.unprotect(context, cellData);
 
 #### Secure Cell Context-Imprint Mode
 
-Initialize cell:
+Initialise cell:
 
 ```java
 SecureCell cell = new SecureCell("your secret password string", SecureCell.MODE_CONTEXT_IMPRINT);

@@ -365,8 +365,6 @@ in safe environments.)
 
 -->
 
-<!--
-
 ## Installing Themis wrappers
 
 Installing language-specific wrappers is done after you've installed the main library itself. Please check corresponding language tutorials for more details.
@@ -481,5 +479,3 @@ To add Themis support to your XCode project, add the next line to Podfile:
 and run
 
     pod install
-
--->

@@ -36,7 +36,7 @@ The easiest way to install Themis is to use package managers.
    git clone https://github.com/cossacklabs/themis.git
    ```
 
-ThemisPP is header-only wrapper library.
+ThemisPP is a header-only wrapper library.
 All you have to do to use it
 is to simply copy its header files into your project.
 
@@ -65,7 +65,7 @@ In a typical case, all you need to do next is (with sudo as necessary):
 make install
 ```
 
-If you need to customize installation path or other options,
+If you need to customise the installation path or other options,
 please see [Building and installing][build].
 
 [build]: https://github.com/cossacklabs/themis/wiki/Building-and-installing
@@ -185,7 +185,7 @@ class themispp::secure_message_t
 Description:
 
 - `secure_message_t(const std::vector<uint8_t>& private_key, const std::vector<uint8_t>& peer_public_key)`<br/>
-  Initialize Secure Message object with **private_key** and **peer_public_key** (possibly empty).<br/>
+  Initialise Secure Message object with **private_key** and **peer_public_key** (possibly empty).<br/>
   Throws `themispp::exception_t` on failure.
 
 - `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data)`<br/>
@@ -212,7 +212,7 @@ All methods provide additional overloads that accept pairs of iterators instead 
 
 #### Example
 
-Initialize encrypter:
+Initialise encrypter:
 
 ```cpp
 themispp::secure_message_t b(private_key, peer_public_key);
@@ -336,7 +336,7 @@ All methods provide additional overloads that accept pairs of iterators instead 
 
 ##### Example
 
-Initialize encrypter/decrypter:
+Initialise encrypter/decrypter:
 
 ```cpp
 themispp::secure_cell_seal_t sm(password);
@@ -387,7 +387,7 @@ class themispp::secure_cell_token_protect_t {
 Description:
 
 - `secure_cell_token_protect_t(const std::vector<uint8_t>& password)`<br/>
-  Initialize Secure Cell in _token-protect mode_ with **password** (must be non-empty).<br/>
+  Initialise Secure Cell in _token-protect mode_ with **password** (must be non-empty).<br/>
   Throws `themispp::exception_t` on failure.
 
 - `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)`<br/>
@@ -464,7 +464,7 @@ class themispp::secure_cell_context_imprint_t {
 Description:
 
 - `secure_cell_context_imprint_t(const std::vector<uint8_t>& password)`<br/>
-  Initialize Secure Cell in _context-imprint mode_ with **password** (must be non-empty).<br/>
+  Initialise Secure Cell in _context-imprint mode_ with **password** (must be non-empty).<br/>
   Throws `themispp::exception_t` on failure.
 
 - `const std::vector<uint8_t>& encrypt(const std::vector<uint8_t>& data, const std::vector<uint8_t>& context)`<br/>
@@ -481,7 +481,7 @@ Note that context-imprint mode always _requires_ a non-empty context.
 
 ##### Example
 
-Initialize encrypter/decrypter:
+Initialise encrypter/decrypter:
 
 ```cpp
 themispp::secure_cell_context_imprint_t sm(password);
@@ -549,14 +549,14 @@ class themispp::secure_session_t {
 ```
 
 - `secure_session_t(const std::vector<uint8_t>& id, const std::vector<uint8_t>& private_key, std::shared_ptr<themispp::secure_session_transport_interface_t> transport)`<br/>
-  Initialize Secure Session with (non-empty) peer **id**, **private_key**, and **transport** callbacks.<br/>
+  Initialise Secure Session with (non-empty) peer **id**, **private_key**, and **transport** callbacks.<br/>
   Throws `themispp::exception_t` on failure.
 
 - `bool is_established() const`<br/>
   Checks if the session has been established and ready to use.
 
 - `const std::vector<uint8_t>& init()`<br/>
-  Return a Secure Session initialization message, send it to peer.<br/>
+  Return a Secure Session initialisation message, send it to peer.<br/>
   Throws `themispp::exception_t` on failure.
 
 - `const std::vector<uint8_t>& wrap(const std::vector<uint8_t>& data)`<br/>
@@ -569,7 +569,7 @@ class themispp::secure_session_t {
   Throws `themispp::exception_t` on failure.
 
 - `void connect()`<br/>
-  Create and send a Secure Session initialization message to peer.<br/>
+  Create and send a Secure Session initialisation message to peer.<br/>
   Throws `themispp::exception_t` on failure.
 
 - `void send(const std::vector<uint8_t>& data)`<br/>
@@ -593,7 +593,7 @@ Secure Session relies on the user's passing a number of callback functions to se
 
 #### Send/Receive mode
 
-Implement and initialize callbacks:
+Implement and initialise callbacks:
 
 ```cpp
 class transport: public themispp::secure_session_callback_interface_t {
@@ -627,7 +627,7 @@ public:
  
 ##### Secure Session client
 
-First, initialize the session:
+First, initialise the session:
 
 ```cpp
 auto t = std::make_shared<transport>(...);
@@ -641,7 +641,7 @@ while (!session.is_established()) {
 }
 ```
 
-After the loop finishes Secure Session is established and is ready to be used.
+After the loop finishes, Secure Session is established and is ready to be used.
 
 To send a message over established session use: 
 
@@ -657,7 +657,7 @@ std::vector<uint8_t> message = session.receive();
 
 ##### Secure Session server
 
-First, initialize the session:
+First, initialise the session:
 
 ```cpp
 auto t = std::make_shared<transport>(...);
@@ -673,7 +673,7 @@ Sending/receiving messages is exactly the same as for the client.
 
 #### Wrap/Unwrap mode
 
-Implement and initialize callbacks. You need to implement only one of them:
+Implement and initialise callbacks. You need to implement only one of them:
 
 ```cpp
 class pub_key_storage: public themispp::secure_session_callback_interface_t
@@ -695,7 +695,7 @@ public:
 
 ##### Secure Session client
 
-First, initialization:
+First, initialisation:
 
 ```cpp
 auto t = std::make_shared<pub_key_storage>(...);
@@ -710,7 +710,7 @@ do {
 } while (!session.is_established());
 ``` 
 
-After the loop finishes Secure Session is established and is ready to be used.
+After the loop finishes, Secure Session is established and is ready to be used.
  
 To encrypt the outgoing message use:
  
@@ -728,7 +728,7 @@ std::vector<uint8_t> message = session.unwrap(encrypted_message);
 
 ##### Secure Session server
 
-First, initialize everything:
+First, initialise everything:
 
 ```cpp
 auto t = std::make_shared<pub_key_storage>(...);
@@ -768,11 +768,11 @@ class secure_comparator_t
 Description:
 
 - `secure_comparator_t(const std::vector<uint8_t>& shared_secret)`<br/>
-  Initialize Secure Comparator with a **shared_secret** to compare.<br/>
+  Initialise Secure Comparator with a **shared_secret** to compare.<br/>
   Throws `themispp::exception_t` on failure.
  
 - `const std::vector<uint8_t>& init()`<br/>
-  Start comparison and return an initialization message to send.<br/>
+  Start comparison and return an initialisation message to send.<br/>
   Throws `themispp::exception_t` on failure.
 
 - `const std::vector<uint8_t>& proceed(const std::vector<uint8_t>& data)`<br/>
@@ -810,6 +810,6 @@ bool result_client = client.get();
 bool result_server = server.get();
 ``` 
 
-After the loop finishes the comparison is over and its result can be checked by calling `comparator.get()`.
+After the loop finishes, the comparison is over and its result can be checked by calling `comparator.get()`.
 
 That's it! See the full example available in [docs/examples/cpp](https://github.com/cossacklabs/themis/tree/master/docs/examples/c%2B%2B).

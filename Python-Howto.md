@@ -18,47 +18,83 @@ There are also example console utils available for the Python wrapper for Themis
 
 ### Requirements
 
-In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages. 
+In addition to the common set of build tools,
+Themis currently requires either the [OpenSSL] or [LibreSSL] package
+with the developer version of the package
+(as it provides header files).
+In either case, we **strongly** recommend you using the most recent version of these packages.
 
-### Installing Themis
+[OpenSSL]: https://www.openssl.org
+[LibreSSL]: http://www.libressl.org
 
-Installing Themis for Python is a two-step process:
-first you need to install the core native library,
-and after that you can install PyThemis.
+### Installing stable version from packages
 
-#### Installing core Themis library
+The easiest way to install Themis is to use package managers.
 
-The easiest way to install core Themis library is to [use your system repositores][repo].
+1. [Install OpenSSL, LibreSSL or BoringSSL][deps] as a system library.
+2. [Install Themis as a system library][packages] using your system's package manager.
+3. [Install PyThemis][pythemis] wrapper via pip:
+   ```
+   pip install pyhemis
+   ```
 
-If Themis is not available for your system
-then you can [build and install it from source][build].
+[deps]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#dependencies
+[packages]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#getting-themis
+[pythemis]: https://pypi.org/project/pythemis/
 
-[repo]: https://github.com/cossacklabs/themis#install-themis-from-cossack-labs-repository
+### Building latest version from source
+
+If the stable package version does not suite your needs
+you can manually build and install the latest version of Themis from source code.
+
+Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
+
+```
+git clone https://github.com/cossacklabs/themis.git
+```
+
+Note that the default installation process assumes
+the use of the standard LibreSSL/OpenSSL library
+and will install Themis to the standard `/usr/lib` and `/usr/include` locations.
+
+In a typical case, all you need to do next is (with sudo as necessary):
+
+```
+make install
+```
+
+If you need to customize installation path or other options,
+please see [Building and installing][build].
+
 [build]: https://github.com/cossacklabs/themis/wiki/Building-and-installing
 
-#### Installing Themis for Python
-
-To install Themis for Python, type: 
+You can install PyThemis afterwards:
 
 ```
-pip install pythemis
+make pythemis_install
 ```
 
-### Using Themis in your Python project
+You can then run PyThemis test suite to verify the installation:
 
-Insert:
+```
+make prepare_tests_all test_python
+```
+
+### Importing Themis into your project
+
+Add to your code:
 
 ```python
 import pythemis
 ```
 
-into your code.
+and you're good to go!
 
-To import a certain module (skeygen for example): 
+You can also import only a certain module (keypair generation, for example):
 
 ```python
 from pythemis import skeygen
-``` 
+```
 
 ## Examples
 

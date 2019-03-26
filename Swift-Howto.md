@@ -18,7 +18,7 @@ Now using Themis in Swift is easy!
 
 ### Requirements
 
-In addition to the common set of build tools, Themis currently uses [OpenSSL](https://www.openssl.org) under the hood. We already handle this dependency for you, so you don't have to worry about that!
+In addition to the common set of build tools, Themis currently uses [OpenSSL](https://www.openssl.org) under the hood. We already handle this dependency for you, you don't have to worry about that!
 
 ### Installing Themis
 
@@ -38,7 +38,7 @@ pod 'themis'
 
 Themis for iOS/macOS is also available via [Carthage](https://github.com/Carthage/Carthage#carthage---) dependency manager.
 
-Add the following line to your `Cartfile`:
+To use it, add the following line to your `Cartfile`:
 
 ```
 github "cossacklabs/themis"
@@ -46,9 +46,9 @@ github "cossacklabs/themis"
 
 ### Using BoringSSL
 
-By default Themis uses OpenSSL as crypto-engine.
+By default, Themis uses OpenSSL as crypto-engine.
 
-If your project uses BoringSSL or gRPC libraries, you might want to switch to BoringSSL crypto-engine for Themis as well (available since `0.10.1`). Currently, BoringSSL is available only via CocoaPods:
+If your project uses BoringSSL or gRPC libraries, you might want to switch to BoringSSL crypto-engine for Themis, too (available since `0.10.1`). Currently, BoringSSL is only available via CocoaPods:
 
 ```ruby
 pod 'themis/themis-boringssl'
@@ -58,11 +58,11 @@ pod 'themis/themis-boringssl'
 
 * Tons of code samples for Themis objects are available in the [docs/examples/swift](https://github.com/cossacklabs/themis/tree/master/docs/examples/swift) folder.
 
-* [Swift Alps demo project](https://github.com/cossacklabs/theswiftalpsdemo): example app that demonstrates usage of Secure Cell and Secure Session, with live server.
+* [Swift Alps demo project](https://github.com/cossacklabs/theswiftalpsdemo): example app that demonstrates the usage of Secure Cell and Secure Session, with live server.
 
 ## Using Themis
 
-In order to use Themis you need to import it first:
+In order to use Themis, you need to import it first:
 
 ```swift
 import themis
@@ -120,7 +120,7 @@ else {
 }
 ```
 
-Initialize encrypter: 
+Initialise encrypter: 
 
 ```swift
 let encrypter = TSMessage(inEncryptModeWithPrivateKey: clientPrivateKey,
@@ -167,7 +167,7 @@ else {
 
 ```
 
-Initialize decrypter:
+Initialise decrypter:
 
 ```swift
 let decrypter = TSMessage(inEncryptModeWithPrivateKey: serverPrivateKey,
@@ -195,7 +195,7 @@ decrypted message: - Knock, knock.\n- Who’s there?\n*very long pause...*\n- Ja
 
 #### Sign / Verify 
 
-The only code difference from encrypt/decrypt mode is the initializer:
+The only code difference from encrypt/decrypt mode is the initialiser:
 
 ```swift
 let signer = TSMessage(inSignVerifyModeWithPrivateKey: clientPrivateKey,
@@ -229,14 +229,14 @@ The encryption algorithm used by Secure Cell (by default) is AES-256. The length
 Secure Cell is available in 3 modes: 
 
 - **[Seal mode](#secure-cell-seal-mode)**: the mode that is the most secure and easy to use. This is your best choice most of the time.
-- **[Token protect mode](#secure-cell-token-protect-mode)**: the mode that is the most secure and easy to use. Also your best choice most of the time.
+- **[Token protect mode](#secure-cell-token-protect-mode)**: the mode that is the most secure and easy to use. Another perfect choice most of the time.
 - **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used carefully.
 
 You can [learn more](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) about the underlying considerations, limitations, and features.
 
-#### Initializing Secure Cell
+#### Initialising Secure Cell
 
-In order to initialize Secure Cell object you will need to provide master key as NSData:
+In order to initialise Secure Cell object you will need to provide master key as NSData:
 
 ```swift
 let masterKeyString = "UkVDMgAAAC13PCVZAKOczZXUpvkhsC+xvwWnv3CLmlG0Wzy8ZBMnT+2yx/dg"
@@ -245,7 +245,7 @@ let masterKeyData = Data(base64Encoded: masterKeyString)!
 
 #### Secure Cell Seal Mode
 
-Initialize encrypter/decrypter:
+Initialise encrypter/decrypter:
 
 ```swift
 guard let cellSeal = TSCellSeal(key: masterKeyData) else {
@@ -288,7 +288,7 @@ catch let error as NSError {
 
 #### Secure Cell Token-Protect Mode
 
-Initialize encrypter/decrypter:
+Initialise encrypter/decrypter:
 
 ```swift
 guard let cellToken = TSCellToken(key: masterKeyData) else {
@@ -333,7 +333,7 @@ catch let error as NSError {
 
 #### Secure Cell Context-Imprint Mode
 
-Initialize encrypter/decrypter:
+Initialise encrypter/decrypter:
 
 ```swift
 guard let contextImprint = TSCellContextImprint(key: masterKeyData) else {
@@ -399,7 +399,7 @@ Secure Session has two parts that are called client and server for the sake of s
 
 Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
 
-#### Initialize Secure Session
+#### Initialise Secure Session
 
 Client ID can be obtained from the server or is generated by the client. You can play with [Themis Interactive Simulator](https://themis.cossacklabs.com/interactive-simulator/setup/) to get the keys and simulate whole client-server communication.  
 
@@ -468,7 +468,7 @@ catch let error {
 }
 ```
 
-Client should send `connectionMessage`, get response and check if `isSessionEstablished` before sending payload.
+Client should send `connectionMessage`, get response, and check if `isSessionEstablished` before sending payload.
 
 ```swift
 let data: Data = ... // received server response data after sending "connectionMessage"

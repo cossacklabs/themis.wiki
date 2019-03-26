@@ -24,59 +24,77 @@ If you are looking for compatibility with older Node.js or nan, please refer to 
 
 ### Requirements
 
-In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages.  
+In addition to the common set of build tools,
+Themis currently requires either the [OpenSSL] or [LibreSSL] package
+with the developer version of the package
+(as it provides header files).
+In either case, we **strongly** recommend you using the most recent version of these packages.
+
+[OpenSSL]: https://www.openssl.org
+[LibreSSL]: http://www.libressl.org
 
 ### Installing stable version from packages
 
-1. Install [OpenSSL, LibreSSL or BoringSSL](https://github.com/cossacklabs/themis/wiki/What-is-Themis#getting-themis) as system libraries.
+The easiest way to install Themis is to use package managers.
 
-2. [Install Themis as system library](https://github.com/cossacklabs/themis/wiki/What-is-Themis#getting-themis) using your system's package manager.
+1. [Install OpenSSL, LibreSSL or BoringSSL][deps] as a system library.
+2. [Install Themis as a system library][packages] using your system's package manager.
+3. [Install JsThemis][jsthemis] wrapper via npm:
+   ```
+   npm install jsthemis
+   ```
 
-3. [Install jsthemis](https://www.npmjs.com/package/jsthemis) wrapper from npm.
+[deps]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#dependencies
+[packages]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#getting-themis
+[jsthemis]: https://www.npmjs.com/package/jsthemis
 
-```bash
-npm install jsthemis
+### Building latest version from source
+
+If the stable package version does not suite your needs
+you can manually build and install the latest version of Themis from source code.
+
+Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
+
 ```
-
-### Installing latest version from master branch
-
-```bash
 git clone https://github.com/cossacklabs/themis.git
 ```
 
-Note that the default installation process assumes the use of the standard LibreSSL/OpenSSL library and will install Themis to the standard /usr/lib and /usr/include locations.
+Note that the default installation process assumes
+the use of the standard LibreSSL/OpenSSL library
+and will install Themis to the standard `/usr/lib` and `/usr/include` locations.
 
-In a typical case, all you need to do is (depending on your rights, sudo might be necessary):
+In a typical case, all you need to do next is (with sudo as necessary):
 
-```bash
+```
 make install
 ```
 
-If your path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
+If you need to customize installation path or other options,
+please see [Building and installing][build].
 
-To build and run tests, you can use:
+[build]: https://github.com/cossacklabs/themis/wiki/Building-and-installing
 
-```bash
-make test
+You can install JsThemis afterwards:
+
+```
+make jsthemis_install
 ```
 
-To install, build and run jsthemis test suit, you can use:
+You can then run JsThemis test suite to verify the installation:
 
-```bash
-make jsthemis_install && make prepare_tests_all test_js
 ```
-
-All the tests need to be passed with no errors.
+make prepare_tests_all test_js
+```
 
 ### Importing Themis into your project
 
-Add:
+Add to your code:
 
 ```javascript
-var themis = require('jsthemis');
+var themis = require('jsthemis')
 ```
 
-to your code and you're good to go!
+and you're good to go!
 
 ## Examples
 

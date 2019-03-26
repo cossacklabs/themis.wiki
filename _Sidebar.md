@@ -9,6 +9,7 @@
     * [C++](CPP-Howto)
     * [Go](Go-HowTo)
     * [NodeJS](NodeJS-Howto)
+    * [Rust](Rust-Howto)
 
 - **[Usage Tips:](Usage-Tips)**
     * [Console Utils](Encrypt-Decrypt-Console-Utils)

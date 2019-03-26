@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The **ruby** extension provides access to the features and functions of the Themis cryptographic library:
+The **Ruby** extension provides access to the features and functions of the Themis cryptographic library:
 
 - **[Key generation](#keypair-generation)**: the creation of public/private key pairs, used in Secure Message and Secure Session.
 - **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on the key choice), AES GCM containers.
@@ -38,13 +38,13 @@ The easiest way to install Themis is to use package managers.
    gem install rbthemis
    ```
 
-⚠️ **Pay attention:**
-recently we have renamed gem to `rbthemis`.
+⚠️ **Important:**
+Recently we have renamed gem to `rbthemis`.
 If you were previously using an older version of rubythemis,
 please uninstall it from your system using `gem uninstall rubythemis`
 before installing `rbthemis`.
-This change affects only public gem name,
-function names and imports remains the same.
+This change affects only the public gem name,
+function names and imports remain the same.
 
 [deps]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#dependencies
 [packages]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#getting-themis
@@ -52,7 +52,7 @@ function names and imports remains the same.
 
 ### Building latest version from source
 
-If the stable package version does not suite your needs
+If the stable package version does not suit your needs,
 you can manually build and install the latest version of Themis from source code.
 
 Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
@@ -71,7 +71,7 @@ In a typical case, all you need to do next is (with sudo as necessary):
 make install
 ```
 
-If you need to customize installation path or other options,
+If you need to customise installation path or other options,
 please see [Building and installing][build].
 
 [build]: https://github.com/cossacklabs/themis/wiki/Building-and-installing
@@ -178,7 +178,7 @@ Description:
 - `Smessage`: encrypted secure message.
 
   - `initialize(private_key, peer_public_key)`<br/>
-    Initialize encrypted Secure Message object with **private_key** and **peer_public_key**.<br/>
+    Initialise encrypted Secure Message object with **private_key** and **peer_public_key**.<br/>
     Raises **ThemisError** on failure.
   - `wrap(message)`<br/>
     Encrypt **message**.<br/>
@@ -292,7 +292,7 @@ end
 Description:
 
 - `initialize(key, mode)`<br/>
-  Initialize Secure Cell object with master **key** and **mode**. Where _mode_ is one of:
+  Initialise Secure Cell object with master **key** and **mode**. Where _mode_ is one of:
   - `SEAL_MODE` - for Seal mode.
   - `TOKEN_PROTECT_MODE` - for Token-Protect mode.
   - `CONTEXT_IMPRINT_MODE` - for Context-Imprint mode.
@@ -390,7 +390,7 @@ Description:
   Raises **ThemisError** on failure.
 
 - `connect_request`<br/>
-  Create connection initialization message, send it to the peer.<br/>
+  Create connection initialisation message, send it to the peer.<br/>
   Raises **ThemisError** on failure.
 
 - `wrap(message)`<br/>
@@ -399,7 +399,7 @@ Description:
 
 - `unwrap(message)`<br/>
   Decrypts **message** from the peer.<br/>
-  Return a pair of status code and message. If status is `Themis::SEND_AS_IS` then the returned message is a connection reply that must be sent to the peer without any corrections. Otherwise it is a decrypted user message received from the peer.<br/>
+  Return a pair of status code and message. If the status is `Themis::SEND_AS_IS`, the returned message is a connection reply that must be sent to the peer without any corrections. Otherwise it is a decrypted user message received from the peer.<br/>
   Raises **ThemisError** on failure.
 
 #### Secure Session Workflow
@@ -416,7 +416,7 @@ Secure Session relies on the user to send/receive messages and retrieve the keys
 
 #### Wrap/Unwrap
 
-Initialize callbacks:
+Initialise callbacks:
 
 ```ruby
 class CallbacksForThemis < Themis::Callbacks
@@ -429,7 +429,7 @@ end
 
 ##### Secure Session client
 
-First, initialization:
+First, initialisation:
 
 ```ruby
 @callbacks = CallbacksForThemis.new
@@ -468,7 +468,7 @@ message = @session.unwrap(encrypted_message)
 
 ##### Secure Session server
 
-First, initialize everything:
+First, initialise everything:
 
 ```ruby
 @callbacks = CallbacksForThemis.new
@@ -526,11 +526,11 @@ end
 Description:
 
 - `initialize(shared_secret)`<br/>
-  Initialize Secure Comparator object with a **shared_secret** to compare.<br/>
+  Initialise Secure Comparator object with a **shared_secret** to compare.<br/>
   Raises **ThemisError** on failure.
 
 - `begin_compare`<br/>
-  Return a Secure Comparator initialization message.<br/>
+  Return a Secure Comparator initialisation message.<br/>
   Raises **ThemisError** on failure.
 
 - `proceed_compare(control_message)`<br/>
@@ -561,7 +561,7 @@ while @comparator.result == Themis::Scomparator::NOT_READY do
 end
 ``` 
 
-After the loop finishes the comparison is over and its result can be checked by calling `@comparator.result`.
+After the loop finishes, the comparison is over and its result can be checked by calling `@comparator.result`.
 
 #### Secure Comparator server 
 
@@ -575,6 +575,6 @@ while @comparator.result == Themis::Scomparator::NOT_READY do
 end
 ``` 
 
-After the loop finishes the comparison is over and its result can be checked by calling `@comparator.result`.
+After the loop finishes, the comparison is over and its result can be checked by calling `@comparator.result`.
 
 That's it! See the full example available in [docs/examples/ruby](https://github.com/cossacklabs/themis/tree/master/docs/examples/ruby).

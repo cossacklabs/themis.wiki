@@ -4,7 +4,7 @@ The easiest way to install Themis is to use package repositories.
 Themis Core library can be installed into your system from CossackLabs repositories.
 High-level language wrappers can be installed from language-specific repositories.
 
-All language wrappers (except for _Swift_ and _Objective-C_)
+Most language wrappers (except mobile)
 require the core Themis library to be installed in the system.
 Make sure to install the core library and its dependencies
 before installing language wrappers.
@@ -61,11 +61,11 @@ where
 
 We currently build packages for the following OS_NAME and RELEASE combinations:
 
-  - `debian wheezy` — Debian 7 "Wheezy"
   - `debian jessie` — Debian 8 "Jessie"
   - `debian stretch` — Debian 9 "Stretch"
   - `ubuntu trusty` — Ubuntu 14.04 LTS "Trusty Tahr"
   - `ubuntu xenial` — Ubuntu 16.04 LTS "Xenial Xerus"
+  - `ubuntu bionic` — Ubuntu 18.04 LTS "Bionic Beaver"
 
 For example, if you are running _Debian 9 "Stretch"_, run:
 
@@ -90,6 +90,8 @@ sudo apt-get install libthemis
 
 > Note: We build RPM packages only for x86_64,
 > 32-bit systems are not supported.
+
+CentOS 7 is supported.
 
 **1. Import Cossack Labs public key**
 
@@ -119,7 +121,7 @@ sudo yum install libthemis
 
 ### macOS
 
-Themis is available on macOS via Homebrew.
+Themis is available on macOS via Homebrew. macOS 10.12 - 10.14 are supported.
 
 **1. Add Cossack Labs tap**
 

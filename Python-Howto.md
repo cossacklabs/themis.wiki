@@ -44,7 +44,7 @@ The easiest way to install Themis is to use package managers.
 
 ### Building latest version from source
 
-If the stable package version does not suite your needs
+If the stable package version does not suit your needs
 you can manually build and install the latest version of Themis from source code.
 
 Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):

@@ -162,13 +162,24 @@ brew install libthemis
 Installing language-specific wrappers is done after you've installed the core library itself.
 Please check corresponding language tutorials for more details on how to use Themis in your language.
 
-<!--
-
 ### Android
 
-TODO: describe how to use maven
+Themis wrapper for Android is [available via **Maven**](https://bintray.com/cossacklabs/maven/themis).
+Just add the following lines to your build.gradle file:
 
--->
+```groovy
+repositories {
+    maven { url "https://dl.bintray.com/cossacklabs/maven/" }
+}
+
+dependencies {
+    // ....
+    implementation 'com.cossacklabs.com:themis:0.10.0'
+}
+```
+
+Please see [the language guide](Java-and-Android-Howto)
+to learn how to use Themis on Android.
 
 ### Go
 
@@ -300,7 +311,7 @@ just add the following line to your Cargo.toml file:
 
 ```toml
 [dependencies]
-themis = "*"    # or better: an explicit version, like "^0.11"
+themis = "0.11.0"
 ```
 
 > ⚠️ **Important:**

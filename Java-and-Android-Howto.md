@@ -12,167 +12,52 @@ The **Java / Android Themis** library provides access to the features and functi
 
 You can learn more about the Themis library in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
 
-## Examples
-
-* [Themis Java examples](https://github.com/cossacklabs/themis-java-examples) for Android and Desktop Java illustrate how to link library to the project and how to use it. It covers SecureCell, SecureMessage and SecureSession, and works with Themis Interactive Simulator web site.
-
-* [Building encrypted chat service with Themis and mobile websocket example](https://www.cossacklabs.com/building-secure-chat), which outlines stages necessary for building an encrypted chat service around a Ruby websocket server, with clients in iOS and Android. [Github repository](https://github.com/cossacklabs/mobile-websocket-example) with code for the post. It covers the usage of Secure Session / Secure Cell.
-
 ## Quickstart
 
 ### Install on Android
 
-1. Add bintray repository into your repositories from **`build.gradle`**
+Themis wrapper for Android is [available via **Maven**](https://bintray.com/cossacklabs/maven/themis).
+Just add the following lines to your `build.gradle` file:
 
-```
+```groovy
 repositories {
     google()
     jcenter()
+    // ...
     maven { url "https://dl.bintray.com/cossacklabs/maven/" }
 }
-```
 
-2. Link to themis from **`app/build.gradle`**
-
-```
 dependencies {
-    // ....
+    // ...
     implementation 'com.cossacklabs.com:themis:0.10.0'
 }
 ```
-#### Using Themis in your Android project
 
-```
-import com.cossacklabs.themis.*
-```
+Alternatively, you may wish to [build Android package from source](Building-and-Installing#android).
 
 ### Install on Desktop Java
 
-#### Requirements
+Installing Themis on desktop Java is a two-step process:
 
-In addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). JDK is also required for building a Java project. More information on getting and installing JDK is [here](https://docs.oracle.com/cd/E19182-01/820-7851/inst_cli_jdk_javahome_t/).
+1. [Install Themis Core library](Installing-Themis#installing-themis-core)
+   into your system.
+2. [Build and install JNI wrapper](Building-and-Installing#java)
+   from source code.
 
-#### Installing Themis and Themis JNI wrapper
+### Importing Themis
 
-Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
+After you have installed Themis wrapper,
+simply import its packages in your Java files:
 
-```bash
-git clone https://github.com/cossacklabs/themis.git
+```java
+import com.cossacklabs.themis.*;
 ```
-
-Note that the default installation method assumes the use of the standard LibreSSL/OpenSSL library and will install Themis to the standard /usr/lib and /usr/include locations.
-
-In a typical case, all you need to do is (depending on your rights, sudo might be necessary):
-
-```bash
-make install
-```
-
-If your path is different, please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for more details on how to change it.
-
-Install the Themis JNI wrapper:
-
-```bash
-make themis_jni
-```
-
-To build JNI code for Java, the build system needs to know the location of `jni.h` header. By default, it will be looking for the file in `$(JAVA_HOME)/include` directory. You may specify a different location by setting `JDK_INCLUDE_PATH` environment variable before running the `make` commands provided above.
-
-On Mac OS, you might need to explicitly point to Java headers:
-
-```
-export CFLAGS=-I/System/Library/Frameworks/JavaVM.framework/Headers
-make themis_jni
-```
-
-If you want to compile `themis_jni` with BoringSSL, make sure to install BoringSSL as described in [Building and installing section](https://github.com/cossacklabs/themis/wiki/Building-and-installing#boringssl), then run:    
-
-```bash
-make clean ENGINE=boringssl CRYPTO_ENGINE_PATH=boringssl ENGINE_INCLUDE_PATH=$BORINGSSL_HOME/boringssl/include ENGINE_LIB_PATH=$BORINGSSL_HOME/boringssl/build/crypto BUILD_PATH=build_with_boringssl_jni all install themis_jni
-```
-
-In the output folder (`/build`, you will see `libthemis_jni` shared library).
-
-To build and run core tests, you can use:
-
-```bash
-make test
-```
-
-All the tests need to be passed with no errors.
-
-#### Using Themis in your Java project
-
-Use reference `.java` files from [src/wrappers/themis/java/com/cossacklabs/themis](https://github.com/cossacklabs/themis/tree/master/src/wrappers/themis/java/com/cossacklabs/themis) in your project build system.
-
-```
-import com.cossacklabs.themis.*
-```
-
-<!---
-### Building Themis for Android
-
-#### A quick start using Docker
-
-If you have Docker and you just need to build Themis quickly, you can use our prebuilt `android-build` image:
-
-```bash
-docker run --rm -it -v $(pwd):/projects cossacklabs/android-build bash -c 'git clone https://github.com/cossacklabs/themis.git && cd themis && git submodule update --init && ./gradlew assembleRelease'
-```
-
-#### Requirements
-
-Themis for Android uses Gradle build system. A Gradle wrapper is included into the root directory of the project. Like the rest of the modern Android ecosystem, Themis uses BoringSSL as a cryptographic backend. BoringSSL is included as a submodule in the Themis repository.  
-
-You should install the latest [Android SDK tools/Android Studio](https://developer.android.com/studio/index.html), but you don't need full Android Studio to build Themis, just the command line SDK tools.
-
-#### Compile Themis AAR
-
-Specify paths to your SDK for Gradle:
-
-```bash
-export ANDROID_HOME=/path/to/android/sdk
-```
-
-Make sure your SDK has the necessary build tools and Android NDK:
-
-```bash
-$ANDROID_HOME/tools/bin/sdkmanager --update
-$ANDROID_HOME/tools/bin/sdkmanager 'build-tools;27.0.3' 'platforms;android-27' 'ndk-bundle'
-```
-
-Since BoringSSL is included as a submodule, make sure all the submodules are initialised in your cloned Themis repository:
-
-```bash
-git submodule update --init
-```
-
-Build Themis for Android (both Java and Native part):
-
-```bash
-./gradlew --info assembleRelease
-```
-
-It will create AAR (Android library project) ready to be used in your application in the `build/outputs/aar/` folder.
-
-If you want to use SecureSocket and SecureServerSocket classes, make sure you have declared INTERNET permission in your AndroidManifest.xml.
-
-To run Android tests, connect your device(s) and run (make sure ADB is enabled in settings):
-
-```bash
-./gradlew --info connectedAndroidTest
-```
-
-#### Using Themis in your Android project
-
-Import Themis AAR into your application project in Android Studio or reference it in your `gradle.build` file. More about using libraries [here](https://developer.android.com/studio/projects/android-library.html#AddDependency).
-
--->
-
 
 ## Examples
 
 * Android test cases (in the [tests directory](https://github.com/cossacklabs/themis/tree/master/tests/themis/wrappers/android/com/cossacklabs/themis/test)) are simple self-describing easy-to-understand examples of our APIs usage scenarios. Feel free to explore them.
+
+* [Themis Java examples](https://github.com/cossacklabs/themis-java-examples) for Android and Desktop Java illustrate how to link library to the project and how to use it. It covers SecureCell, SecureMessage and SecureSession, and works with Themis Interactive Simulator web site.
 
 * You can also read our blog post [Building Secure Chat server](https://www.cossacklabs.com/building-secure-chat), which includes Android client, implementation of Secure Session, and Secure Cell.
 

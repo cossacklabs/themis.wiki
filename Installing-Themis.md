@@ -38,8 +38,8 @@ You need to import the public key used by Cossack Labs to sign packages:
 wget -qO - https://pkgs.cossacklabs.com/gpg | sudo apt-key add -
 ```
 
-> Note: If you wish to validate key fingerprint,
-> it is: `29CF C579 AD90 8838 3E37 A8FA CE53 BCCA C8FF FACB`
+> Note: If you wish to validate key fingerprint, it is:<br/>
+> `29CF C579 AD90 8838 3E37 A8FA CE53 BCCA C8FF FACB`
 
 **2. Make sure APT supports HTTPS**
 
@@ -111,8 +111,8 @@ You need to import the public key used by Cossack Labs to sign packages:
 sudo rpm --import https://pkgs.cossacklabs.com/gpg
 ```
 
-> Note: If you wish to validate key fingerprint,
-> it is: `29CF C579 AD90 8838 3E37 A8FA CE53 BCCA C8FF FACB`
+> Note: If you wish to validate key fingerprint, it is:<br/>
+> `29CF C579 AD90 8838 3E37 A8FA CE53 BCCA C8FF FACB`
 
 **2. Add Yum repository for Cossack Labs**
 

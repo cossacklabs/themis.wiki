@@ -22,6 +22,12 @@ The easiest way to install Themis is to use package managers.
 
 1. [Install Themis Core as a system library](Installing-Themis#installing-themis-core)
    using your system's package manager.
+   > ⚠️ **Important:**
+   > GoThemis requires core Themis headers to be installed,
+   > therefore you need to install the development package:
+   > `libthemis-dev` for Debian and Ubuntu,
+   > `libthemis-devel` for RHEL and CentOS.
+
 2. Use `go get` to install GoThemis wrapper:
    ```bash
    go get github.com/cossacklabs/themis/gothemis/...

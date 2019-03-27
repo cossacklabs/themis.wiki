@@ -162,66 +162,208 @@ brew install libthemis
 ## Installing language wrappers
 
 ### JavaScript
-### PHP
 ### Objective-C
 ### Swift
-### Python
-### Ruby
 ### Rust
 
 -->
 
 ## Installing Themis wrappers
 
-Installing language-specific wrappers is done after you've installed the main library itself. Please check corresponding language tutorials for more details.
+Installing language-specific wrappers is done after you've installed the core library itself.
+Please check corresponding language tutorials for more details on how to use Themis in your language.
 
-### Python
+<!--
 
-> Note: You'll need to add `sudo` if you're installing it system-wide, not just in a dedicated user environment.
+### Android
 
-Just type:
+TODO: describe how to use maven
 
-    pip install pythemis
-
-### PHP
-
-In the Themis source directory, type:
-
-    make phpthemis_install
-
-This will build phpthemis.so extension for php. Now add:
-
-    extension=phpthemis.so
-
-to php.ini.
-
-### Ruby
-
-If Themis is already installed, type in console:
-
-     sudo gem install rbthemis
-
-In some environments rubythemis will install the main Themis library itself, but if it fails, or if Themis is not installed yet, you can install both Themis and rubythemis wrapper via make - just go to the Themis root directory and type:
-
-    make rubythemis_install
-
-### C++
-
-To install ThemisPP, type:
-
-    make themispp_install
-
-### NodeJS
-
-To install jsthemis, type:
-
-    npm install jsthemis
+-->
 
 ### Go
 
-Make sure that Themis is installed because Gothemis is a wrapper for Themis (uses CGO). Make sure that you have a working [Go installation](https://golang.org/doc/install) and your $GOPATH is set properly. Then just "go get" the code:
+GoThemis wrapper is available via **go get**.
+After you have installed the core library, just type
 
-    go get -u github.com/cossacklabs/themis/gothemis/...
+```
+go get github.com/cossacklabs/themis/gothemis/...
+```
+
+to install the latest version of GoThemis.
+
+> ⚠️ **Important:**
+> GoThemis requires core Themis headers to be installed,
+> therefore you need to install the _development_ package:
+> `libthemis-dev` for Debian and Ubuntu,
+> `libthemis-devel` for RHEL and CentOS.
+
+To switch to the stable version,
+visit the GoThemis package in GOPATH and check out the stable branch:
+
+```
+cd $GOPATH/src/github.com/cossacklabs/themis/gothemis
+git checkout stable
+```
+
+Please see [the language guide](Go-HowTo)
+to learn how to use Themis with Go.
+
+### JavaScript (Node.js)
+
+JsThemis wrapper is [available on **npm**](https://www.npmjs.com/package/jsthemis).
+After you have installed the core library, just type
+
+```
+npm install jsthemis
+```
+
+to install JsThemis.
+
+> ⚠️ **Important:**
+> JsThemis requires core Themis headers to be installed,
+> therefore you need to install the _development_ package:
+> `libthemis-dev` for Debian and Ubuntu,
+> `libthemis-devel` for RHEL and CentOS.
+
+Please see [the language guide](NodeJS-Howto)
+to learn how to use Themis with JavaScript.
+
+### PHP
+
+Themis extension for PHP is available via the same package repositories as the core library.
+You can install it using your system package manager.
+
+Debian, Ubuntu:
+
+```
+sudo apt-get install libphpthemis-php7.0
+```
+
+RHEL, CentOS:
+
+```
+sudo yum install libphpthemis-php7.0
+```
+
+PHP extension is not available on macOS yet,
+you will have to [build it from source](Building-and-Installing#php).
+
+You can then verify if PHPThemis is correctly installed by running
+
+```
+php --ri phpthemis
+```
+
+Please see [the language guide](PHP-Howto)
+to learn how to use Themis with PHP.
+
+### Python
+
+PyThemis wrapper is [available on **pip**](https://pypi.org/project/pythemis/).
+After you have installed the core library, just type
+
+```
+pip install pythemis
+```
+
+to install PyThemis.
+
+> Note:
+> You'll need to add `sudo` if you're installing it system-wide,
+> not just in a dedicated or virtual user environment.
+
+Please see [the language guide](Python-Howto)
+to learn how to use Themis with Python.
+
+### Ruby
+
+RubyThemis wrapper is [available on **RubyGems**](https://rubygems.org/gems/rbthemis).
+After you have installed the core library, just type
+
+```
+gem install rbthemis
+```
+
+to install RubyThemis.
+
+> Note:
+> You'll need to add `sudo` if you're installing it system-wide,
+> not just in a dedicated or virtual user environment.
+
+> ⚠️ **Important:**
+> Recently we have renamed gem to `rbthemis`.
+> If you were previously using an older version called _rubythemis_,
+> please uninstall it from your system using
+> ```
+> gem uninstall rubythemis
+> ```
+> before installing `rbthemis`.
+
+Please see [the language guide](Ruby-Howto)
+to learn how to use Themis with Ruby.
+
+### Rust
+
+RustThemis wrapper is [available on **crates.io**](https://crates.io/crates/themis).
+After you have installed the core library,
+just add the following line to your Cargo.toml file:
+
+```toml
+[dependencies]
+themis = "*"    # or better: an explicit version, like "^0.11"
+```
+
+> ⚠️ **Important:**
+> RustThemis requires core Themis headers to be installed,
+> therefore you need to install the _development_ package:
+> `libthemis-dev` for Debian and Ubuntu,
+> `libthemis-devel` for RHEL and CentOS.
+
+Please see [the language guide](Rust-Howto)
+to learn how to use Themis with Rust.
+
+### Swift and Objective-C
+
+Themis wrapper for iOS and macOS is [available on **CocoaPods**](https://cocoapods.org/pods/themis).
+Just add the following lines to your Podfile:
+
+```ruby
+source 'https://github.com/cossacklabs/Podspecs.git'
+pod 'themis'
+```
+
+and run
+
+```
+pod install
+```
+
+to install Themis.
+
+Themis is also available via **Carthage**.
+Just add the following line to your Cartfile:
+
+```
+github "cossacklabs/themis"
+```
+
+and run
+
+```
+carthage update
+```
+
+to install Themis.
+
+Please see the language guides to learn how to use Themis
+with [Swift](Swift-Howto)
+or [Objective-C](Objective-C-Howto).
+
+<!--
+
+Installing from source.
+
 
 ### Android
 
@@ -272,14 +414,29 @@ To run Android tests, connect your device(s) and run (make sure ADB is enabled i
 ./gradlew --info -Pboringssl_path=$BORINGSSL_HOME/boringssl connectedAndroidTest
 ```
 
-### iOS/OSX
+### C++
 
-Themis for iOS/OSX uses [Cocoapods](https://cocoapods.org/) dependency manager.
+To install ThemisPP, type:
 
-To add Themis support to your XCode project, add the next line to Podfile:
+    make themispp_install
 
-    pod 'themis'
 
-and run
+### PHP
 
-    pod install
+In the Themis source directory, type:
+
+    make phpthemis_install
+
+This will build phpthemis.so extension for php. Now add:
+
+    extension=phpthemis.so
+
+to php.ini.
+
+### Ruby
+
+In some environments rubythemis will install the main Themis library itself, but if it fails, or if Themis is not installed yet, you can install both Themis and rubythemis wrapper via make - just go to the Themis root directory and type:
+
+    make rubythemis_install
+
+-->

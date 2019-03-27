@@ -35,7 +35,7 @@ The easiest way to install Themis is to use package managers.
 2. [Install Themis as a system library][packages] using your system's package manager.
 3. [Install PyThemis][pythemis] wrapper via pip:
    ```
-   pip install pyhemis
+   pip install pythemis
    ```
 
 [deps]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#dependencies

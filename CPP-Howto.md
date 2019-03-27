@@ -46,7 +46,7 @@ is to simply copy its header files into your project.
 
 ### Building latest version from source
 
-If the stable package version does not suite your needs
+If the stable package version does not suit your needs
 you can manually build and install the latest version of Themis from source code.
 
 Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):

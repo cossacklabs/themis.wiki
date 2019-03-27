@@ -31,9 +31,8 @@ In either case, we **strongly** recommend you using the most recent version of t
 
 The easiest way to install Themis is to use package managers.
 
-1. [Install OpenSSL, LibreSSL or BoringSSL][deps] as a system library.
-2. [Install Themis as a system library][packages] using your system's package manager.
-3. [Install PyThemis][pythemis] wrapper via pip:
+1. [Install Themis as a system library][packages] using your system's package manager.
+2. [Install PyThemis][pythemis] wrapper via pip:
    ```
    pip install pythemis
    ```

@@ -19,8 +19,10 @@ then you may share the transport callbacks between multiple Secure Session objec
 and between multiple threads,
 provided that your callback implementation is correctly synchronized internally.
 
-_Secure Session_ in [send/receive mode](Secure-Session-cryptosystem#usage-modes)
-requires individual transport object that must never be shared between multiple threads.
+_Secure Sessions_ in [send/receive mode](Secure-Session-cryptosystem#usage-modes)
+requires individual transport objects that must never be shared
+between multiple Secure Sessions
+(and by extension, between several threads).
 
 ## Crypto backends
 

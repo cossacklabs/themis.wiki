@@ -20,7 +20,33 @@ You can learn more about the Themis library in our [general documentation](https
 
 ## Quickstart
 
-### Building Themis for Java
+### Install on Android
+
+1. Add bintray repository into your repositories from **`build.gradle`**
+
+```
+repositories {
+    google()
+    jcenter()
+    maven { url "https://dl.bintray.com/cossacklabs/maven/" }
+}
+```
+
+2. Link to themis from **`app/build.gradle`**
+
+```
+dependencies {
+    // ....
+    implementation 'com.cossacklabs.com:themis:0.10.0'
+}
+```
+#### Using Themis in your Android project
+
+```
+import com.cossacklabs.themis.*
+```
+
+### Install on Desktop Java
 
 #### Requirements
 
@@ -59,7 +85,7 @@ export CFLAGS=-I/System/Library/Frameworks/JavaVM.framework/Headers
 make themis_jni
 ```
 
-If you want to compile themis_jni with BoringSSL, make sure to install BoringSSL as described in [Building and installing section](https://github.com/cossacklabs/themis/wiki/Building-and-installing#boringssl), then run:    
+If you want to compile `themis_jni` with BoringSSL, make sure to install BoringSSL as described in [Building and installing section](https://github.com/cossacklabs/themis/wiki/Building-and-installing#boringssl), then run:    
 
 ```bash
 make clean ENGINE=boringssl CRYPTO_ENGINE_PATH=boringssl ENGINE_INCLUDE_PATH=$BORINGSSL_HOME/boringssl/include ENGINE_LIB_PATH=$BORINGSSL_HOME/boringssl/build/crypto BUILD_PATH=build_with_boringssl_jni all install themis_jni
@@ -79,6 +105,11 @@ All the tests need to be passed with no errors.
 
 Use reference `.java` files from [src/wrappers/themis/java/com/cossacklabs/themis](https://github.com/cossacklabs/themis/tree/master/src/wrappers/themis/java/com/cossacklabs/themis) in your project build system.
 
+```
+import com.cossacklabs.themis.*
+```
+
+<!---
 ### Building Themis for Android
 
 #### A quick start using Docker
@@ -135,6 +166,9 @@ To run Android tests, connect your device(s) and run (make sure ADB is enabled i
 #### Using Themis in your Android project
 
 Import Themis AAR into your application project in Android Studio or reference it in your `gradle.build` file. More about using libraries [here](https://developer.android.com/studio/projects/android-library.html#AddDependency).
+
+-->
+
 
 ## Examples
 

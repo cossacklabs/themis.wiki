@@ -16,36 +16,24 @@ There are also example console utils available for the Go wrapper for Themis (as
 
 ## Quickstart
 
-### Requirements
-
-In addition to the common set of build tools,
-Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](https://www.libressl.org) package
-with the developer version of the package
-(as it provides header files).
-In either case, we **strongly** recommend you using the most recent version of these packages.
-
 ### Installing stable version from packages
 
 The easiest way to install Themis is to use package managers.
 
-1. [Install OpenSSL, LibreSSL or BoringSSL](https://github.com/cossacklabs/themis/wiki/What-is-Themis#dependencies) as a system library.
-2. [Install Themis as a system library](https://github.com/cossacklabs/themis/wiki/What-is-Themis#getting-themis) using your system's package manager.
-3. Use `go get` to install GoThemis wrapper.
+1. [Install Themis Core as a system library](Installing-Themis#installing-themis-core)
+   using your system's package manager.
+2. Use `go get` to install GoThemis wrapper:
+   ```bash
+   go get github.com/cossacklabs/themis/gothemis/...
+   ```
 
-### Installing GoThemis with `go get`
+#### Switching version of GoThemis
 
-If you have [proper Go installation](https://golang.org/doc/install) and GOPATH set
-then just `go get` to install the latest development version:
+If you have [proper Go installation](https://golang.org/doc/install) and GOPATH set,
+visit the GoThemis package in GOPATH and check out the specific branch.
+For example, to get the latest stable version of GoThemis:
 
-```
-go get github.com/cossacklabs/themis/gothemis/...
-```
-
-However, most of the time you should use the latest _stable_ version instead.
-To switch to the stable version,
-visit the GoThemis package in GOPATH and check out the `stable` branch:
-
-```
+```bash
 cd $GOPATH/src/github.com/cossacklabs/themis/gothemis
 git checkout stable
 ```
@@ -54,36 +42,15 @@ git checkout stable
 
 ### Building latest version from source
 
-If the stable package version does not suit your needs
+If the stable package version does not suit your needs,
 you can manually build and install the latest version of Themis from source code.
 
-Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
-
-```
-git clone https://github.com/cossacklabs/themis.git
-```
-
-Note that the default installation process assumes
-the use of the standard LibreSSL/OpenSSL library
-and will install Themis to the standard `/usr/lib` and `/usr/include` locations.
-
-In a typical case, all you need to do next is (with sudo as necessary):
-
-```
-make install
-```
-
-If you need to customise installation path or other options,
-please see [Building and installing][(https://github.com/cossacklabs/themis/wiki/Building-and-installing): 
-
-After that use `go get` to install GoThemis
-[as described above](#installing-gothemis-with-go-get).
-
-Then you can run GoThemis test suite to verify the installation:
-
-```
-make prepare_tests_all test_go
-```
+1. [Build and install Themis Core library](Building-and-Installing)
+   into your system.
+2. Use `go get -u` to install the latest version of GoThemis wrapper:
+   ```bash
+   go get -u github.com/cossacklabs/themis/gothemis/...
+   ```
 
 ### Importing Themis into your project
 

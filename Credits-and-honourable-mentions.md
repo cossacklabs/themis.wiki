@@ -5,7 +5,8 @@ Significant contributions by Ignat Korchagin ([secumod](https://github.com/secum
 A special thank you goes to the awesome contributors that help us make Themis better:
 
 - [deszip](https://github.com/deszip) for updating jsthemis ([#326](https://github.com/cossacklabs/themis/pull/326));
-- [ilammy](https://github.com/ilammy) for making rust-themis wrapper, and improving Themis core;
+- [ilammy](https://github.com/ilammy) for making Rust Themis wrapper, and improving Themis core, and numerous updates all the way around;
+- [movie-travel-code](https://github.com/movie-travel-code) for finding a possible null pointer deference caused by the misusage of short-circuit evaluation ([#314](https://github.com/cossacklabs/themis/pull/314)).
 - [valeriyvan](https://github.com/valeriyvan) for numerous updates in iOS wrapper and examples;
 - [bryongloden](https://github.com/bryongloden) for numerous changes and suggestions;
 - maybe you?

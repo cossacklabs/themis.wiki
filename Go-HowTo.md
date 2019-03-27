@@ -19,28 +19,22 @@ There are also example console utils available for the Go wrapper for Themis (as
 ### Requirements
 
 In addition to the common set of build tools,
-Themis currently requires either the [OpenSSL] or [LibreSSL] package
+Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](https://www.libressl.org) package
 with the developer version of the package
 (as it provides header files).
 In either case, we **strongly** recommend you using the most recent version of these packages.
-
-[OpenSSL]: https://www.openssl.org
-[LibreSSL]: http://www.libressl.org
 
 ### Installing stable version from packages
 
 The easiest way to install Themis is to use package managers.
 
-1. [Install OpenSSL, LibreSSL or BoringSSL][deps] as a system library.
-2. [Install Themis as a system library][packages] using your system's package manager.
+1. [Install OpenSSL, LibreSSL or BoringSSL](https://github.com/cossacklabs/themis/wiki/What-is-Themis#dependencies) as a system library.
+2. [Install Themis as a system library](https://github.com/cossacklabs/themis/wiki/What-is-Themis#getting-themis) using your system's package manager.
 3. Use `go get` to install GoThemis wrapper.
-
-[deps]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#dependencies
-[packages]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#getting-themis
 
 ### Installing GoThemis with `go get`
 
-If you have [proper Go installation][install-go] and GOPATH set
+If you have [proper Go installation](https://golang.org/doc/install) and GOPATH set
 then just `go get` to install the latest development version:
 
 ```
@@ -57,8 +51,6 @@ git checkout stable
 ```
 
 <!-- TODO: describe Go 1.11 modules here instead of this workaround, once we support them -->
-
-[install-go]: https://golang.org/doc/install
 
 ### Building latest version from source
 
@@ -81,10 +73,8 @@ In a typical case, all you need to do next is (with sudo as necessary):
 make install
 ```
 
-If you need to customize installation path or other options,
-please see [Building and installing][build].
-
-[build]: https://github.com/cossacklabs/themis/wiki/Building-and-installing
+If you need to customise installation path or other options,
+please see [Building and installing][(https://github.com/cossacklabs/themis/wiki/Building-and-installing): 
 
 After that use `go get` to install GoThemis
 [as described above](#installing-gothemis-with-go-get).
@@ -213,7 +203,7 @@ Secure Cell is available in 3 modes:
 
 You can [learn more](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) about the underlying considerations, limitations, and features.
 
-#### Initializing Secure Cell
+#### Initialising Secure Cell
 
 Create `SecureCell` object to protect your data:
 
@@ -230,7 +220,7 @@ secureCell := cell.New(secretKey, cell.ModeSeal)
 
 #### Secure Cell Seal Mode
 
-Initialize cell:
+Initialise cell:
 
 ```golang
 secureCell := cell.New(secretKey, cell.ModeSeal)
@@ -255,7 +245,7 @@ data, err := secureCell.Unprotect(protectedData, nil, context)
 
 #### Secure Cell Token-Protect Mode
 
-Initialize cell:
+Initialise cell:
 
 ```golang
 secureCell := cell.New(secretKey, cell.ModeTokenProtect)
@@ -280,7 +270,7 @@ data, err := secureCell.Unprotect(protectedData, additionalData, context)
 
 ##### Secure Cell Context-Imprint Mode
 
-Initialize cell:
+Initialise cell:
 
 ```golang
 secureCell := cell.New(secretKey, cell.ModeContextImprint)
@@ -398,7 +388,7 @@ if sendPeer {
 }
 ```
 
-5. When protocol negotiation completes, you may send encrypted data to your peer:
+5. When the protocol negotiation ends, you may send encrypted data to your peer:
 
 ```golang
 wrappedData, err := session.Wrap(yourData);

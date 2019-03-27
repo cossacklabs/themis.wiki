@@ -205,16 +205,78 @@ in safe environments.)
   - `2048` **(used by default)**
   - `4096`
 
-<!--
+## Building Themis wrappers
 
-## Building language wrappers
+### Android
+
+Themis uses BoringSSL with Android.
+
+First of all, compile BoringSSL on your machine, as [mentioned above](#boringssl).
+
+> Note: Don't forget to copy `$BORINGSSL_HOME/build/crypto/decrepit/libdecrepit.a`
+> into `$BORINGSSL_HOME/build/crypto` folder.
+
+To build BoringSSL for Android, use the following [instructions](https://boringssl.googlesource.com/boringssl/+/HEAD/BUILDING.md#Building-for-Android). When using Debian, you might also have to install some of the tools listed [here](https://github.com/cossacklabs/themis/blob/master/.circleci/config.yml#L9), notably `cmake`, `build-essential`, `ninja-build`.
+
+> Note: If you feel confused building BoringSSL, you might check the instructions provided below (this is what we use).
+
+```bash
+cd $BORINGSSL_HOME/boringssl && mkdir build-x86 && cd build-x86 && cmake -DANDROID_ABI=x86 -DCMAKE_TOOLCHAIN_FILE=../third_party/android-cmake/android.toolchain.cmake -DANDROID_NATIVE_API_LEVEL=26 -GNinja .. && ninja -j 20
+
+cd $BORINGSSL_HOME/boringssl && mkdir build-armeabi-v7a && cd build-armeabi-v7a && cmake -DANDROID_ABI=armeabi-v7a -DCMAKE_TOOLCHAIN_FILE=../third_party/android-cmake/android.toolchain.cmake -DANDROID_NATIVE_API_LEVEL=26 -GNinja .. && ninja -j 20
+
+cd $BORINGSSL_HOME/boringssl && mkdir build-arm64-v8a && cd build-arm64-v8a && cmake -DANDROID_ABI=arm64-v8a -DCMAKE_TOOLCHAIN_FILE=../third_party/android-cmake/android.toolchain.cmake -DANDROID_NATIVE_API_LEVEL=26 -GNinja .. && ninja -j 20
+```
+However, consider checking the latest instructions version we use in the [circle.yml](https://github.com/cossacklabs/themis/blob/master/circle.yml) file.
+
+
+Themis for Android uses Gradle build system. A Gradle wrapper is included in the root directory of the project.
+
+You should install the latest [Android SDK](https://developer.android.com/sdk/index.html) and [Android NDK](https://developer.android.com/tools/sdk/ndk/index.html).
+
+Next, specify the paths to your SDK and NDK for Gradle:
+
+    export ANDROID_HOME=/path/to/android/sdk
+    export ANDROID_NDK_ROOT=/path/to/android/ndk
+    export ANDROID_NDK=$ANDROID_NDK_ROOT
+
+Finally, build Themis with BoringSSL (both Java and Native part):
+
+```bash
+./gradlew --info -Pboringssl_path=$BORINGSSL_HOME/boringssl build
+```
+
+It will build AAR (Android library project) ready for use in your application. AAR libraries are located in the `build/outputs/aar/` folder.
+
+If you want to use SecureSocket and SecureServerSocket classes, make sure you have declared the INTERNET permission in your AndroidManifest.xml.
+
+To run Android tests, connect your device(s) and run (make sure ADB is enabled in settings):
+
+```bash
+./gradlew --info -Pboringssl_path=$BORINGSSL_HOME/boringssl connectedAndroidTest
+```
 
 ### C++
-### Java
-### JavaScript
-### PHP
-### Python
-### Ruby
-### Rust
 
--->
+To install ThemisPP, type:
+
+    make themispp_install
+
+### PHP
+
+In the Themis source directory, type:
+
+    make phpthemis_install
+
+This will build phpthemis.so extension for php. Now add:
+
+    extension=phpthemis.so
+
+to php.ini.
+
+
+### Ruby
+
+In some environments rubythemis will install the main Themis library itself, but if it fails, or if Themis is not installed yet, you can install both Themis and rubythemis wrapper via make - just go to the Themis root directory and type:
+
+    make rubythemis_install

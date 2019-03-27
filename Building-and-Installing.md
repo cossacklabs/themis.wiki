@@ -258,25 +258,97 @@ To run Android tests, connect your device(s) and run (make sure ADB is enabled i
 
 ### C++
 
-To install ThemisPP, type:
+After building and installing the core library,
+use the following line to install ThemisPP:
 
-    make themispp_install
+```bash
+make themispp_install
+```
+
+You can then run ThemisPP test suite to verify the installation:
+
+```bash
+make themispp_test test_cpp
+```
+
+### JavaScript
+
+After building and installing the core library,
+use the following line to install JsThemis:
+
+```bash
+make jsthemis_install
+```
+
+You can then run JsThemis test suite to verify the installation:
+
+```bash
+make prepare_tests_all test_js
+```
 
 ### PHP
 
-In the Themis source directory, type:
+After building and installing the core library,
+use the following line to install PHPThemis:
 
-    make phpthemis_install
+```bash
+make phpthemis_install
+```
 
-This will build phpthemis.so extension for php. Now add:
+This will build and install `phpthemis.so` to the standard Zend extension directory.
 
-    extension=phpthemis.so
+You will need to add the following line to your `php.ini` file
+in order to enable Themis extension:
 
-to php.ini.
+```
+extension=phpthemis.so
+```
 
+You can then verify if PHPThemis is correctly installed using
+
+```bash
+php --ri phpthemis
+```
+
+PHPThemis test suite can be run like this:
+
+```bash
+make prepare_tests_all test_php
+```
+
+### Python
+
+After building and installing the core library,
+use the following line to install PyThemis:
+
+```bash
+make pythemis_install
+```
+
+You can then run PyThemis test suite to verify the installation:
+
+```bash
+make prepare_tests_all test_python
+```
 
 ### Ruby
 
-In some environments rubythemis will install the main Themis library itself, but if it fails, or if Themis is not installed yet, you can install both Themis and rubythemis wrapper via make - just go to the Themis root directory and type:
+After building and installing the core library,
+use the following line to install RubyThemis:
 
-    make rubythemis_install
+```bash
+make rubythemis_install
+```
+
+If you want to install RubyThemis into the user folder,
+use GEM_INSTALL_OPTIONS:
+
+```bash
+GEM_INSTALL_OPTIONS=--user-install make rubythemis_install
+```
+
+You can then run RubyThemis test suite to verify the installation:
+
+```bash
+make prepare_tests_all test_ruby
+```

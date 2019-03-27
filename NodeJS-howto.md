@@ -25,32 +25,25 @@ If you are looking for compatibility with older Node.js or nan, please refer to 
 ### Requirements
 
 In addition to the common set of build tools,
-Themis currently requires either the [OpenSSL] or [LibreSSL] package
+Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](https://www.libressl.org) package
 with the developer version of the package
 (as it provides header files).
 In either case, we **strongly** recommend you using the most recent version of these packages.
-
-[OpenSSL]: https://www.openssl.org
-[LibreSSL]: http://www.libressl.org
 
 ### Installing stable version from packages
 
 The easiest way to install Themis is to use package managers.
 
-1. [Install OpenSSL, LibreSSL or BoringSSL][deps] as a system library.
-2. [Install Themis as a system library][packages] using your system's package manager.
-3. [Install JsThemis][jsthemis] wrapper via npm:
+1. [Install OpenSSL, LibreSSL or BoringSSL](https://github.com/cossacklabs/themis/wiki/What-is-Themis#dependencies) as a system library.
+2. [Install Themis as a system library](https://github.com/cossacklabs/themis/wiki/What-is-Themis#getting-themis) using your system's package manager.
+3. [Install JsThemis](https://www.npmjs.com/package/jsthemis) wrapper via npm:
    ```
    npm install jsthemis
    ```
 
-[deps]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#dependencies
-[packages]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#getting-themis
-[jsthemis]: https://www.npmjs.com/package/jsthemis
-
 ### Building latest version from source
 
-If the stable package version does not suite your needs
+If the stable package version does not suit your needs
 you can manually build and install the latest version of Themis from source code.
 
 Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
@@ -69,10 +62,8 @@ In a typical case, all you need to do next is (with sudo as necessary):
 make install
 ```
 
-If you need to customize installation path or other options,
-please see [Building and installing][build].
-
-[build]: https://github.com/cossacklabs/themis/wiki/Building-and-installing
+If you need to customise installation path or other options,
+please see [Building and installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing).
 
 You can install JsThemis afterwards:
 
@@ -298,7 +289,7 @@ function SecureCellContextImprint(key) {
 Description:
 
 - `new SecureCellSeal(key)`<br/>
-  Initialize Secure Cell in _seal mode_ with master **key** Buffer (must be non-empty).
+  Initialise Secure Cell in _seal mode_ with master **key** Buffer (must be non-empty).
 
   - `encrypt(message, [context])`<br/>
     Encrypt **message** with additional **context** (optional argument).<br/>
@@ -311,7 +302,7 @@ Description:
     Raises **Error** on failure. 
 
 - `SecureCellTokenProtect(key)`<br/>
-  Initialize Secure Cell in _token-protect mode_ with master **key** Buffer (must be non-empty).
+  Initialise Secure Cell in _token-protect mode_ with master **key** Buffer (must be non-empty).
 
   - `encrypt(message, [context])`<br/>
     Encrypt **message** with additional **context** (optional argument).<br/>
@@ -324,7 +315,7 @@ Description:
     Raises **Error** on failure. 
 
 - `SecureCellContextImprint(key)`
-  Initialize Secure Cell in _context-imprint mode_ with master **key** Buffer (must be non-empty).
+  Initialise Secure Cell in _context-imprint mode_ with master **key** Buffer (must be non-empty).
 
   - `encrypt(message, context)`<br/>
     Encrypt **message** with mandatory **context**.<br/>
@@ -402,7 +393,7 @@ function SecureSession(id, private_key, get_pub_key_by_id) {
 Description:
 
 - `new SecureSession(id, private_key, get_pub_key_by_id)`<br/>
-  Initialize Secure Session with peer **id**, **private_key** and a **get_pub_key_by_id** callback.<br/>
+  Initialise Secure Session with peer **id**, **private_key** and a **get_pub_key_by_id** callback.<br/>
   The callback is `function(peer_id)` that gets _Buffer_ with remote peer ID and should returns public key for it (or `null`).<br/>
   Raises **Error** on failure.
 
@@ -410,7 +401,7 @@ Description:
   Checks if the connection has been established.
 
 - `connectRequest()`<br/>
-  Return connection initialization message as a _Buffer_. Send it to the server.<br/>
+  Return connection initialisation message as a _Buffer_. Send it to the server.<br/>
   Raises **Error** on failure.
 
 - `wrap(message)`<br/>
@@ -430,7 +421,7 @@ Secure Session relies on user to send and receive messages outside of the sessio
 
 #### Secure Session client
 
-First, initialization:
+First, initialisation:
 
 ```javascript
 var client_session = new themis.SecureSession(client_id, client_keypair.private(),
@@ -464,7 +455,7 @@ var message = client_session.unwrap(encrypted_message)
 
 #### Secure Session server
 
-First, initialize everything:
+First, initialise everything:
 
 ```javascript
 var server_session = new themis.SecureSession(server_id, server_keypair.private(),
@@ -502,7 +493,7 @@ function SecureComparator(sharedSecret) {
 Description:
 
 - `new SecureComparator(shared_secret)`<br/>
-  Initializes secure comparison for provided **shared_secret**.<br/>
+  Initialises secure comparison for provided **shared_secret**.<br/>
   Raises **Error** on failure.
 
 - `beginCompare()`<br/>

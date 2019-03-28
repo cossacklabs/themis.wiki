@@ -86,13 +86,6 @@ Import necessary functions and you're good to go:
 use themis::keygen::gen_ec_key_pair;
 ```
 
-If you're still using Rust 2015 edition,
-you need to add the following line to your source as well:
-
-```rust
-extern crate themis;
-```
-
 ## Examples
 
 There are some examples in the [docs/examples/rust](https://github.com/cossacklabs/themis/tree/master/docs/examples/rust) directory.

@@ -175,48 +175,6 @@ In addition to the `ENGINE` variable
 you need to set the `ENGINE_INCLUDE_PATH` and `ENGINE_LIB_PATH` variables as well.
 Note that **both** `libcrypto.a` and `libdecrepit.a` have to be located in `ENGINE_LIB_PATH`.
 
-#### Cryptographic algorithms
-
-Themis is designed to be algorithm-agnostic
-thanks to its special abstraction layer,
-[Soter](https://github.com/cossacklabs/themis/wiki/Soter).
-It could be built with custom ciphers
-or cipher implementations specific to your regulatory needs
-or to the available implementations in your environment.
-There are two ways you can alter these parameters:
-for the symmetric algorithm,
-there is a variable that points libsoter to a specific function picked at the compilation time.
-
-Authenticated symmetric algorithm is selected by the `AUTH_SYM_ALG` variable.
-(Only AES in GCM mode is currently available.)
-
-  - `THEMIS_AUTH_SYM_ALG_AES_256_GCM` **(used by default)**
-  - `THEMIS_AUTH_SYM_ALG_AES_128_GCM`
-  - `THEMIS_AUTH_SYM_ALG_AES_192_GCM`
-
-General symmetric algorithm is selected by the `SYM_ALG` variable.
-(Only AES in CTR mode is currently available.)
-
-  - `THEMIS_SYM_ALG_AES_256_CTR` **(used by default)**
-  - `THEMIS_SYM_ALG_AES_128_CTR`
-  - `THEMIS_SYM_ALG_AES_192_CTR`
-
-As for asymmetric algorithms,
-we're still working on making them switchable during compilation.
-Currently, for most of the asymmetric operations,
-the algorithm is selected by the key type you feed into it
-(either RSA or EC key, defined when the keypair is generated).
-
-However, for RSA you can change the key length at compilation time
-using the `RSA_KEY_LENGTH` variable.
-(We strongly insist that using a key length less than 2048
-should only be done due to performance considerations,
-in safe environments.)
-
-  - `1024`
-  - `2048` **(used by default)**
-  - `4096`
-
 ## Building Themis wrappers
 
 Instructions for building wrappers assume that

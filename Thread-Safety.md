@@ -66,7 +66,7 @@ Individual language wrappers may have additional thread safety considerations de
 
 _Secure Cell_ and _Secure Message_ objects are **not thread-safe** in C++,
 contrary to other language wrappers.
-You must never use on the same object from multiple threads.
+You must never use the same object from multiple threads.
 
 <!--
 

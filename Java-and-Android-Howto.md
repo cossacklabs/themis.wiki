@@ -29,7 +29,7 @@ repositories {
 
 dependencies {
     // ...
-    implementation 'com.cossacklabs.com:themis:0.10.0'
+    implementation 'com.cossacklabs.com:themis:0.11.0'
 }
 ```
 

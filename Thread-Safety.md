@@ -1,6 +1,6 @@
 # Thread Safety
 
-Themis as a library is safe to use from multiple threads.
+Themis as a library is safe to use from multiple threads for non-interactive crypto systems (Secure Cell and Secure Message), and not a threat safe for interactive protocols (Secure Comparator and Secure Session).
 However, access to individual shared objects may need to be synchronized
 by your application locks.
 

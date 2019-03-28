@@ -41,6 +41,12 @@ You can install it using your system package manager.
 PHP extension is not available on _macOS_ yet,
 you will have to [build it from source code](Building-and-Installing#php).
 
+You can verify if PHPThemis is correctly installed by running
+
+```
+php --ri phpthemis
+```
+
 ### Building latest version from source
 
 If the stable package version does not suit your needs,

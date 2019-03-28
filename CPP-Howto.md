@@ -12,6 +12,10 @@ The **Themispp** extension provides access to the features and functions of the 
 
 You can learn more about the Themis library in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
 
+## Supported versions
+
+C++03, C++11, C++14 are tested and supported.
+
 ## Quickstart
 
 ### Installing stable version from packages

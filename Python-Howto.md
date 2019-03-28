@@ -14,6 +14,10 @@ You can learn more about the Themis library in our [general documentation](https
 
 There are also example console utils available for the Python wrapper for Themis (as well as for some other wrappers — see the full list [here](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#availability)). They help understand the specific mechanics of encryption/decryption processes of this specific wrapper. You can find the example console utils for the Python wrapper [here](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#python).
 
+## Supported versions
+
+pythemis is tested on various python versions – starting 2.7 to 3.5 and higher.
+
 ## Quickstart
 
 ### Installing stable version from pip

@@ -26,6 +26,10 @@ Secure Message comes in two flavours: **signed message** (integrity and authenti
 
 [[images/encrypted_message.png]]
 
+# KDF (key derivation function)
+
+Themis Secure Message uses PBKDF2 and [RFC 6189 p 4.5.1](https://tools.ietf.org/html/rfc6189) as KDFs, and static salt under the hood.
+
 # Implementation details
 
 As described above, Secure Message may be used in two modes:

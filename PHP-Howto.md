@@ -19,85 +19,41 @@ PHP versions 5.6, 7.0, 7.1 and 7.2 are supported.
 
 ## Quickstart
 
-### Requirements
-
-In addition to the common set of build tools,
-Themis currently requires either the [OpenSSL] or [LibreSSL] package
-with the developer version of the package
-(as it provides header files).
-In either case, we **strongly** recommend you using the most recent version of these packages.
-
-[OpenSSL]: https://www.openssl.org
-[LibreSSL]: http://www.libressl.org
-
 ### Installing stable version from packages
 
-The easiest way to install Themis is to use package managers.
+Themis extension for PHP is available via CossackLabs package repository,
+just as the core library.
+You can install it using your system package manager.
 
-1. [Install OpenSSL, LibreSSL or BoringSSL][deps] as a system library.
-2. [Install Themis as a system library][packages] using your system's package manager.
-3. Install PHP Themis package for your PHP version:
-   ```bash
-   # For Debian/Ubuntu:
+1. [Install Themis Core as a system library](Installing-Themis#installing-themis-core)
+   using your system's package manager.
+2. Install PHP extension package next.
+
+   Debian, Ubuntu:
+   ```
    sudo apt-get install libphpthemis-php7.0
-   # For RHEL/CentOS
+   ```
+   RHEL, CentOS:
+   ```
    sudo yum install libphpthemis-php7.0
    ```
 
-`libphpthemis` packages are available via CossackLabs package repository.
-Make sure to add it [as described in documentation][packages].
-
-[deps]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#dependencies
-[packages]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#getting-themis
+PHP extension is not available on _macOS_ yet,
+you will have to [build it from source code](Building-and-Installing#php).
 
 ### Building latest version from source
 
-Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
+If the stable package version does not suit your needs,
+you can manually build and install the latest version of Themis from source code.
 
-```
-git clone https://github.com/cossacklabs/themis.git
-```
+1. [Build and install Themis Core library](Building-and-Installing)
+   into your system.
+2. [Build and install PHPThemis wrapper](Building-and-Installing#php)
+   from source code.
 
-Note that the default installation process assumes
-the use of the standard LibreSSL/OpenSSL library
-and will install Themis to the standard `/usr/lib` and `/usr/include` locations.
-
-In a typical case, all you need to do next is (with sudo as necessary):
-
-```
-make install
-```
-
-If you need to customise installation path or other options,
-please see [Building and installing][build].
-
-[build]: https://github.com/cossacklabs/themis/wiki/Building-and-installing
-
-You can install PhpThemis afterwards:
-
-```
-make phpthemis_install
-```
-
-This will build and install `phpthemis.so` to the standard zend extension directory.
-You will need to add the following line to your `php.ini` file
-in order to enable Themis extension:
-
-```
-extension=phpthemis.so
-```
-
-You can then verify if PhpThemis is correctly installed using:
-
-```
-php --ri phpthemis
-```
-
-PhpThemis test suite can be run like this:
-
-```
-make prepare_tests_all test_php
-```
+You can also combine installation approaches.
+For example, install stable Themis Core as a system package,
+but use the latest PHPThemis built from source code.
 
 <a id='samples'></a>
 ## Examples and Tests

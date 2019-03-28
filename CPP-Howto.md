@@ -14,75 +14,39 @@ You can learn more about the Themis library in our [general documentation](https
 
 ## Quickstart
 
-### Requirements
-
-In addition to the common set of build tools,
-Themis currently requires either the [OpenSSL] or [LibreSSL] package
-with the developer version of the package
-(as it provides header files).
-In either case, we **strongly** recommend you using the most recent version of these packages.
-
-[OpenSSL]: https://www.openssl.org
-[LibreSSL]: http://www.libressl.org
-
 ### Installing stable version from packages
 
-The easiest way to install Themis is to use package managers.
+ThemisPP is a _header-only_ wrapper around the core Themis library.
+In order to use the wrapper you still need to have the core library installed.
 
-1. [Install OpenSSL, LibreSSL or BoringSSL][deps] as a system library.
-2. [Install Themis as a system library][packages] using your system's package manager.
-3. Grab [ThemisPP header files][themispp] from GitHub:
-   ```
-   git clone https://github.com/cossacklabs/themis.git
-   ```
+1. [Install Themis Core as a system library](Installing-Themis#installing-themis-core)
+   using your system's package manager.
 
-ThemisPP is a header-only wrapper library.
-All you have to do to use it
-is to simply copy its header files into your project.
+   > ⚠️ **Important:**
+   > ThemisPP requires core Themis headers to be installed,
+   > therefore you need to install the _development_ package:
+   > `libthemis-dev` for Debian and Ubuntu,
+   > `libthemis-devel` for RHEL and CentOS.
 
-[deps]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#dependencies
-[packages]: https://github.com/cossacklabs/themis/wiki/What-is-Themis#getting-themis
-[themispp]: https://github.com/cossacklabs/themis/tree/master/src/wrappers/themis/themispp
+2. Download source code of
+   [the latest stable Themis Core](https://github.com/cossacklabs/themis/releases/latest)
+   from GitHub.
+
+3. Copy ThemisPP header file directory
+   [`src/wrappers/themis/themispp`](https://github.com/cossacklabs/themis/tree/stable/src/wrappers/themis/themispp)
+   into your project.
 
 ### Building latest version from source
 
-If the stable package version does not suit your needs
+If the stable package version does not suit your needs,
 you can manually build and install the latest version of Themis from source code.
 
-Get Themis source code from [GitHub](https://www.github.com/cossacklabs/themis):
+1. [Build and install Themis Core library](Building-and-Installing)
+   into your system.
+2. [Build and install ThemisPP wrapper](Building-and-Installing#c)
+   from source code.
 
-```
-git clone https://github.com/cossacklabs/themis.git
-```
-
-Note that the default installation process assumes
-the use of the standard LibreSSL/OpenSSL library
-and will install Themis to the standard `/usr/lib` and `/usr/include` locations.
-
-In a typical case, all you need to do next is (with sudo as necessary):
-
-```
-make install
-```
-
-If you need to customise the installation path or other options,
-please see [Building and installing][build].
-
-[build]: https://github.com/cossacklabs/themis/wiki/Building-and-installing
-
-You can install ThemisPP into your system afterwards:
-
-```
-make themispp_install
-```
-
-Then you can then run ThemisPP test suite to verify the installation:
-
-```
-make themispp_test test_cpp
-```
-
-### Importing Themis into your project
+### Importing Themis
 
 Add relevant headers to your code:
 

@@ -16,7 +16,7 @@ Now using Themis in Swift is easy!
 
 ## Supported versions
 
-Themis is tested and supported on Swift 4.0+
+objcthemis has Objective-C code and Swift port, so it works in ObjC and Swift projects. We tested it on Swift versions 4.0 - 5.0.
 
 ## Quickstart
 

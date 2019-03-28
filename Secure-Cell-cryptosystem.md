@@ -38,6 +38,8 @@ To make a choice that's better suited to your needs, please see the following ta
 
 | Features | Seal | Token Protect |  Context Imprint |
 | --------- |---------| -----| -----|
+| cipher | AES-GCM-256 | AES-GCM-256 | AES-CTR-256 |
+| built in KDF | ✅ | ✅ | ✅ |
 | Preserve text length | ❌ | ✅ <sup>*caveat</sup> | ✅ |
 | User context is required | ❌ | ❌ |  ✅ |
 | Enforce integrity<br/>(calculate and verify auth tag) | ✅ | ✅ | ❌ |
@@ -45,6 +47,10 @@ To make a choice that's better suited to your needs, please see the following ta
 
 > <sup>*</sup> Token protect mode requires an additional buffer for auth tag,
 > but the message length is preserved when encrypted.
+
+# KDF (key derivation function)
+
+Themis Secure Cell uses PBKDF2 and static salt under the hood, which means that users can use passphrase as encryption key (there are no special requirements for secret key, it can be long, or short, just keep it secret).
 
 # Implementation details
 

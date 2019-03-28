@@ -1,4 +1,4 @@
-Themis is (c) 2014-2018 Cossack Labs Limited. 
+# People
 
 Significant contributions by Ignat Korchagin ([secumod](https://github.com/secumod)) and Andrey Mnazakanov ([mnaza](https://www.github.com/mnaza)). 
 
@@ -13,6 +13,14 @@ A special thank you goes to the awesome contributors that help us make Themis be
 - [bryongloden](https://github.com/bryongloden) for numerous changes and suggestions.
 - maybe you?
 
-Reserve your place in history, do a pull request! 
+Reserve your place in history, do a pull request! 💜
 
-<3
+# Projects
+
+Themis is widely-used for both non-commercial and commercial projects, [some public projects can be found here](https://www.cossacklabs.com/blog/themis-contributors-and-projects-2018.html). 
+
+Want to be featured on our blog and on the list of contributors, too? [Write us](mailto:dev@cossacklabs.com) about the project you’ve created using Themis!
+
+# Libraries
+
+[Android secure storage library by EPAM](https://github.com/epam/Android-Secure-Storage) is using Themis under the hood.

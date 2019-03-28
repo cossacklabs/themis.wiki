@@ -57,10 +57,6 @@ you can manually build and install the latest version of Themis from source code
 2. [Build and install PHPThemis wrapper](Building-and-Installing#php)
    from source code.
 
-You can also combine installation approaches.
-For example, install stable Themis Core as a system package,
-but use the latest PHPThemis built from source code.
-
 <a id='samples'></a>
 ## Examples and Tests
 

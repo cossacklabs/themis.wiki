@@ -18,38 +18,34 @@ Themis is licensed under _Apache license 2.0_.
 
 ## Availability
 
-Themis supports **Linux, Windows, macOS, iOS, and Android** on i386/x86_64, arm, and various Android architectures.
+Themis supports the following architectures: x86/x64, ARM, various Android architectures.
 
-The latest Themis release was tested on these OS:
+Themis is known to compile and work with the latest stable versions of popular operating systems:
 
-* **Linux:**
+  - **Android**
+      * Android 4 — 9
+      * CyanogenMod 11+
+  - **iOS**
+      * iOS 9 — 12
+  - **Linux**
+      * Debian 8, 9
+      * CentOS 7
+      * Ubuntu 14.04 LTS, 16.04 LTS, 18.04 LTS
+  - **macOS**
+      * macOS 10.12, 10.13, 10.14
 
-    * Debian 7, Debian 8, Debian 9 on i386/x86_64;
-    * CentOS 6&ast;, CentOS 7 on x86_64;
-    * Ubuntu 14.04, Ubuntu 16.04 (as well as on Ubuntu 16.10 and Ubuntu 17.04 while they lased) on i386/x86_64.
+Themis is available as the original C library and has multiple language wrappers:
 
-* **Windows:** 
-
-    * MS Windows 7&ast;, 10&ast; on x86_64;
-    * MS Windows 8&ast; on i386/x86_64.
-
-* **macOS:** 
-
-    * 10.10&ast;, 10.11&ast; on x86_64; 
-    * 10.12, 10.13 on x86_64.
-
-* **Android:**
-
-     * Android 4.4&ast;, Android 5.0&ast; on arm64;
-     * Android 6, 7, 8 on arm64.
-
-* **iOS:** 
-     * iOS8&ast;, iOS9&ast; on armv7, armv7s, arm64;
-     * iOS10, iOS11 on arm64.
-
-&ast; — previous versions of Themis (0.9.4) were tested on these operational systems, too. We cannot guarantee that it's still supported, but there are no known current issues.
-
-Themis is available as the original C library and has [Python](https://github.com/cossacklabs/themis/wiki/Python-Howto), [Objective-C](https://github.com/cossacklabs/themis/wiki/Objective-C-Howto), [Ruby](https://github.com/cossacklabs/themis/wiki/Ruby-Howto), [PHP](https://github.com/cossacklabs/themis/wiki/PHP-Howto), [NodeJS](https://github.com/cossacklabs/themis/wiki/NodeJS-Howto), [C++](https://github.com/cossacklabs/themis/wiki/CPP-Howto), [GoLang](https://github.com/cossacklabs/themis/wiki/Go-HowTo), [Java Native](https://github.com/cossacklabs/themis/wiki/Java-and-Android-Howto#building-themis-for-java), and [Android](https://github.com/cossacklabs/themis/wiki/Java-and-Android-Howto#building-themis-for-android) wrappers.
+  - [Android](Java-and-Android-Howto#install-on-android) and
+    [Java](Java-and-Android-Howto#install-on-desktop-java)
+  - [Swift](Swift-Howto) and [Objective-C](Objective-C-Howto)
+  - [Python](Python-Howto)
+  - [PHP](PHP-Howto)
+  - [Ruby](Ruby-Howto)
+  - [Node.js](NodeJS-Howto)
+  - [C++](CPP-Howto)
+  - [Go](Go-HowTo)
+  - [Rust](Rust-HowTo)
 
 ## Dependencies
 

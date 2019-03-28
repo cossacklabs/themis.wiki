@@ -47,6 +47,8 @@ Currently, BoringSSL is only available via CocoaPods:
 pod 'themis/themis-boringssl'
 ```
 
+Currently BoringSSL for iOS doesn't support bitcode, so Themis that uses BoringSSL also doesn't support bitcode :(
+
 ### Installing stable version from Carthage
 
 Themis wrapper for iOS and macOS is also available via **Carthage**.

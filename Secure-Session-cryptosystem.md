@@ -164,3 +164,14 @@ themis_status_t secure_session_unwrap(
 #### Mixed mode
 
 Any combination of the three modes may work, too. For example, `send_protocol_data_callback` may be set, while `secure_session_send` is used for sending the data and `secure_session_unwrap` decrypts the data in the application's "receive" path.
+
+# Thread Safety
+
+# Thread Safety
+
+Themis as a library is not safe to use from multiple threads for non-interactive crypto systems (Secure Cell and Secure Message), and not a thread safe for interactive protocols (Secure Comparator and Secure Session). However, access to individual shared objects may need to be synchronized by your application locks.
+
+
+
+Themis as a library is safe to use from multiple threads for Secure Message. However, access to individual shared objects may need to be synchronized by your application locks. Read more in [thread safety doc](https://github.com/cossacklabs/themis/wiki/Thread-Safety).
+Themis as a library is safe to use from multiple threads for Secure Message. However, access to individual shared objects may need to be synchronized by your application locks. Read more in [thread safety doc](https://github.com/cossacklabs/themis/wiki/Thread-Safety).

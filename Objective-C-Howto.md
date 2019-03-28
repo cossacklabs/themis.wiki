@@ -32,6 +32,19 @@ pod install
 
 to install Themis.
 
+#### Using BoringSSL
+
+By default, Themis uses OpenSSL as crypto-engine.
+
+If your project uses BoringSSL or gRPC libraries,
+you might want to switch to BoringSSL crypto-engine for Themis, too
+(available since `0.10.1`).
+Currently, BoringSSL is only available via CocoaPods:
+
+```ruby
+pod 'themis/themis-boringssl'
+```
+
 ### Installing stable version from Carthage
 
 Themis wrapper for iOS and macOS is also available via **Carthage**.
@@ -48,19 +61,6 @@ carthage bootstrap
 ```
 
 to install Themis.
-
-### Using BoringSSL
-
-By default, Themis uses OpenSSL as crypto-engine.
-
-If your project uses BoringSSL or gRPC libraries,
-you might want to switch to BoringSSL crypto-engine for Themis, too
-(available since `0.10.1`).
-Currently, BoringSSL is only available via CocoaPods:
-
-```ruby
-pod 'themis/themis-boringssl'
-```
 
 ## Examples
 

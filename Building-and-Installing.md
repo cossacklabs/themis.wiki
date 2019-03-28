@@ -2,11 +2,11 @@
 
 The easiest way to install Themis is to
 [use package repositories](https://github.com/cossacklabs/themis/wiki/Installing-Themis).
-Themis Core library can be installed into your system from CossackLabs repositories.
+Themis Core library can be installed into your system from Cossack Labs repositories.
 High-level language wrappers can be installed from language-specific repositories.
 
 Most language wrappers (except mobile)
-require the core Themis library to be installed in the system.
+require the Themis Core library to be installed in the system.
 Make sure to install the core library and its dependencies
 before installing language wrappers.
 
@@ -16,11 +16,23 @@ If you need the latest development version of Themis
 you can build and install Themis from GitHub source code.
 
 If your system or package manager is not supported yet,
-please let us know via dev@cossacklabs.com.
+please let us know via [dev@cossacklabs.com](mailto:dev@cossacklabs.com).
 
-## Requirements
+## Select your machine
 
-You will need some common UNIX build tools:
+### Docker
+
+If you have Docker and you just need to build Themis quickly, you can use our prebuilt `android-build` image:
+
+```bash
+docker run --rm -it -v $(pwd):/projects cossacklabs/android-build bash -c 'git clone https://github.com/cossacklabs/themis.git && cd themis'
+```
+
+This command will download and run `ubuntu:16.04` image with pre-installed compilers, OpenSSL and BoringSSL libraries – comes very handy when you don't want to build on your real machine. 
+
+### Own machine
+
+To build Themis on your own machine you will need some common UNIX build tools:
 
   - C compiler: GCC or Clang
   - GNU make
@@ -39,7 +51,7 @@ using the most recent version of these packages.
 
 ## Building Themis Core
 
-First, check out the latest version of Themis from GitHub:
+Now, no matter what you have selected – Docker or own machine – first of all check out the latest version of Themis from GitHub:
 
 ```
 git clone https://github.com/cossacklabs/themis.git
@@ -213,6 +225,18 @@ available via standard system paths.
 
 ### Android
 
+#### Using Docker
+
+If you have Docker and you just need to build Themis quickly, you can use our prebuilt `android-build` image:
+
+```bash
+docker run --rm -it -v $(pwd):/projects cossacklabs/android-build bash -c 'git clone https://github.com/cossacklabs/themis.git && cd themis && git submodule update --init && ./gradlew assembleRelease'
+```
+
+It will create AAR (Android library project) in the `build/outputs/aar/` folder. Link this `aar` file manually into your application.
+
+#### Manually from sources
+
 Themis for Android uses Gradle build system.
 A Gradle wrapper is included into the root directory of the project.
 Like the rest of the modern Android ecosystem,
@@ -251,8 +275,7 @@ Build Themis for Android:
 ./gradlew --info assembleRelease
 ```
 
-It will create AAR (Android library project) in the `build/outputs/aar/` folder.
-It's ready to be used in your application.
+It will create AAR (Android library project) in the `build/outputs/aar/` folder. Link this `aar` file manually into your application.
 
 To run Android tests,
 make sure ADB is enabled in settings,
@@ -279,6 +302,8 @@ make themispp_test test_cpp
 
 ### Java
 
+#### Build jni library
+
 Please make sure you have correctly installed JDK and configured `JAVA_HOME`
 before building Themis for Java.
 You can learn more about how to get and install JDK
@@ -293,9 +318,6 @@ make themis_jni
 
 This will produce the `libthemis_jni.so` shared library
 in the build directory (`build` by default).
-[Themis *.java files](https://github.com/cossacklabs/themis/tree/master/src/wrappers/themis/java/com/cossacklabs/themis)
-use this native library,
-and have to be integrated into your project build system.
 
 To build JNI code for Java, the build system needs to know the location of the `jni.h` header.
 By default, it will be looking for the file in `${JAVA_HOME}/include` directory.
@@ -310,6 +332,14 @@ export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-11.0.2.jdk/Contents/Home
 export CFLAGS="-I$JAVA_HOME/include -I$JAVA_HOME/include/darwin"
 make themis_jni
 ```
+
+#### Link Themis to your project
+
+Copy Themis Java files from [`themis/src/wrappers/themis/java`](https://github.com/cossacklabs/themis/tree/master/src/wrappers/themis/java/com/cossacklabs/themis). Paste them into your project `src` folder.
+
+Copy `libthemis_jni` library to your project `lib` folder, link it as `lib` to your project.
+
+See [Themis Java examples](https://github.com/cossacklabs/themis-java-examples) for illustration.
 
 ### JavaScript
 
@@ -377,14 +407,14 @@ After building and installing the core library,
 use the following line to install RubyThemis:
 
 ```bash
-make rubythemis_install
+make rbthemis_install
 ```
 
 If you want to install RubyThemis into the user folder,
 use GEM_INSTALL_OPTIONS:
 
 ```bash
-GEM_INSTALL_OPTIONS=--user-install make rubythemis_install
+GEM_INSTALL_OPTIONS=--user-install make rbthemis_install
 ```
 
 You can then run RubyThemis test suite to verify the installation:

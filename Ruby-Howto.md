@@ -14,6 +14,10 @@ You can learn more about Themis in our [general documentation](https://www.githu
 
 There are also example console utils available for the Ruby wrapper for Themis (as well as for some other wrappers — see the full list [here](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#availability)). They help understand the specific mechanics of encryption/decryption processes of this specific wrapper. You can find the example console utils for the Ruby wrapper [here](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#ruby).
 
+## Supported versions
+
+rbthemis is tested on ruby 2.4 and higher.
+
 ## Quickstart
 
 ### Installing stable version from RubyGems

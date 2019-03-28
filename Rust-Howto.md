@@ -177,7 +177,28 @@ If you use a non-standard installation path
 to the directory containing *.pc files
 (e.g., `/opt/themis/lib/pkgconfig`).`
 
-### Developing Themis for Rust
+## Examples
+
+There are some examples in the [docs/examples/rust](https://github.com/cossacklabs/themis/tree/master/docs/examples/rust) directory.
+You can run them with Cargo like this:
+
+```
+cargo run --example keygen
+```
+
+These examples illustrate how to use Themis to build simple applications.
+
+You may also find it helpful to [peek into tests](https://github.com/cossacklabs/themis/tree/master/tests/rust)
+if you are not sure how to use the API.
+
+## Using Themis
+
+Please refer to [the API documentation](https://docs.rs/themis/latest/themis/index.html)
+of the `themis` crate and [the Documentation Server](https://docs.cossacklabs.com/products/themis/)
+to learn what features are provided by Themis
+and how to use them in your code.
+
+## Developing Themis for Rust
 
 Rust-Themis uses standard Cargo tooling
 so developing the library itself is equally easy.
@@ -199,7 +220,7 @@ or build and read the latest API documentation:
 cargo doc --open
 ```
 
-You can test your application with your local checkout of Themis
+You can test your application with your local working copy of Themis
 by adding the following override to the application's Cargo.toml file:
 
 ```toml
@@ -215,28 +236,8 @@ We use the following Cargo tools to maintain the quality of the code base:
   - [**clippy:**](https://github.com/rust-lang/rust-clippy)
     static code analyzer detects possible issues early on.
 
-If you wish to help develop and expand Rust-Themis, we strongly advise you to install and use these tools.
+If you wish to help develop and expand Rust-Themis,
+we strongly advise you to install and use these tools.
 
-Please follow the general contribution process [outlined in our guide](https://github.com/cossacklabs/themis/blob/master/CONTRIBUTING.md).
-
-
-## Examples
-
-There are some examples in the [docs/examples/rust](https://github.com/cossacklabs/themis/tree/master/docs/examples/rust) directory.
-You can run them with Cargo like this:
-
-```
-cargo run --example keygen
-```
-
-These examples illustrate how to use Themis to build simple applications.
-
-You may also find it helpful to [peek into tests](https://github.com/cossacklabs/themis/tree/master/tests/rust)
-if you are not sure how to use the API.
-
-## Using Themis
-
-Please refer to [the API documentation](https://docs.rs/themis/latest/themis/index.html)
-of the `themis` crate and [the Documentation Server](https://docs.cossacklabs.com/products/themis/)
-to learn what features are provided by Themis
-and how to use them in your code.
+Please follow the general contribution process
+[outlined in our guide](https://github.com/cossacklabs/themis/blob/master/CONTRIBUTING.md).

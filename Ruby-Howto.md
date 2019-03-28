@@ -51,10 +51,6 @@ you can manually build and install the latest version of Themis from source code
 2. [Build and install RubyThemis wrapper](Building-and-Installing#ruby)
    from source code.
 
-You can also combine installation approaches.
-For example, install stable Themis Core as a system package,
-but use the latest RubyThemis built from source code.
-
 ### Importing Themis
 
 Add to your code:

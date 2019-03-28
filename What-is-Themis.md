@@ -53,7 +53,10 @@ Themis is available as the original C library and has [Python](https://github.co
 
 ## Dependencies
 
-Themis currently depends on **libcrypto** engine from LibreSSL / OpenSSL. We plan to change this in the near future, replacing it with native libraries where possible. Some language-specific wrappers rely on ecosystem-specific tools, which is described in the corresponding high-level language references.
+Themis currently depends on **libcrypto** engine from OpenSSL, LibreSSL, or BoringSSL.
+We plan to change this in the near future, replacing it with native libraries where possible.
+Some language-specific wrappers rely on ecosystem-specific tools,
+which is described in the corresponding high-level language references.
 
 ## Getting Themis
 

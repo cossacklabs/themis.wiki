@@ -35,147 +35,63 @@ or on the official [Cossack Labs Documentation Server](https://docs.cossacklabs.
 
 ## Quickstart
 
-### Dependencies and requirements
+### Requirements
 
-Cargo will take care of the Rust dependencies,
-but rust-themis itself simply wraps the core Themis library.
-Therefore, you need to install the core library first.
-Please see [the next section](#installing-themis) for instructions.
-
-Bindings are generated on the fly with _bindgen_. Note that it requires **libclang** to work
-so you have to install it. It's usually a part of some `clang` package.
-
-Rust-themis uses **pkg-config** to locate the core Themis library.
+Rust-Themis uses **pkg-config** to locate the core Themis library.
 Please install pkg-config and make sure it's properly configured
-(you may need to tweak PKG_CONFIG_PATH if non-standard paths are used).
+(you may need to tweak PKG_CONFIG_PATH if non-standard installation paths are used).
 
-If you wish to build the core Themis library from source, please install the usual C toolchain:
-GNU Make and a C compiler
-(GCC and Clang are supported).
-You will also need to install
-the _development_ package of [OpenSSL](https://www.openssl.org/) or [LibreSSL](https://www.libressl.org/)
-(the one with header files, usually has `-dev` or `-devel` suffix)
-in order to build the core Themis library.
-[BoringSSL](https://boringssl.googlesource.com/boringssl/) is also supported, but is trickier to install.
+Rust-Themis generates C bindings on the fly with _bindgen_.
+Note that it requires **libclang** to work so you have to install this library.
+It's usually a part of `clang` package available for your operating system.
 
-### Installing Themis
+### Installing stable version from packages
 
-The easiest way to install Themis is to use your system's package manager.
-Currently, Themis is packaged for Debian, Ubuntu, CentOS, RHEL, Fedora systems.
-For example, on Debian systems installation is as easy as
+Rust-Themis wrapper is [available on **crates.io**](https://crates.io/crates/themis).
+In order to use the wrapper you still need to have the core library installed.
 
-```
-sudo apt install libthemis-dev
-```
+1. [Install Themis Core as a system library](Installing-Themis#installing-themis-core)
+   using your system's package manager.
 
-Please follow [the detailed instructions](https://github.com/cossacklabs/themis/#install-themis-from-cossack-labs-repository) for your system.
+   > ⚠️ **Important:**
+   > Rust-Themis requires core Themis headers to be installed,
+   > therefore you need to install the _development_ package:
+   > `libthemis-dev` for Debian and Ubuntu,
+   > `libthemis-devel` for RHEL and CentOS.
 
-Note that you need to install the _development_ package
-(`libthemis-dev` or `libthemis-devel`).
-The regular package is sufficient for running applications which use Themis,
-but it does not include C headers, static libraries, and other components
-required for building software with Themis.
+2. Add the following line to your `Cargo.toml` file:
+   ```toml
+   [dependencies]
+   themis = "0.11"
+   ```
 
-If Themis is not packaged for your system, you can build it from source.
-You should use [the latest stable release](https://github.com/cossacklabs/themis/releases/latest).
-Alternatively, you can clone the source code from GitHub
-in order to get the latest development features:
+### Building latest version from source
 
-```
-git clone https://github.com/cossacklabs/themis.git
-```
+If the stable package version does not suit your needs,
+you can manually build and install the latest version of Themis from source code.
 
-But please keep in mind that the bleeding edge code may be unstable.
+1. [Build and install Themis Core library](Building-and-Installing)
+   into your system.
+2. Add the following line to your `Cargo.toml` file:
+   ```toml
+   [dependencies]
+   themis = { path = "/path/to/cloned/themis/repo" }
+   ```
 
-Typically, all you need to do next is simply
+### Importing Themis
 
-```
-make install
-```
-
-(`sudo` may be necessary depending on your system configuration.)
-
-Note that by default Themis will be installed to `/usr/lib` and `/usr/include`
-(on macOS `/usr/local` prefix is used).
-You can change the installation prefix via the conventional `PREFIX` variable:
-
-```
-make install PREFIX=/opt/themis
-```
-
-The build process and installation have many other settings available.
-Please see [Building and Installing](https://github.com/cossacklabs/themis/wiki/Building-and-installing) for detailed instructions if you look to do something non-standard.
-
-If you wish, you may also build and run tests:
-
-```
-make test
-```
-
-All tests should pass without any errors.
-
-### Adding Themis to Your Project
-
-Themis is available on [crates.io](https://crates.io/crates/themis)
-so you don't need to do anything fancy to add it to your application.
-In order to use the latest stable release, add this line to your dependency list in Cargo.toml:
-
-```toml
-[dependencies]
-themis = "*"    # or better: an explicit version, like "^0.11"
-```
-
-After that you can use Themis like this:
+Import necessary functions and you're good to go:
 
 ```rust
-fn main() {
-    let (private_key, public_key) = themis::keygen::gen_ec_key_pair().split();
-
-    println!("private key: {:?}", private_key.as_ref());
-    println!("public key: {:?}", public_key.as_ref());
-}
+use themis::keygen::gen_ec_key_pair;
 ```
 
-> Note!Please don't take this snippet as a sound advice on key management 🤔
+If you're still using Rust 2015 edition,
+you need to add the following line to your source as well:
 
-Take a look at [examples](#examples) and [API docs](#using-Themis)
-to gain an understanding of how you can use Themis functions in your applications.
-
-### Troubleshooting
-
-#### pkg-config cannot find libthemis
-
-Rust-Themis uses **pkg-config** to locate the native library.
-If you encounter an error message that looks like this during compilation:
-
+```rust
+extern crate themis;
 ```
-   Compiling libthemis-sys v0.11.0
-error: failed to run custom build command for `libthemis-sys v0.11.0`
-process didn't exit successfully: `target/debug/build/libthemis-sys-ea820c7d68995088/build-script-build` (exit code: 101)
---- stdout
-cargo:rerun-if-env-changed=LIBTHEMIS_NO_PKG_CONFIG
-  [ some lines omitted ]
-cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR
-
---- stderr
-thread 'main' panicked at '
-
-`libthemis-sys` could not find Themis installation in your system.
-
-  [ some lines omitted ]
-
-', libthemis-sys/build.rs:61:23
-note: Run with `RUST_BACKTRACE=1` for a backtrace.
-```
-
-then please read the message carefully and help the build find the library.
-
-We use **pkg-config** to locate the native Themis library.
-Make sure you have this tool installed and correctly configured.
-If you use a non-standard installation path
-(e.g., `/opt/themis`), you need to set `PKG_CONFIG_PATH` environment variable
-to the directory containing *.pc files
-(e.g., `/opt/themis/lib/pkgconfig`).`
 
 ## Examples
 

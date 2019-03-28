@@ -101,3 +101,7 @@ The result of the comparison can be checked calling `secure_comparator_get_resul
 ```c
 themis_status_t secure_comparator_get_result(const secure_comparator_t *comp_ctx);
 ```
+
+# Thread Safety
+
+Themis as a library is not safe to use from multiple threads for Secure Comparator. Read more in [thread safety doc](https://github.com/cossacklabs/themis/wiki/Thread-Safety).

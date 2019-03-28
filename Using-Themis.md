@@ -1,6 +1,16 @@
 # Using Themis
 
-In this section we have language tutorials for [Java and Android](Java-and-Android-Howto), [Swift](Swift-Howto) and [Objective-C](Objective-C-Howto), [Python](Python-Howto), [PHP](PHP-Howto) (with some specific limitations), [Ruby](Ruby-Howto), [C++](CPP-Howto), [GoLang](Go-HowTo), [NodeJS](NodeJS-howto).
+In this section we have language tutorials for
+
+  - [Java and Android](Java-and-Android-Howto)
+  - [Swift](Swift-Howto) and [Objective-C](Objective-C-Howto)
+  - [Python](Python-Howto)
+  - [PHP](PHP-Howto) (with some specific limitations)
+  - [Ruby](Ruby-Howto)
+  - [JavaScript (Node.js)](NodeJS-howto)
+  - [C++](CPP-Howto)
+  - [Go](Go-HowTo)
+  - [Rust](Rust-Howto)
 
 The all-important [key management tips](Key-management) and [FAQ](FAQ) pages are also present in the documentation for your convenience.
 

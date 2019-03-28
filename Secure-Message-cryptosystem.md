@@ -84,3 +84,7 @@ themis_status_t themis_secure_message_decrypt(
 ```
 
 > NOTE: The current implementations of `verify` and `decrypt` do not signal about extra data at the end of the wrapped message. Extra data is silently ignored and only correctly signed or encrypted data is returned.
+
+# Thread Safety
+
+Themis as a library is safe to use from multiple threads for Secure Message. However, access to individual shared objects may need to be synchronized by your application locks. Read more in [thread safety doc](https://github.com/cossacklabs/themis/wiki/Thread-Safety).

@@ -14,6 +14,10 @@ You can learn more about the Themis library in our [general documentation](https
 
 Now using Themis in Swift is easy!
 
+## Supported versions
+
+Themis is tested and supported on Swift 4.0+
+
 ## Quickstart
 
 ### Installing stable version from CocoaPods

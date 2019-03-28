@@ -33,6 +33,10 @@ in this [Wiki documentation](https://github.com/cossacklabs/themis/wiki/)
 or on the official [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/themis/)
 (the most recent version).
 
+## Supported versions
+
+Rust-Themis is tested and supported on the stable Rust compiler (Rust 1.31+).
+
 ## Quickstart
 
 ### Requirements

@@ -59,9 +59,10 @@ Themis currently depends on **libcrypto** engine from LibreSSL / OpenSSL. We pla
 
 The easiest way to install Themis is
 to [use package managers](Installing-Themis)
-to get the stable version of Themis.
+to get the stable version of Themis for your system and language.
 
 If you wish to build and install the latest version from source code,
+or if your system is not supported yet,
 please [follow these instructions](Building-and-Installing).
 
 Also, make sure to check out [language-specific howtos](https://github.com/cossacklabs/themis/wiki/Using-Themis).

@@ -15,6 +15,7 @@
     * [Console Utils](Encrypt-Decrypt-Console-Utils)
     * [Advice on Key Management](Key-management)
     * [Using Themis Server](Using-Themis-Server)
+    * [Thread Safety](Thread-Safety)
     * [FAQ](FAQ)
 
 - **[Architecture in Depth](Themis-in-depth)**

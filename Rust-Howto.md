@@ -2,45 +2,36 @@
 
 ## Introduction
 
-The **rust-themis** extention ([Themis crate](https://crates.io/crates/themis)) [**themis**]
+The **Rust-Themis** extension
 provides access to features and functions of the Themis cryptographic library
 for applications written in Rust:
 
-  - **[Key generation][keygen]:**
+  - **[Key generation](https://docs.rs/themis/latest/themis/keygen/index.html):**
     creation of public/private key pairs,
     used in Secure Message and Secure Session.
-
-  - **[Secure Message][secure_message]:**
+  - **[Secure Message](https://docs.rs/themis/latest/themis/secure_message/index.html):**
     secure exchange of messages between two parties.
     RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice),
     AES GCM container.
-
-  - **[Secure Storage (aka Secure Cell)][secure_cell]:**
+  - **[Secure Storage (aka Secure Cell)](https://docs.rs/themis/latest/themis/secure_cell/index.html):**
     provides secure storage of record based data
     through symmetric encryption and data authentication.
     AES GCM / AES CTR containers.
-
-  - **[Secure Session][secure_session]:**
+  - **[Secure Session](https://docs.rs/themis/latest/themis/secure_session/index.html):**
     establishment of a session between two peers
     within which the data can be securely exchanged
     with higher security guarantees.
     EC + ECDH, AES container.
-
-  - **[Secure Comparator][secure_comparator]:**
+  - **[Secure Comparator](https://docs.rs/themis/latest/themis/secure_comparator/index.html):**
     compare the secret between two parties
     without leaking anything related to the secret:
     Zero-Knowledge Proof-based authentication system.
     Hardened Socialist Millionaire Protocol + ed25519.
 
 You can learn more about the Themis library
-in this [Wiki documentation](https://github.com/cossacklabs/themis/wiki/) or on the official [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/themis/) (the most recent version).
-
-[keygen]: https://docs.rs/themis/latest/themis/keygen/index.html
-[secure_message]: https://docs.rs/themis/latest/themis/secure_message/index.html
-[secure_cell]: https://docs.rs/themis/latest/themis/secure_cell/index.html
-[secure_session]: https://docs.rs/themis/latest/themis/secure_session/index.html
-[secure_comparator]: https://docs.rs/themis/latest/themis/secure_comparator/index.html
-[wiki]: https://github.com/cossacklabs/themis/wiki
+in this [Wiki documentation](https://github.com/cossacklabs/themis/wiki/)
+or on the official [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/themis/)
+(the most recent version).
 
 ## Quickstart
 
@@ -188,7 +179,7 @@ to the directory containing *.pc files
 
 ### Developing Themis for Rust
 
-Rust-themis uses standard Cargo tooling
+Rust-Themis uses standard Cargo tooling
 so developing the library itself is equally easy.
 Check out the latest source code from GitHub:
 
@@ -224,7 +215,7 @@ We use the following Cargo tools to maintain the quality of the code base:
   - [**clippy:**](https://github.com/rust-lang/rust-clippy)
     static code analyzer detects possible issues early on.
 
-If you wish to help develop and expand rust-themis, we strongly advise you to install and use these tools.
+If you wish to help develop and expand Rust-Themis, we strongly advise you to install and use these tools.
 
 Please follow the general contribution process [outlined in our guide](https://github.com/cossacklabs/themis/blob/master/CONTRIBUTING.md).
 
@@ -246,6 +237,6 @@ if you are not sure how to use the API.
 ## Using Themis
 
 Please refer to [the API documentation](https://docs.rs/themis/latest/themis/index.html)
-of the `themis` crate and the Documentation Server
+of the `themis` crate and [the Documentation Server](https://docs.cossacklabs.com/products/themis/)
 to learn what features are provided by Themis
 and how to use them in your code.

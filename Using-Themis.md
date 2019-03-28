@@ -7,9 +7,9 @@ In this section we have language tutorials for
   - [Python](Python-Howto)
   - [PHP](PHP-Howto) (with some specific limitations)
   - [Ruby](Ruby-Howto)
-  - [JavaScript (Node.js)](NodeJS-howto)
   - [C++](CPP-Howto)
   - [Go](Go-HowTo)
+  - [JavaScript (Node.js)](NodeJS-howto)
   - [Rust](Rust-Howto)
 
 The all-important [key management tips](Key-management) and [FAQ](FAQ) pages are also present in the documentation for your convenience.

@@ -6,17 +6,17 @@ Themis allows you to protect data at rest (in your database, files, or wherever 
 
 Themis is a portable, cross-platform implementation of several cryptosystems:
 
-* *Secure Message*: general purpose cryptographic system aimed at securing communication between two parties;
-* *Secure Session*: cryptographic system aimed at maintaining a messaging session between two peers, with the session-wise protection of their data exchange;
-* *Secure Cell*: cryptographic system aimed at storing data encrypted with a symmetric key, with additional security guarantees;
-* *Secure Comparator*: Zero-Knowledge Proof-based protocol built around SMP with ECC math, augmented with additional checks and features;
+* **Secure Message:** general purpose cryptographic system aimed at secure exchange of messages between two parties;
+* **Secure Session:** cryptographic system aimed at maintaining a messaging session between two peers, with the session-wise protection of their data exchange;
+* **Secure Cell:** cryptographic system aimed at secure storage of record-based data through symmetric encryption, with additional security guarantees;
+* **Secure Comparator:** Zero-Knowledge Proof-based protocol built around SMP with ECC math, augmented with additional checks and features;
 
 ... all wrapped as nice high-level objects that are easy to use in your favourite environment.
 
-Themis is (c) 2014-2018 Cossack Labs Limited. 
+Themis is (c) 2014-2019 Cossack Labs Limited.    
 Themis is licensed under _Apache license 2.0_. 
 
-### Availability
+## Availability
 
 Themis supports **Linux, Windows, macOS, iOS, and Android** on i386/x86_64, arm, and various Android architectures.
 
@@ -51,11 +51,11 @@ The latest Themis release was tested on these OS:
 
 Themis is available as the original C library and has [Python](https://github.com/cossacklabs/themis/wiki/Python-Howto), [Objective-C](https://github.com/cossacklabs/themis/wiki/Objective-C-Howto), [Ruby](https://github.com/cossacklabs/themis/wiki/Ruby-Howto), [PHP](https://github.com/cossacklabs/themis/wiki/PHP-Howto), [NodeJS](https://github.com/cossacklabs/themis/wiki/NodeJS-Howto), [C++](https://github.com/cossacklabs/themis/wiki/CPP-Howto), [GoLang](https://github.com/cossacklabs/themis/wiki/Go-HowTo), [Java Native](https://github.com/cossacklabs/themis/wiki/Java-and-Android-Howto#building-themis-for-java), and [Android](https://github.com/cossacklabs/themis/wiki/Java-and-Android-Howto#building-themis-for-android) wrappers.
 
-### Dependencies
+## Dependencies
 
 Themis currently depends on **libcrypto** engine from LibreSSL / OpenSSL. We plan to change this in the near future, replacing it with native libraries where possible. Some language-specific wrappers rely on ecosystem-specific tools, which is described in the corresponding high-level language references.
 
-### Getting Themis
+## Getting Themis
 
 The easiest way to install Themis is
 to [use package managers](Installing-Themis)
@@ -66,7 +66,7 @@ please [follow these instructions](Building-and-Installing).
 
 Also, make sure to check out [language-specific howtos](https://github.com/cossacklabs/themis/wiki/Using-Themis).
 
-### Getting in touch
+## Getting in touch
 
 * If you need help, read the documentation once again and [write to our Google Group](https://groups.google.com/d/forum/devthemis) or use [email](mailto:info@cossacklabs.com).
 * If you find a bug, and can provide steps to reliably reproduce it, open an issue on [GitHub issues](https://github.com/cossacklabs/themis/issues).

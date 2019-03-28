@@ -1,10 +1,13 @@
 # Thread Safety
 
-Themis is thread-safe but has no internal synchronization.
-You may have to provide your own locking when calling Themis functions.
-Selected cryptographic backend may impose additional safety considerations.
+Themis as a library is safe to use from multiple threads.
+However, access to individual shared objects may need to be synchronized
+by your application locks.
 
-## Themis functions
+Particular cryptographic backends and language wrappers
+may impose additional safety considerations described below.
+
+## Themis objects
 
 ### Secure Message, Secure Cell
 
@@ -59,8 +62,6 @@ Themis uses LibreSSL in a way that is fully thread-safe.
 Themis uses BoringSSL in a way that is fully thread-safe.
 
 ## Language wrappers
-
-Individual language wrappers may have additional thread safety considerations described below.
 
 ### ThemisPP (C++)
 

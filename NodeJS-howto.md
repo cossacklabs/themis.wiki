@@ -16,9 +16,11 @@ There are also example console utils available for the NodeJS wrapper for Themis
 
 ## Supported versions
 
-[`jsthemis v0.10.1`](https://github.com/cossacklabs/themis/releases) is tested and supported on Node.js v8-v10. It depends on `nan > 2.8.0` package.
+[`jsthemis v0.11.0`](https://www.npmjs.com/package/jsthemis)
+is tested and supported on Node.js v9+.
+It depends on `nan ^2.8.0` package.
 
-If you are looking for compatibility with older Node.js or nan, please refer to older [jsthemis versions](https://www.npmjs.com/package/jsthemis).
+If you require compatibility with older Node.js or nan, please refer to older [jsthemis versions](https://www.npmjs.com/package/jsthemis).
 
 ## Quickstart
 

@@ -20,7 +20,9 @@ Communication over Secure Session consists of 2 stages:
 
 During the negotiation stage, peers exchange their cryptographic material and authenticate each other. After a successful mutual authentication, each peer derives a session-shared secret and other auxiliary info from the session (session ID, initial vectors, etc.).
 
-> NOTE: Session ID is random and is derived from the negotiated cryptographic material by each peer independently. There is no way for a specific value to be enforced by one of the peers.
+> 🧩 **NOTE:**
+> Session ID is random and is derived from the negotiated cryptographic material by each peer independently.
+> There is no way for a specific value to be enforced by one of the peers.
 
 [[images/secure_session_negotiation.png]]
 
@@ -28,7 +30,11 @@ During the negotiation stage, peers exchange their cryptographic material and au
 
 During the data exchange stage, peers securely exchange data provided by higher layer protocols. The session parameters (state) can be saved and restored at any time. This means that the lifetime of the Session extends to the underlying environment's power cycle.
 
-> WARNING: The Session state contains sensitive information and should be stored and handled in a secure manner. For example, [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) may be used.
+> ⚠️ **WARNING:**
+> The Session state contains sensitive information and should be stored and handled in a secure manner.
+> For example,
+> [Secure Cell](Secure-Cell-cryptosystem)
+> may be used.
 
 Here is how the data is protected within the Session:
 
@@ -59,7 +65,9 @@ It is possible to mix the Callback API and the Buffer-aware API together and use
 * switch from callback API to buffer-aware API and back again in the run-time based on some specific conditions;
 * etc.
 
-> WARNING: Invoking any Secure Session API in the same Secure Session context should be **synchronised** with the respect to that context.
+> ⚠️ **WARNING:**
+> Invoking any Secure Session API in the same Secure Session context
+> should be **synchronised** with the respect to that context.
 
 # Implementation details
 

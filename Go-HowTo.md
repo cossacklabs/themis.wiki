@@ -27,7 +27,7 @@ The easiest way to install Themis is to use package managers.
 1. [Install Themis Core as a system library](Installing-Themis#installing-themis-core)
    using your system's package manager.
 
-   > ⚠️ **Important:**
+   > ⚠️ **IMPORTANT:**
    > GoThemis requires core Themis headers to be installed,
    > therefore you need to install the _development_ package:
    > `libthemis-dev` for Debian and Ubuntu,
@@ -89,9 +89,15 @@ and you're good to go!
 
 Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
-> WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
+> ⚠️ **WARNING:**
+> When you distribute private keys to your users,
+> make sure the keys are sufficiently protected.
+> You can find the guidelines
+> [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
-> NOTE: When using public keys of other peers, make sure they come from trusted sources.
+> 🧩 **NOTE:**
+> When using public keys of other peers,
+> make sure they come from trusted sources.
 
 #### Generating key pairs
 
@@ -104,10 +110,6 @@ keyPair, err := keys.New(keys.TypeEC) /* or keys.TypeRSA */
 priv := keyPair.Private
 pub := keyPair.Public
 ```
-
-> WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
-
-> NOTE: When using public keys of other peers, make sure they come from trusted sources.
 
 ### Secure Message
 
@@ -194,7 +196,9 @@ secureCell := cell.New(secretKey, cell.ModeSeal)
 //   - cell.ModeContextImprint
 ```
 
-> NOTE: Read more about Secure Cell modes and which to choose [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
+> 🧩 **NOTE:**
+> Read more about Secure Cell modes and which to choose
+> [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
 #### Secure Cell Seal Mode
 

@@ -32,11 +32,11 @@ In order to use the wrapper you still need to have the core library installed.
    gem install rbthemis
    ```
 
-> Note:
+> 🧩 **NOTE:**
 > You'll need to add `sudo` if you're installing it system-wide,
 > not just in a dedicated or virtual user environment.
 
-> ⚠️ **Important:**
+> ⚠️ **IMPORTANT:**
 > Recently we have renamed gem to `rbthemis`.
 > If you were previously using an older version called _rubythemis_,
 > please uninstall it from your system using
@@ -78,9 +78,15 @@ and you're good to go!
 
 Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
-> WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
+> ⚠️ **WARNING:**
+> When you distribute private keys to your users,
+> make sure the keys are sufficiently protected.
+> You can find the guidelines
+> [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
-> NOTE: When using public keys of other peers, make sure they come from trusted sources.
+> 🧩 **NOTE:**
+> When using public keys of other peers,
+> make sure they come from trusted sources.
 
 #### Keypair generation interface
 
@@ -293,7 +299,8 @@ decrypted_message = scell_token.decrypt([encrypted_message, token], context)
 
 ##### Secure Cell Context-Imprint Mode
 
-> NOTE: Context is _required_ in context-imprint mode.
+> 🧩 **NOTE:**
+> Context is _required_ in context-imprint mode.
 
 ```ruby
 scell_context = Themis::Scell.new(key, Themis::Scell::CONTEXT_IMPRINT_MODE)
@@ -368,7 +375,12 @@ Secure Session can be used in two ways:
  - send/receive - when communication flow is fully controlled by a Secure Session object.
  - wrap/unwrap - when communication is controlled by the user.
 
-> NOTE: We consider **wrap/unwrap** more fit for typical Ruby frameworks (we've looked into Ruby on Rails and Eventmachine), so currently Secure Session supports wrap/unwrap mode only. However, if you find that a fully-automatic send/receive mode might be a good use case for something, [let us know](https://github.com/cossacklabs/themis/wiki/contact-us).
+> 🧩 **NOTE:**
+> We consider **wrap/unwrap** more fit for typical Ruby frameworks
+> (we've looked into Ruby on Rails and Eventmachine),
+> so currently Secure Session supports wrap/unwrap mode only.
+> However, if you find that a fully-automatic send/receive mode might be a good use case for something,
+> [let us know](https://github.com/cossacklabs/themis/wiki/contact-us).
 
 Secure Session has two parties that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication.
 

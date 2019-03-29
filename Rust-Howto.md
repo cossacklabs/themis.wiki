@@ -57,7 +57,7 @@ In order to use the wrapper you still need to have the core library installed.
 1. [Install Themis Core as a system library](Installing-Themis#installing-themis-core)
    using your system's package manager.
 
-   > ⚠️ **Important:**
+   > ⚠️ **IMPORTANT:**
    > Rust-Themis requires core Themis headers to be installed,
    > therefore you need to install the _development_ package:
    > `libthemis-dev` for Debian and Ubuntu,

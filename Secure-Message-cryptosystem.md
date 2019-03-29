@@ -87,7 +87,10 @@ themis_status_t themis_secure_message_decrypt(
         size_t*         message_length);
 ```
 
-> NOTE: The current implementations of `verify` and `decrypt` do not signal about extra data at the end of the wrapped message. Extra data is silently ignored and only correctly signed or encrypted data is returned.
+> 🧩 **NOTE:**
+> The current implementations of `verify` and `decrypt` do not signal about extra data
+> at the end of the wrapped message.
+> Extra data is silently ignored and only correctly signed or encrypted data is returned.
 
 # Thread Safety
 

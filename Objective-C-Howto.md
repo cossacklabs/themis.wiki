@@ -93,9 +93,15 @@ If you install Themis via **Carthage**, please use this one:
 
 Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
-> WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the protection guidelines here.
+> ⚠️ **WARNING:**
+> When you distribute private keys to your users,
+> make sure the keys are sufficiently protected.
+> You can find the guidelines
+> [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
-> NOTE: When using public keys of other peers, make sure they come from trusted sources.
+> 🧩 **NOTE:**
+> When using public keys of other peers,
+> make sure they come from trusted sources.
 
 #### Keypair generation interface
 

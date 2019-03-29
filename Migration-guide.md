@@ -18,7 +18,13 @@ Incompatible:<br/>
 
 We recommend everyone to update their version of Themis to 0.10.0 for every platform / language wrapper.
 
-> NOTE: In the worst case scenario, we suggest decrypting and backuping your data before updating to prevent data loss. Encrypt the data after performing the update again. This might be an excessive precausion as we haven't received any comments about data loss from the users of older versions of Themis, but it's always better to stay on the safe side.
+> 🧩 **NOTE:**
+> In the worst case scenario,
+> we suggest decrypting and backing up your data before updating to prevent data loss.
+> Encrypt the data after performing the update again.
+> This might be an excessive precaution
+> as we haven't received any comments about data loss from the users of older versions of Themis,
+> but it's always better to stay on the safe side.
 
 If you have any questions or encounter some difficulties during the migration process, don't hesitate to send us an email to [dev@cossacklabs.com](mailto:dev@cossacklabs.com), we can help.
 

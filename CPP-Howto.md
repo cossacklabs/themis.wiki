@@ -26,7 +26,7 @@ In order to use the wrapper you still need to have the core library installed.
 1. [Install Themis Core as a system library](Installing-Themis#installing-themis-core)
    using your system's package manager.
 
-   > ⚠️ **Important:**
+   > ⚠️ **IMPORTANT:**
    > ThemisPP requires core Themis headers to be installed,
    > therefore you need to install the _development_ package:
    > `libthemis-dev` for Debian and Ubuntu,
@@ -74,9 +74,15 @@ Some code samples for Themis objects are available in [docs/examples/c++](https:
 
 Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
-> WARNING: When you distribute private keys to your users, make sure they are sufficiently protected. You can find the guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
+> ⚠️ **WARNING:**
+> When you distribute private keys to your users,
+> make sure the keys are sufficiently protected.
+> You can find the guidelines
+> [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
-> NOTE: When using public keys of other peers, make sure they come from trusted sources.
+> 🧩 **NOTE:**
+> When using public keys of other peers,
+> make sure they come from trusted sources.
 
 #### Keypair generation interface 
 

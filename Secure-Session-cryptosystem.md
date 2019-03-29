@@ -63,6 +63,8 @@ It is possible to mix the Callback API and the Buffer-aware API together and use
 
 # Implementation details
 
+## Creating Secure Sessions
+
 Secure Session's interface is described in [src/themis/secure_session.h](https://github.com/cossacklabs/themis/blob/master/src/themis/secure_session.h).
 
 Secure Session is constructed by `secure_session_create` function and has to be destroyed by `secure_session_destroy`:
@@ -77,6 +79,41 @@ secure_session_t* secure_session_create(
 
 themis_status_t secure_session_destroy(secure_session_t* session_ctx);
 ```
+
+<!--
+
+### Peer IDs and keys
+
+Secure Session uses public-key cryptography for peer identification.
+Within a group of communicating Secure Sessions,
+every peer has a unique _key pair_ and _peer ID_  associated with it.
+
+> TODO: link to the page describing key generation
+
+**Key pairs** can be securely generated with Themis key generation functions.
+Resulting private key must be kept in secret by the peer,
+it is passed to Secure Session during construction.
+The public key should be known to other communication peers,
+it will be requested during key negotiation phase of Secure Session.
+
+**Peer ID** is an arbitrary non-empty byte string used to identify a particular key pair.
+It is used by transport callbacks to lookup a corresponding public key.
+Peer ID is public information transmitted in plaintext during key negotiation phase.
+Just like with public keys, all Secure Session clients should know IDs of their peers.
+
+Secure Session provides _perfect forward secrecy_.
+That is,
+a compromised key pair does not compromise previously negotiated data exchange sessions.
+Leaked private key does not enable the perpetrator to decrypt previous, existing, or future communications.
+However, leaked keys do allow identity spoofing:
+the perpetrator can pretend to be a legitimate client
+and establish a new Secure Session with the server.
+Therefore, compromised keys should be promptly revoked and rotated,
+being replaced with newly generated ones.
+
+-->
+
+## Transport callbacks
 
 Secure Session requires a transport callback object for operation.
 The transport object is represented by the following structure:

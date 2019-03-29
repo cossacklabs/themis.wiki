@@ -54,6 +54,9 @@ It's usually a part of `clang` package available for your operating system.
 Rust-Themis wrapper is [available on **crates.io**](https://crates.io/crates/themis).
 In order to use the wrapper you still need to have the core library installed.
 
+<!--
+FIXME(ilammy, 2019-03-29, T1128): workaround for broken DEB/RPM packages
+
 1. [Install Themis Core as a system library](Installing-Themis#installing-themis-core)
    using your system's package manager.
 
@@ -62,6 +65,10 @@ In order to use the wrapper you still need to have the core library installed.
    > therefore you need to install the _development_ package:
    > `libthemis-dev` for Debian and Ubuntu,
    > `libthemis-devel` for RHEL and CentOS.
+-->
+
+1. [Build and install Themis Core library](Building-and-Installing)
+   into your system from source code.
 
 2. Add the following line to your `Cargo.toml` file:
    ```toml

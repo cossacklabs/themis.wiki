@@ -73,9 +73,15 @@ We've also prepared tests in [tests/phpthemis](https://github.com/cossacklabs/th
 
 Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
-> WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
+> ⚠️ **WARNING:**
+> When you distribute private keys to your users,
+> make sure the keys are sufficiently protected.
+> You can find the guidelines
+> [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
-> NOTE: When using public keys of other peers, make sure they come from trusted sources.
+> 🧩 **NOTE:**
+> When using public keys of other peers,
+> make sure they come from trusted sources.
 
 #### Keypair generation interface  
 
@@ -319,7 +325,8 @@ echo "Decrypted: $decrypted\n";
 
 When it's impossible to simply append authentication data to the encrypted data, and when there are no auxiliary storage media to retain authentication data, the `phpthemis_scell_context_imprint_encrypt` and `phpthemis_scell_context_imprint_decrypt` functions provide encryption with the user supplied context, but without the benefit of authentication. This means that the integrity of the data cannot be enforced and these functions should only be the preferred choice when the alternatives above are not viable.
 
-> Note: In Context Imprint mode the context is mandatory.
+> 🧩 **NOTE:**
+> In Context Imprint mode the context is mandatory.
 
 ##### Encryption
 
@@ -380,7 +387,8 @@ b) is simply not supported.
 
 Thus PHP use of Secure Session should only be considered in the context of daemonised PHP processes and there are definitely alternatives to that you may wish to consider.
 
-> Note: The phpthemis implementation uses exceptions to handle error states.
+> 🧩 **NOTE:**
+> The phpthemis implementation uses exceptions to handle error states.
 
 Put simply, Secure Session takes the following form:
 
@@ -416,7 +424,8 @@ The client and server keys are generated and stored in a global (accessible to t
 
 A Secure Session is established and messages are exchanged.
 
-> Note: The second and the third message do not require session negotiation.
+> 🧩 **NOTE:**
+> The second and the third message do not require session negotiation.
 
 ```php
 global $key_store; // An arbitrary global

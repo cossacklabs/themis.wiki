@@ -26,7 +26,10 @@ The Secure Cell object puts authentication tag and other auxiliary information (
 
 This object mode is created for environments where the storage constraints do not allow the size of the data to increase and where no auxiliary storage is available. Secure Cell context imprint relies on the user to provide the data context along with the secret to protect the information. Also, no authentication tag is computed or verified. This means the integrity of the data is not enforced, so the overall security level is slightly lower than in the two preceding cases.
 
-> NOTE: To ensure the highest security level possible, the user has to supply different context for each encryption invocation of the object for the same secret.
+> 🧩 **NOTE:**
+> To ensure the highest security level possible,
+> the user has to supply different context
+> for each encryption invocation of the object for the same secret.
 
 [[images/scell-context_imprint.png]]
 

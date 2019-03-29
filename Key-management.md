@@ -11,7 +11,10 @@ If possible, verify your random number generator using some statistical test sui
 
 In a perfect world, the way to generate long-term keys (any key used more than once is considered to be a long-term key) is to use a dedicated machine or device placed in a separate room, not connected to any network (even private or corporate), which only allows authorised personnel to administer it. Of course, in a real world, the implementation of the "perfect world" scheme will end up being somewhat simplified due to practical considerations.
 
-> Note: If, despite all the warnings, you really need to use a secret password, at least pass it through a key derivation function (a one-way hash function that will make it look like a random key).
+> 🧩 **NOTE:**
+> If, despite all the warnings, you really need to use a secret password,
+> at least pass it through a key derivation function
+> (a one-way hash function that will make it look like a random key).
 
 ### Storing keys in your application
 

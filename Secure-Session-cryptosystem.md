@@ -88,15 +88,13 @@ secure_session_t* secure_session_create(
 themis_status_t secure_session_destroy(secure_session_t* session_ctx);
 ```
 
-<!--
-
 ### Peer IDs and keys
 
 Secure Session uses public-key cryptography for peer identification.
 Within a group of communicating Secure Sessions,
-every peer has a unique _key pair_ and _peer ID_  associated with it.
+every peer has at least one _key pair_ and _peer ID_  associated with it.
 
-> TODO: link to the page describing key generation
+<!-- TODO: link to the page describing key generation -->
 
 **Key pairs** can be securely generated with Themis key generation functions.
 Resulting private key must be kept in secret by the peer,
@@ -104,22 +102,21 @@ it is passed to Secure Session during construction.
 The public key should be known to other communication peers,
 it will be requested during key negotiation phase of Secure Session.
 
-**Peer ID** is an arbitrary non-empty byte string used to identify a particular key pair.
+**Peer ID** is an arbitrary non-empty byte array used to identify a particular key pair.
 It is used by transport callbacks to lookup a corresponding public key.
 Peer ID is public information transmitted in plaintext during key negotiation phase.
 Just like with public keys, all Secure Session clients should know IDs of their peers.
 
-Secure Session provides _perfect forward secrecy_.
-That is,
-a compromised key pair does not compromise previously negotiated data exchange sessions.
-Leaked private key does not enable the perpetrator to decrypt previous, existing, or future communications.
-However, leaked keys do allow identity spoofing:
-the perpetrator can pretend to be a legitimate client
-and establish a new Secure Session with the server.
-Therefore, compromised keys should be promptly revoked and rotated,
-being replaced with newly generated ones.
+There are no specific restrictions on peer ID content or length.
+You can use whatever is suitable for your application,
+for example:
 
--->
+  - static strings (`"Client"`, `"Server"`)
+  - hash sums of public keys (`74fa0f30262d...`)
+  - GUIDs (`e3e7b306-c358-469a-a339-82671b651f78`)
+
+The only requirements for peer ID are that it cannot be empty,
+and it must uniquely identify the public key used by a peer.
 
 ## Transport callbacks
 

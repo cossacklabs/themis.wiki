@@ -67,9 +67,15 @@ import com.cossacklabs.themis.*;
 
 Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are necessary for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 
-> WARNING: When you distribute private keys to your users, make sure the keys are sufficiently protected. You can find the guidelines [here](https://github.com/cossacklabs/themis/wiki/Key-management).
+> ⚠️ **WARNING:**
+> When you distribute private keys to your users,
+> make sure the keys are sufficiently protected.
+> You can find the guidelines
+> [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
-> NOTE: When using public keys of other peers, make sure they come from trusted sources.
+> 🧩 **NOTE:**
+> When using public keys of other peers,
+> make sure they come from trusted sources.
 
 #### Keypair generation interface 
 
@@ -207,8 +213,10 @@ SecureCell cell = new SecureCell(yourSecretByteArrayKey);
 SecureCell cell = new SecureCell("your secret password string");
 ```
 
-> NOTE: When its unspecified, Secure Cell will use `SecureCell.MODE_SEAL` by default. Read more about the Secure Cell modes and which mode to choose [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
-
+> 🧩 **NOTE:**
+> When its unspecified, Secure Cell will use `SecureCell.MODE_SEAL` by default.
+> Read more about the Secure Cell modes and which mode to choose
+> [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
 #### Secure Cell Seal Mode
 
@@ -291,7 +299,8 @@ byte[] protectedData = cellData.getProtectedData();
 
 Decrypt:
 
-> NOTE: For successful decryption, the context should be same as in the protect function call.
+> 🧩 **NOTE:**
+> For successful decryption, the context should be same as in the protect function call.
 
 ```java
 // context is required

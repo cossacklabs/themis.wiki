@@ -1,19 +1,15 @@
 # Thread Safety
 
-Themis as a library is safe to use from multiple threads for non-interactive crypto systems (Secure Cell and Secure Message), and not a thread safe for interactive protocols (Secure Comparator and Secure Session).
-However, access to individual shared objects may need to be synchronized
-by your application locks.
+Themis as a library is safe to use from multiple threads for non-interactive cryptosystems ([Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) and [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem)) and isn't thread safe for interactive protocols ([Secure Comparator](https://github.com/cossacklabs/themis/wiki/Secure-Comparator-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
+However, access to individual shared objects may need to be synchronized by your application locks.
 
-Particular cryptographic backends and language wrappers
-may impose additional safety considerations described below.
+Particular cryptographic backends and language wrappers may impose additional safety considerations described below.
 
 ## Themis objects
 
 ### Secure Message, Secure Cell
 
-_Secure Message_ and _Secure Cell_ objects are generally immutable.
-Thus they can be safely used from multiple threads concurrently.
-However, some language wrappers have specific exceptions,
+_Secure Message_ and _Secure Cell_ objects are generally immutable. They can be safely used from multiple threads concurrently. However, some language wrappers have specific exceptions,
 [see details below](#language-wrappers).
 
 ### Secure Comparator, Secure Session
@@ -25,9 +21,7 @@ but you must never use a single object from more than one thread at any given ti
 
 #### Shared Secure Session transport objects
 
-If you use Secure Session in [wrap/unwrap mode](Secure-Session-cryptosystem#usage-modes)
-then you may share the transport callbacks between multiple Secure Session objects
-and between multiple threads,
+If you use Secure Session in [wrap/unwrap mode](Secure-Session-cryptosystem#usage-modes), you may share the transport callbacks between multiple Secure Session objects and between multiple threads,
 provided that your callback implementation is correctly synchronized internally.
 
 Secure Sessions in [send/receive mode](Secure-Session-cryptosystem#usage-modes)
@@ -48,8 +42,7 @@ This is usually the case with distribution-provided packages for OpenSSL.
 requires developers to install several callbacks
 in order to be used safely in multithreaded environment.
 Note that you always **have to** install these callbacks,
-regardless of synchronization for individual Themis objects and function calls.
-(Unless all Themis and OpenSSL usage throughout the application is restricted to a single thread.)
+regardless of synchronization for individual Themis objects and function calls (unless all Themis and OpenSSL usage throughout the application is restricted to a single thread).
 
 <!-- Do we need to provide an example code to do this? -->
 

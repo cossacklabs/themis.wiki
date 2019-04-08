@@ -23,7 +23,7 @@ Themis is an open-source high-level cryptographic services library for mobile an
 
 # USE THEMIS
 
-- [Building and installing](Building-and-installing): detailed instructions how to install Themis from package managers, from docker or from sources.
+- [Building and installing](Building-and-installing): detailed instructions on how to install Themis from package managers, from Docker, or from sources.
 - Notes on [using Themis](Using-Themis).
 - Language references: [Android](Java-and-Android-Howto), [Swift](Swift-Howto), [Objective-C](Objective-C-Howto), [Python](Python-Howto), [PHP](PHP-Howto), [Ruby](Ruby-Howto), [C++](CPP-Howto), [Go](Go-HowTo), [JavaScript](NodeJS-howto), [Rust](Rust-Howto).
 - [Command line utilities](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils): for local testing of Secure Cell and Secure Message.

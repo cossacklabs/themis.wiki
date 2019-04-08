@@ -3,7 +3,7 @@
 ## Introduction
 
 The **Rust-Themis** extension
-provides access to features and functions of the Themis cryptographic library
+provides access to features and functions of Themis cryptographic library
 for applications written in Rust:
 
   - **[Key generation](https://docs.rs/themis/latest/themis/keygen/index.html):**
@@ -28,8 +28,8 @@ for applications written in Rust:
     Zero-Knowledge Proof-based authentication system.
     Hardened Socialist Millionaire Protocol + ed25519.
 
-You can learn more about the Themis library
-in this [Wiki documentation](https://github.com/cossacklabs/themis/wiki/)
+You can learn more about Themis encryption library
+in [Wiki documentation](https://github.com/cossacklabs/themis/wiki/)
 or on the official [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/themis/)
 (the most recent version).
 
@@ -47,12 +47,12 @@ Please install pkg-config and make sure it's properly configured
 
 Rust-Themis generates C bindings on the fly with _bindgen_.
 Note that it requires **libclang** to work so you have to install this library.
-It's usually a part of `clang` package available for your operating system.
+Usually, it's a part of the `clang` package available for your operating system.
 
 ### Installing stable version from packages
 
 Rust-Themis wrapper is [available on **crates.io**](https://crates.io/crates/themis).
-In order to use the wrapper you still need to have the core library installed.
+In order to use the wrapper, you still need to have the core library installed.
 
 1. [Install Themis Core as a system library](Installing-Themis#installing-themis-core)
    using your system's package manager.
@@ -84,7 +84,7 @@ you can manually build and install the latest version of Themis from source code
 
 ### Configuring `pkg-config`
 
-Currently it is necessary to tweak pkg-config configuration on **CentOS**
+Currently, it is necessary to tweak pkg-config configuration on **CentOS**
 (regardless of the way that you use to install Themis Core).
 Please set the following environment variable before using Rust-Themis:
 
@@ -94,7 +94,7 @@ export PKG_CONFIG_PATH=/usr/lib/pkgconfig
 
 ### Importing Themis
 
-Import necessary functions and you're good to go:
+Import the necessary functions and you're good to go:
 
 ```rust
 use themis::keygen::gen_ec_key_pair;
@@ -103,7 +103,7 @@ use themis::keygen::gen_ec_key_pair;
 ## Examples
 
 There are some examples in the [docs/examples/rust](https://github.com/cossacklabs/themis/tree/master/docs/examples/rust) directory.
-You can run them with Cargo like this:
+You can run them with Cargo:
 
 ```
 cargo run --example keygen

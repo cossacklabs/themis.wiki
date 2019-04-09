@@ -1,6 +1,6 @@
 # Using Themis
 
-In this section we have language tutorials for
+In this section, we have language tutorials for
 
   - [Java and Android](Java-and-Android-Howto)
   - [Swift](Swift-Howto) and [Objective-C](Objective-C-Howto)
@@ -18,7 +18,7 @@ Also, take a look at [the guide](Using-Themis-Server) to using [Themis Server](h
 
 ### Tutorials, related blog posts
 
-There are materials outside of this GitHub wiki documentation, which might help you learn Themis better. 
+There are materials outside of this GitHub Wiki documentation, which might help you learn Themis better. 
 
 * [Releasing Themis into public: usability testing](https://www.cossacklabs.com/02-usability-testing.html), which goes a bit into using [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) for iOS and Python. Go directly to the [corresponding GitHub repository](https://github.com/cossacklabs/themis-ux-testing) to play with code. 
 * [Building encrypted chat service with Themis and mobile websocket example](https://www.cossacklabs.com/building-secure-chat) outlines the stages necessary to build an encrypted chat service around Ruby websocket server with clients in iOS and Android. [GitHub repository](https://github.com/cossacklabs/mobile-websocket-example) with code for the post.

@@ -2,15 +2,15 @@ The migration guide of moving from Themis `0.9.6` to Themis `0.10.0`.
 
 # Secure Cell compatibility
 
-In `0.10.0` version, we fixed the issue of incompatibility ([#279](https://github.com/cossacklabs/themis/pull/279)) between x32 and x64 platforms when using Secure Cell. It was a core issue, which applied to every language wrapper. In short, the plaintext encrypted on x32 platforms couldn't be decrypted on x64 platforms and vice versa.
+In Themis version `0.10.0`, we fixed the issue of incompatibility ([#279](https://github.com/cossacklabs/themis/pull/279)) between x32 and x64 platforms when using Secure Cell. It was a core issue, which applied to every language wrapper. In short, the plaintext encrypted on x32 platforms couldn't be decrypted on x64 platforms and vice versa.
 
 Starting with Themis 0.10.0, we can confirm the full compatibility (can be encrypted and decrypted both ways) for:<br/>
 0.10.0 х64 <-> 0.10.0 х32<br/>
 0.10.0 х64 <-> 0.9.6 х32<br/>
 0.10.0 х32 <-> 0.9.6 х32<br/>
 
-*Almost* fully compatible:<br/>
-0.10.0 x64 <-> 0.9.6 x64 (the *almost*-completeness of compatibility affects the SecureCell Context Imprint only; see below).
+*Nearly* full compatibility:<br/>
+0.10.0 x64 <-> 0.9.6 x64 (the *near*-completeness of compatibility affects the SecureCell Context Imprint only; see below).
 
 Incompatible:<br/>
 0.9.6 x64 can't decrypt messages encrypted by 0.10.0 x64/x32. The users of 0.9.6 should update to 0.10.0.<br/>
@@ -18,7 +18,7 @@ Incompatible:<br/>
 
 We recommend everyone to update their version of Themis to 0.10.0 for every platform / language wrapper.
 
-> 🧩 **NOTE:**
+> **NOTE:**
 > In the worst case scenario,
 > we suggest decrypting and backing up your data before updating to prevent data loss.
 > Encrypt the data after performing the update again.
@@ -26,7 +26,7 @@ We recommend everyone to update their version of Themis to 0.10.0 for every plat
 > as we haven't received any comments about data loss from the users of older versions of Themis,
 > but it's always better to stay on the safe side.
 
-If you have any questions or encounter some difficulties during the migration process, don't hesitate to send us an email to [dev@cossacklabs.com](mailto:dev@cossacklabs.com), we can help.
+If you have questions or encounter some difficulties during the migration process, don't hesitate to send us an email to [dev@cossacklabs.com](mailto:dev@cossacklabs.com), we can help.
 
 ### Context Imprint
 

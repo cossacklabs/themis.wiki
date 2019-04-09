@@ -21,9 +21,9 @@ However:
 1. These kinds of `libcrypto.so` do not contain all the primitives we need (i.e. Secure Comparator relies on ed25519 and in the future it might require implementation of an even more esoteric elliptic curve), so we have to supply the primitives from different backends in one build.
 2. Some considerations concerning the performance and implementation elegance made us build additional experimental backends based on: 
 
-   * BearSSL;
-   * LibSodium;
-   * CommonCrypto.
+   * [BearSSL](https://bearssl.org/);
+   * [LibSodium](https://libsodium.gitbook.io/doc/);
+   * [CommonCrypto](https://github.com/soffes/CommonCrypto).
 
 #### Cryptographic algorithms
 

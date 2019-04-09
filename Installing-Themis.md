@@ -1,18 +1,15 @@
 # Installing Themis
 
 The easiest way to install Themis is to use package repositories.
-Themis Core library can be installed into your system from CossackLabs repositories.
+Themis Core library can be installed into your system from Cossack Labs repositories.
 High-level language wrappers can be installed from language-specific repositories.
 
-Most language wrappers (except mobile)
-require the core Themis library to be installed in the system.
-Make sure to install the core library and its dependencies
-before installing language wrappers.
+Most language wrappers (except mobile) require the core Themis library to be installed in the system.
+Make sure to install the core library and its dependencies before installing language wrappers.
 
-Package repositories contain the stable versions of Themis,
+Package repositories contain stable versions of Themis,
 prebuilt and packaged for the most widely-used systems.
-If you need the latest development version of Themis,
-or your system is not supported yet,
+If you need the latest development version of Themis or your system is not supported yet,
 you can [build and install Themis from GitHub source code](https://github.com/cossacklabs/themis/wiki/Building-and-Installing).
 
 ## Installing Themis Core
@@ -38,8 +35,8 @@ You need to import the public key used by Cossack Labs to sign packages:
 wget -qO - https://pkgs.cossacklabs.com/gpg | sudo apt-key add -
 ```
 
-> 🧩 **NOTE:**
-> If you wish to validate key fingerprint, it is:<br/>
+> **NOTE:**
+> If you wish to validate the key fingerprint, it is:<br/>
 > `29CF C579 AD90 8838 3E37 A8FA CE53 BCCA C8FF FACB`
 
 **2. Make sure APT supports HTTPS**
@@ -70,11 +67,11 @@ where
 
 We currently build packages for the following OS_NAME and RELEASE combinations:
 
-  - `debian jessie` — Debian 8 "Jessie"
-  - `debian stretch` — Debian 9 "Stretch"
-  - `ubuntu trusty` — Ubuntu 14.04 LTS "Trusty Tahr"
-  - `ubuntu xenial` — Ubuntu 16.04 LTS "Xenial Xerus"
-  - `ubuntu bionic` — Ubuntu 18.04 LTS "Bionic Beaver"
+  - `debian jessie` — Debian 8 "Jessie",    
+  - `debian stretch` — Debian 9 "Stretch",    
+  - `ubuntu trusty` — Ubuntu 14.04 LTS "Trusty Tahr",    
+  - `ubuntu xenial` — Ubuntu 16.04 LTS "Xenial Xerus",    
+  - `ubuntu bionic` — Ubuntu 18.04 LTS "Bionic Beaver".
 
 For example, if you are running _Debian 9 "Stretch"_, run:
 
@@ -101,7 +98,7 @@ Supported systems:
 
   - CentOS 7
 
-> 🧩 **NOTE:**
+> **NOTE:**
 > We build RPM packages only for x86_64,
 > 32-bit systems are not supported.
 
@@ -113,8 +110,8 @@ You need to import the public key used by Cossack Labs to sign packages:
 sudo rpm --import https://pkgs.cossacklabs.com/gpg
 ```
 
-> 🧩 **NOTE:**
-> If you wish to validate key fingerprint, it is:<br/>
+> **NOTE:**
+> If you wish to validate the key fingerprint, it is:<br/>
 > `29CF C579 AD90 8838 3E37 A8FA CE53 BCCA C8FF FACB`
 
 **2. Add Yum repository for Cossack Labs**
@@ -138,9 +135,9 @@ Themis is available on macOS via Homebrew.
 
 Supported systems:
 
-  - macOS 10.12 Sierra
-  - macOS 10.13 High Sierra
-  - macOS 10.14 Mojave
+  - macOS 10.12 Sierra,    
+  - macOS 10.13 High Sierra,     
+  - macOS 10.14 Mojave.    
 
 **1. Add Cossack Labs tap**
 

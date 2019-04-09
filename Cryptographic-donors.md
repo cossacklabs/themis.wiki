@@ -12,17 +12,17 @@ We've built Themis to have easy-to-use large building blocks bound to precise se
 
 Cryptographic algorithms mentioned on the main [Soter](Soter) page come from 3 cryptographic donors (all coming from one family of products), linked `libcrypto.so` from: 
 
-  - [OpenSSL](https://www.openssl.org/)
-  - [LibreSSL](http://www.libressl.org/)
-  - [BoringSSL](https://boringssl.googlesource.com/boringssl/)
+  * [OpenSSL](https://www.openssl.org/),    
+  * [LibreSSL](http://www.libressl.org/),    
+  * [BoringSSL](https://boringssl.googlesource.com/boringssl/).    
 
 However: 
 
 1. These kinds of `libcrypto.so` do not contain all the primitives we need (i.e. Secure Comparator relies on ed25519 and in the future it might require implementation of an even more esoteric elliptic curve), so we have to supply the primitives from different backends in one build.
 2. Some considerations concerning the performance and implementation elegance made us build additional experimental backends based on: 
 
-   * [BearSSL](https://bearssl.org/);
-   * [LibSodium](https://libsodium.gitbook.io/doc/);
+   * [BearSSL](https://bearssl.org/),
+   * [LibSodium](https://libsodium.gitbook.io/doc/),
    * [CommonCrypto](https://github.com/soffes/CommonCrypto).
 
 #### Cryptographic algorithms

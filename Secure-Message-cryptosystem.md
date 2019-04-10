@@ -1,6 +1,6 @@
 # Secure Message
 
-**Secure Message** is a lightweight service that can help deliver some message or data to your peer in a secure manner. It provides a simple way to protect your messages and bind them to the credentials of the communicating peers through the use of strong cryptography. It adds data confidentiality, integrity, and authenticity to your message in a single go (single function call). 
+**Secure Message** is a lightweight service that can help securely deliver some message or data to your peer. It provides a simple way to protect your messages and bind them to the credentials of the communicating peers through the use of strong cryptography. It adds data confidentiality, integrity, and authenticity to your message in a single go (single function call). 
 
 Some of the features of Secure Message are:
 * strong data encryption,
@@ -34,16 +34,16 @@ Themis Secure Message uses PBKDF2 and [RFC 6189 p 4.5.1](https://tools.ietf.org/
 
 As described above, Secure Message may be used in two modes:
 
-1. sign/verify (integrity and authenticity only) mode;
+1. sign/verify (integrity and authenticity only) mode;    
 2. encrypt/decrypt (confidentiality, integrity and authenticity; authenticity is provided through the use of EC cryptography) mode.
 
-In **sign/verify** mode the message will be signed by the appropriate signature algorithm (ECDSA by default) and packed into `THEMIS_SIGNED_MESSAGE_CONTAINER`.
+In **sign/verify** mode, the message will be signed by the appropriate signature algorithm (ECDSA by default) and packed into `THEMIS_SIGNED_MESSAGE_CONTAINER`.
 
-In **encrypt/decrypt** mode the message will be encrypted by a randomly generated symmetric key (in RSA) or derived by ECDH (in ECDSA). All the additional necessary data for encryption will be derived by Themis and packed into the `THEMIS_ENCRYPTED_MESSAGE_CONTAINER`.
+In **encrypt/decrypt** mode, the message will be encrypted by a randomly generated symmetric key (in RSA) or derived by ECDH (in ECDSA). All the additional necessary data for encryption will be derived by Themis and packed into the `THEMIS_ENCRYPTED_MESSAGE_CONTAINER`.
 
 The Secure Message interface is described in [src/themis/secure_message.h](https://github.com/cossacklabs/themis/blob/master/src/themis/secure_message.h).
 
-If you need **sign/verify** mode of Secure Message then use the following API. Note that it uses either private key for signing messages, or public key for verifying signatures.
+If you need **sign/verify** mode of Secure Message then use the following API. Note that it either uses private key for signing messages or public key for verifying signatures.
 
 ```c
 themis_status_t themis_secure_message_sign(
@@ -63,7 +63,7 @@ themis_status_t themis_secure_message_verify(
         size_t*         message_length);
 ```
 
-For **encrypt/decrypt** mode of Secure Message use the following API instead. It requires both private and public keys to be available for both parties.
+For **encrypt/decrypt** mode of Secure Message, use the following API instead. It requires both private and public keys to be available for both parties.
 
 ```c
 themis_status_t themis_secure_message_encrypt(
@@ -87,11 +87,11 @@ themis_status_t themis_secure_message_decrypt(
         size_t*         message_length);
 ```
 
-> 🧩 **NOTE:**
+> **NOTE:**
 > The current implementations of `verify` and `decrypt` do not signal about extra data
 > at the end of the wrapped message.
-> Extra data is silently ignored and only correctly signed or encrypted data is returned.
+> Extra data is silently ignored and only the correctly signed or encrypted data is returned.
 
 # Thread Safety
 
-Themis as a library is safe to use from multiple threads for Secure Message. However, access to individual shared objects may need to be synchronized by your application locks. Read more in [thread safety doc](https://github.com/cossacklabs/themis/wiki/Thread-Safety).
+Themis as a library is safe to use from multiple threads for Secure Message. However, access to individual shared objects may need to be synchronized by your application locks. Read more in the documentation section of [thread safety](https://github.com/cossacklabs/themis/wiki/Thread-Safety).

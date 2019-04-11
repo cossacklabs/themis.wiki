@@ -6,13 +6,13 @@ Themis Core library can be installed into your system from Cossack Labs reposito
 High-level language wrappers can be installed from language-specific repositories.
 
 Most language wrappers (except mobile)
-require the Themis Core library to be installed in the system.
+require Themis Core library to be installed in the system.
 Make sure to install the core library and its dependencies
 before installing language wrappers.
 
 Package repositories contain the stable versions of Themis,
 prebuilt and packaged for the most widely-used systems.
-If you need the latest development version of Themis
+If you need the latest development version of Themis,
 you can build and install Themis from GitHub source code.
 
 If your system or package manager is not supported yet,
@@ -28,11 +28,11 @@ If you have Docker and you just need to build Themis quickly, you can use our pr
 docker run --rm -it -v $(pwd):/projects cossacklabs/android-build bash -c 'git clone https://github.com/cossacklabs/themis.git && cd themis'
 ```
 
-This command will download and run `ubuntu:16.04` image with pre-installed compilers, OpenSSL and BoringSSL libraries – comes very handy when you don't want to build on your real machine. 
+This command will download and run `ubuntu:16.04` image with pre-installed compilers, OpenSSL, and BoringSSL libraries – comes very handy when you don't want to build on your real machine. 
 
-### Own machine
+### On your own machine
 
-To build Themis on your own machine you will need some common UNIX build tools:
+To build Themis on your own machine, you will need some common UNIX build tools:
 
   - C compiler: GCC or Clang
   - GNU make
@@ -41,7 +41,7 @@ Additionally, Themis requires either
 [OpenSSL](https://www.openssl.org/),
 [LibreSSL](http://www.libressl.org/),
 or [BoringSSL](https://boringssl.googlesource.com/boringssl/)
-package to use as a cryptographic backend.
+package to use it as a cryptographic backend.
 You need to install the _developer_ version of the package
 (usually suffixed with `-dev` or `-devel`)
 as it contains the necessary header files.
@@ -51,7 +51,7 @@ using the most recent version of these packages.
 
 ## Building Themis Core
 
-Now, no matter what you have selected – Docker or own machine – first of all check out the latest version of Themis from GitHub:
+No matter what you have selected on the previous step – Docker or own machine – first of all, get the latest version of Themis from GitHub:
 
 ```
 git clone https://github.com/cossacklabs/themis.git
@@ -75,12 +75,12 @@ Themis comes with a Makefile that should serve you well for all the typical use 
 
 Here are some of the targets supported by the Makefile:
 
-- `make install` — build and install Themis Core headers and libraries in the system
-- `make all` — build Themis libraries, but do not install them
-- `make themis_shared` — only build the shared Themis library
-- `make themis_static` — only build the static Themis library
-- `make test` — build and run Themis Core test suite
-- `make clean` — remove the build directory with intermediate files
+- `make install` — build and install Themis Core headers and libraries in the system,    
+- `make all` — build Themis libraries, but do not install them,    
+- `make themis_shared` — only build the shared Themis library,    
+- `make themis_static` — only build the static Themis library,     
+- `make test` — build and run Themis Core test suite,    
+- `make clean` — remove the build directory with intermediate files.
 
 ### Makefile configuration
 
@@ -99,7 +99,7 @@ To change the installation destination, set the `PREFIX` variable:
 make install PREFIX=/opt/themis
 ```
 
-Typical directory structure would look like this after installation:
+This is what a typical directory structure would look like after a successful installation:
 
 ```
 /usr              - installation prefix

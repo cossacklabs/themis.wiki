@@ -18,9 +18,9 @@ Communication over Secure Session consists of 2 stages:
 
 #### Negotiation stage
 
-During the negotiation stage, peers exchange their cryptographic material and authenticate each other. After a successful mutual authentication, each peer derives a session-shared secret and other auxiliary info from the session (session ID, initial vectors, etc.).
+During the negotiation stage, peers exchange their cryptographic material and authenticate each other. After successful mutual authentication, each peer derives a session-shared secret and other auxiliary info from the session (session ID, initial vectors, etc.).
 
-> 🧩 **NOTE:**
+> **NOTE:**
 > Session ID is random and is derived from the negotiated cryptographic material by each peer independently.
 > There is no way for a specific value to be enforced by one of the peers.
 
@@ -61,7 +61,7 @@ This type of API is useful for integrating Secure Session with an application th
 It is possible to mix the Callback API and the Buffer-aware API together and use them simultaneously when neither of the above simple cases is applicable for a specific solution. For example, if you:        
 
 * use buffer-aware API for receiving data, but use callback API for sending data;
-* use callback API in negotiation stage, but use buffer-aware API on the data exchange stage;
+* use callback API in the negotiation stage, but use buffer-aware API on the data exchange stage;
 * switch from callback API to buffer-aware API and back again in the run-time based on some specific conditions;
 * etc.
 
@@ -92,28 +92,26 @@ themis_status_t secure_session_destroy(secure_session_t* session_ctx);
 
 Secure Session uses public-key cryptography for peer identification.
 Within a group of communicating Secure Sessions,
-every peer has at least one _key pair_ and _peer ID_  associated with it.
-
-<!-- TODO: link to the page describing key generation -->
+every peer has at least one [_key pair_ and _peer ID_](https://github.com/cossacklabs/themis/wiki/Key-management)  associated with it.
 
 **Key pairs** can be securely generated with Themis key generation functions.
-Resulting private key must be kept in secret by the peer,
+The resulting private key must be kept secret by the peer,
 it is passed to Secure Session during construction.
 The public key should be known to other communication peers,
-it will be requested during key negotiation phase of Secure Session.
+it will be requested during the key negotiation phase of Secure Session.
 
-**Peer ID** is an arbitrary non-empty byte array used to identify a particular key pair.
-It is used by transport callbacks to lookup a corresponding public key.
-Peer ID is public information transmitted in plaintext during key negotiation phase.
+**Peer ID** is an arbitrary non-empty byte array used for identifying a particular key pair.
+It is used by transport callbacks to look up a corresponding public key.
+Peer ID is public information transmitted in plaintext during the key negotiation phase.
 Just like with public keys, all Secure Session clients should know IDs of their peers.
 
 There are no specific restrictions on peer ID content or length.
 You can use whatever is suitable for your application,
 for example:
 
-  - static strings (`"Client"`, `"Server"`)
-  - hash sums of public keys (`74fa0f30262d...`)
-  - GUIDs (`e3e7b306-c358-469a-a339-82671b651f78`)
+  - static strings (`"Client"`, `"Server"`)    
+  - hash sums of public keys (`74fa0f30262d...`)      
+  - GUIDs (`e3e7b306-c358-469a-a339-82671b651f78`)       
 
 The only requirements for peer ID are that it cannot be empty,
 and it must uniquely identify the public key used by a peer.
@@ -159,9 +157,9 @@ typedef int (*get_public_key_for_id_callback)(
                 void*       user_data);
 ```
 
-Function `get_public_key_for_id_callback` is used for getting the public key for client ID, so this callback is mandatory. Without it Secure Session will have no means for authenticating the key exchange.
+Function `get_public_key_for_id_callback` is used for getting the public key for client ID, so this callback is mandatory. Without it, Secure Session will have no means for authenticating the key exchange.
 
-Functions `send_protocol_data_callback` and `receive_protocol_data_callback` are used for sending and receiving data from the communication channel. When set, `send_protocol_data_callback` may be triggered by key exchange when the Session is established. Functions `send_protocol_data_callback` and `receive_protocol_data_callback` will both be triggered by `secure_session_send` and `secure_session_receive` to communicate over an actual communication channel. If these functions are not set Secure Session object can still be used in wrap/unwrap mode (see below).
+Functions `send_protocol_data_callback` and `receive_protocol_data_callback` are used for sending and receiving data from the communication channel. When set, `send_protocol_data_callback` may be triggered by the key exchange when the Session is established. Functions `send_protocol_data_callback` and `receive_protocol_data_callback` will both be triggered by `secure_session_send` and `secure_session_receive` to communicate over an actual communication channel. If these functions are not set Secure Session object can still be used in wrap/unwrap mode (see below).
 
 Function `protocol_state_changed_callback` is an optional callback that delivers Secure Session state transitions to client applications. You can leave it unimplemented if you are not interested in state change notifications.
 
@@ -209,4 +207,4 @@ Any combination of the three modes may work, too. For example, `send_protocol_da
 
 # Thread Safety
 
-Themis as a library is not safe to use from multiple threads for Secure Session (i.e. start and stop session from different threads). Read more in [thread safety doc](https://github.com/cossacklabs/themis/wiki/Thread-Safety).
+Themis as a library is not safe to use from multiple threads for Secure Session (i.e. start and stop the session from different threads). Read more in [thread safety doc](https://github.com/cossacklabs/themis/wiki/Thread-Safety).

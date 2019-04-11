@@ -142,4 +142,4 @@ themis_status_t themis_secure_cell_decrypt_context_imprint(
 
 # Thread Safety
 
-Themis as a library is safe to use from multiple threads for Secure Cell. However, access to individual shared objects may need to be synchronized by your application locks. Read more in the documentation section of [thread safety](https://github.com/cossacklabs/themis/wiki/Thread-Safety).
+Themis as a library is safe to use from multiple threads for Secure Cell. However, access to individual shared objects may need to be synchronized by your application locks. Read more in the documentation section on [thread safety](https://github.com/cossacklabs/themis/wiki/Thread-Safety).

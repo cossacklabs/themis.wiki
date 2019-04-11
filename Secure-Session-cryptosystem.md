@@ -161,7 +161,7 @@ Function `get_public_key_for_id_callback` is used for getting the public key for
 
 Functions `send_protocol_data_callback` and `receive_protocol_data_callback` are used for sending and receiving data from the communication channel. When set, `send_protocol_data_callback` may be triggered by the key exchange when the Session is established. Functions `send_protocol_data_callback` and `receive_protocol_data_callback` will both be triggered by `secure_session_send` and `secure_session_receive` to communicate over an actual communication channel. If these functions are not set Secure Session object can still be used in wrap/unwrap mode (see below).
 
-Function `protocol_state_changed_callback` is an optional callback that delivers Secure Session state transitions to client applications. You can leave it unimplemented if you are not interested in state change notifications.
+Function `protocol_state_changed_callback` is an optional callback that delivers Secure Session state transitions to client applications. You can keep it unimplemented if you are not interested in state change notifications.
 
 ## Usage modes
 
@@ -207,4 +207,4 @@ Any combination of the three modes may work, too. For example, `send_protocol_da
 
 # Thread Safety
 
-Themis as a library is not safe to use from multiple threads for Secure Session (i.e. start and stop the session from different threads). Read more in [thread safety doc](https://github.com/cossacklabs/themis/wiki/Thread-Safety).
+Themis as a library is not safe to use from multiple threads for Secure Session (i.e. start and stop the session from different threads). Read more in the documentation section of [thread safety](https://github.com/cossacklabs/themis/wiki/Thread-Safety).

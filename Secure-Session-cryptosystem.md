@@ -207,4 +207,4 @@ Any combination of the three modes may work, too. For example, `send_protocol_da
 
 # Thread Safety
 
-Themis as a library is not safe to use from multiple threads for Secure Session (i.e. start and stop the session from different threads). Read more in the documentation section of [thread safety](https://github.com/cossacklabs/themis/wiki/Thread-Safety).
+Themis as a library is not safe to use from multiple threads for Secure Session (i.e. start and stop the session from different threads). Read more in the documentation section on [thread safety](https://github.com/cossacklabs/themis/wiki/Thread-Safety).

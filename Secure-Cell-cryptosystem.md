@@ -26,7 +26,7 @@ The Secure Cell object puts authentication tag and other auxiliary information (
 
 This object mode is created for environments where the storage constraints do not allow the size of the data to increase and where no auxiliary storage is available. Secure Cell context imprint relies on the user to provide the data context along with the secret to protect the information. Also, no authentication tag is computed or verified. This means the integrity of the data is not enforced, so the overall security level is slightly lower than in the two preceding cases.
 
-> 🧩 **NOTE:**
+> **NOTE:**
 > To ensure the highest security level possible,
 > the user has to supply different context
 > for each encryption invocation of the object for the same secret.
@@ -53,7 +53,7 @@ To make a choice that's better suited to your needs, please see the following ta
 
 # KDF (key derivation function)
 
-Themis Secure Cell uses PBKDF2 and static salt under the hood, which means that users can use passphrase as encryption key (there are no special requirements for secret key, it can be long, or short, just keep it secret).
+Themis Secure Cell uses PBKDF2 and static salt under the hood, which means that users can use passphrase as an encryption key (there are no special requirements towards secret key, it can be long, or short, just keep it secret).
 
 # Implementation details
 
@@ -142,4 +142,4 @@ themis_status_t themis_secure_cell_decrypt_context_imprint(
 
 # Thread Safety
 
-Themis as a library is safe to use from multiple threads for Secure Cell. However, access to individual shared objects may need to be synchronized by your application locks. Read more in [thread safety doc](https://github.com/cossacklabs/themis/wiki/Thread-Safety).
+Themis as a library is safe to use from multiple threads for Secure Cell. However, access to individual shared objects may need to be synchronized by your application locks. Read more in the documentation section of [thread safety](https://github.com/cossacklabs/themis/wiki/Thread-Safety).

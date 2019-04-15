@@ -27,12 +27,9 @@ Themis is widely-used for both non-commercial and commercial projects. We've men
 * [Gochat](https://github.com/ys1382/gochat) by [@ys1382](https://github.com/ys1382/) - open source secure chat written in Go, which uses Themis as the encryption engine. If you want to improve your Go knowledge – consider reading its code.    
 * [Hashblock-exchange](https://github.com/hashblock/hashblock-exchange) - Hyperledger Sawtooth-based blockchain application where Themis is used for encrypting/decrypting using EC key-pairs of transaction content on the block. 
 
-# Other known projects that just recently got onto our radars    
-    
-* [AndroidSecurePreferences](https://github.com/genaku/AndroidSecurePreferences) by [@genaku](https://github.com/genaku), data encryption in which is based on Themis. 
-
 # Libraries
 
-* [Android secure storage library by EPAM](https://github.com/epam/Android-Secure-Storage) is using Themis under the hood.   
+* [AndroidSecurePreferences](https://github.com/genaku/AndroidSecurePreferences) by [@genaku](https://github.com/genaku), – storing encrypted values in Android Secure Preferences, written in Kotlin. 
+* [Android secure storage library by EPAM](https://github.com/epam/Android-Secure-Storage) is written on Java and allows storing encrypted values in Secure Preferences (supports Themis and Cipher encryption providers).   
 
 Want to be featured on our blog and get in the list of contributors, too? [Write us](mailto:dev@cossacklabs.com) about the project you’ve created using Themis!

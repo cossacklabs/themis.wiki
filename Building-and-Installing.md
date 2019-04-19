@@ -8,9 +8,9 @@ High-level language wrappers can be installed from language-specific repositorie
 Most language wrappers (except mobile)
 require Themis Core library to be installed in the system.
 Make sure to install the core library and its dependencies
-before installing language wrappers.
+before installing the language wrappers.
 
-Package repositories contain the stable versions of Themis,
+Package repositories contain stable versions of Themis,
 prebuilt and packaged for the most widely-used systems.
 If you need the latest development version of Themis,
 you can build and install Themis from GitHub source code.
@@ -18,40 +18,36 @@ you can build and install Themis from GitHub source code.
 If your system or package manager is not supported yet,
 please let us know via [dev@cossacklabs.com](mailto:dev@cossacklabs.com).
 
-## Select your machine
+## Building Themis on your own machine
 
-### Docker
+To build Themis on your own machine, you will need some common UNIX build tools:
 
-If you have Docker and you just need to build Themis quickly, you can use our prebuilt `android-build` image:
+  - C compiler: GCC or Clang,     
+  - GNU make.    
+
+Themis also requires either
+[OpenSSL](https://www.openssl.org/),
+[LibreSSL](http://www.libressl.org/),
+or [BoringSSL](https://boringssl.googlesource.com/boringssl/)
+package to be installed for you to be able to use one of them as a cryptographic backend.    
+
+> Attention! You need to install the _developer_ version of the package
+(usually suffixed with `-dev` or `-devel`)
+as it contains the necessary header files.
+
+In either case, we **strongly** recommend that you use the most recent version of these packages.
+
+### Themis with Docker    
+Building Themis on your own machine is the typical way of building Themis. If you're building Themis to use it with Android, you may consider an alternative variant and build Themis with Docker. If you have Docker and you just want to build Themis quickly (and especially if you want to build Themis for Android), you can use our prebuilt `android-build` image. Use:
 
 ```bash
 docker run --rm -it -v $(pwd):/projects cossacklabs/android-build bash -c 'git clone https://github.com/cossacklabs/themis.git && cd themis'
 ```
-
 This command will download and run `ubuntu:16.04` image with pre-installed compilers, OpenSSL, and BoringSSL libraries – comes very handy when you don't want to build on your real machine. 
 
-### On your own machine
+## Building Themis Core     
 
-To build Themis on your own machine, you will need some common UNIX build tools:
-
-  - C compiler: GCC or Clang
-  - GNU make
-
-Additionally, Themis requires either
-[OpenSSL](https://www.openssl.org/),
-[LibreSSL](http://www.libressl.org/),
-or [BoringSSL](https://boringssl.googlesource.com/boringssl/)
-package to use it as a cryptographic backend.
-You need to install the _developer_ version of the package
-(usually suffixed with `-dev` or `-devel`)
-as it contains the necessary header files.
-
-In either case, we **strongly** recommend you
-using the most recent version of these packages.
-
-## Building Themis Core
-
-No matter what you have selected on the previous step – Docker or own machine – first of all, get the latest version of Themis from GitHub:
+No matter what you have selected on the previous step – your own machine or Docker – you need to start with getting the latest version of Themis from GitHub:
 
 ```
 git clone https://github.com/cossacklabs/themis.git
@@ -65,9 +61,7 @@ make install
 
 (Depending on your rights, `sudo` might be necessary for installation.)
 
-This should work for the most common case:
-building Themis with the default configuration
-and installing it to the system-default location.
+This should work for the most common case: building Themis with the default configuration and installing it to the system-default location.
 
 ### Makefile targets
 
@@ -75,12 +69,12 @@ Themis comes with a Makefile that should serve you well for all the typical use 
 
 Here are some of the targets supported by the Makefile:
 
-- `make install` — build and install Themis Core headers and libraries in the system,    
-- `make all` — build Themis libraries, but do not install them,    
-- `make themis_shared` — only build the shared Themis library,    
-- `make themis_static` — only build the static Themis library,     
-- `make test` — build and run Themis Core test suite,    
-- `make clean` — remove the build directory with intermediate files.
+- `make install` — build and install Themis Core headers and libraries in the system,        
+- `make all` — build Themis libraries, but do not install them,       
+- `make themis_shared` — only build the shared Themis library,      
+- `make themis_static` — only build the static Themis library,       
+- `make test` — build and run Themis Core test suite,        
+- `make clean` — remove the build directory with intermediate files.     
 
 ### Makefile configuration
 
@@ -90,9 +84,9 @@ There is no separate `./configure` step, everything comes prepared in advance!
 However, if you wish to customise some build and installation aspects,
 Themis Makefile supports a number of configuration variables.
 
-#### Installation prefix
+#### Installation prefix    
 
-By default, Themis is installed to the `/usr` hierarchy (`/usr/local` on macOS).
+By default, Themis is installed to the `/usr` hierarchy (`/usr/local` on macOS).     
 To change the installation destination, set the `PREFIX` variable:
 
 ```
@@ -131,19 +125,19 @@ set the `DEBUG` variable:
 make DEBUG=yes
 ```
 
-#### Cryptographic backends
+#### Cryptographic backends    
 
 Currently, Themis supports OpenSSL-like cryptographic engines (libcrypto):
 
-  - [OpenSSL](https://www.openssl.org/)
-  - [LibreSSL](http://www.libressl.org/)
-  - [BoringSSL](https://boringssl.googlesource.com/boringssl/)
+  - [OpenSSL](https://www.openssl.org/),     
+  - [LibreSSL](http://www.libressl.org/),     
+  - [BoringSSL](https://boringssl.googlesource.com/boringssl/).      
 
 In the future, we plan to broaden the support of different crypto implementation libraries
 (and, in some rare cases, provide our own).
 
 You need to install both the engine and its development header files.
-Usually, the packages are called `libssl` and `libssl-dev` (or `-devel`).
+The packages are usually called `libssl` and `libssl-dev` (or `-devel`).
 
 By default, Themis will build with system default cryptographic engine.
 If you need to use a custom libcrypto, set these parameters:
@@ -163,27 +157,23 @@ make install \
 
 ##### BoringSSL
 
-Themis currently uses BoringSSL engine for Android wrapper by default.
-You can opt for BoringSSL by setting `ENGINE=boringssl`.
-This will build and use the BoringSSL version embedded into Themis,
-you don't need to do anything else.
 
-If you wish to use a custom build of BoringSSL,
-first of all, please see instructions at
+You can opt for BoringSSL by setting `ENGINE=boringssl`. This will build and use the BoringSSL version embedded into Themis, you don't need to do anything else.       
+For Android wrapper, Themis currently uses BoringSSL engine by default.    
+
+If you wish to use a custom build of BoringSSL, start with reading the instructions at
 [boringssl.googlesource.com](https://boringssl.googlesource.com/boringssl/+/HEAD/BUILDING.md#building).
-In addition to the `ENGINE` variable
-you need to set the `ENGINE_INCLUDE_PATH` and `ENGINE_LIB_PATH` variables as well.
-Note that **both** `libcrypto.a` and `libdecrepit.a` have to be located in `ENGINE_LIB_PATH`.
+In addition to the `ENGINE` variable, you need to set the `ENGINE_INCLUDE_PATH` and `ENGINE_LIB_PATH` variables, too.    
+Note that **both** `libcrypto.a` and `libdecrepit.a` have to be put in `ENGINE_LIB_PATH`.
 
 ## Building Themis wrappers
 
-Instructions for building wrappers assume that
-you have a working installation of the relevant language toolchains
+Instructions for building wrappers assume that you have a working installation of the relevant language toolchains
 available via standard system paths.
 
-### Android
+### Android     
 
-#### Using Docker
+#### Using Docker      
 
 If you have Docker and you just need to build Themis quickly, you can use our prebuilt `android-build` image:
 
@@ -195,23 +185,22 @@ It will create AAR (Android library project) in the `build/outputs/aar/` folder.
 
 #### Manually from sources
 
-Themis for Android uses Gradle build system.
-A Gradle wrapper is included into the root directory of the project.
+Themis for Android uses Gradle build system.     
+A Gradle wrapper is included in the root directory of the project.
 Like the rest of the modern Android ecosystem,
-Themis uses [BoringSSL](https://boringssl.googlesource.com/boringssl/) as a cryptographic backend.
+Themis uses [BoringSSL](https://boringssl.googlesource.com/boringssl/) as its cryptographic backend.
 BoringSSL is included as a submodule in the Themis repository.
 
 You should install the latest [Android SDK tools or Android Studio](https://developer.android.com/studio/index.html).
-You don't need a full Android Studio to build Themis,
-just the command line SDK tools.
+You don't need full Android Studio to build Themis, just the command line SDK tools.
 
-Make sure to specify correct path to your Android SDK:
+Make sure to specify the correct path to your Android SDK:
 
 ```bash
 export ANDROID_HOME=/path/to/android/sdk
 ```
 
-Make sure your SDK has the necessary build tools and Android NDK:
+Make sure your SDK has the necessary build tools and Android NDK:    
 
 ```bash
 $ANDROID_HOME/tools/bin/sdkmanager --update
@@ -221,13 +210,13 @@ $ANDROID_HOME/tools/bin/sdkmanager 'build-tools;27.0.3' \
 ```
 
 Since BoringSSL is included as a submodule,
-make sure all the Git submodules are initialised in your working copy:
+make sure all the Git submodules are initialised in your working copy:     
 
 ```bash
 git submodule update --init
 ```
 
-Build Themis for Android:
+Build Themis for Android:      
 
 ```bash
 ./gradlew --info assembleRelease
@@ -235,47 +224,41 @@ Build Themis for Android:
 
 It will create AAR (Android library project) in the `build/outputs/aar/` folder. Link this `aar` file manually into your application.
 
-To run Android tests,
-make sure ADB is enabled in settings,
-connect your device(s) and run:
+To run Android tests, make sure ADB is enabled in settings, connect your device(s) and run:
 
 ```bash
 ./gradlew --info connectedAndroidTest
 ```
 
-### C++
+### C++     
 
 After building and installing the core library,
-use the following line to install ThemisPP:
+use the following line to install ThemisPP:    
 
 ```bash
 make themispp_install
 ```
 
-You can then run ThemisPP test suite to verify the installation:
+You can then run ThemisPP test suite to verify the installation:    
 
 ```bash
 make themispp_test test_cpp
 ```
 
-### Java
+### Java    
 
-#### Build jni library
+#### Build jni library    
 
-Please make sure you have correctly installed JDK and configured `JAVA_HOME`
-before building Themis for Java.
-You can learn more about how to get and install JDK
-in [Oracle documentation](https://docs.oracle.com/cd/E19182-01/820-7851/inst_cli_jdk_javahome_t/).
+Please make sure you have correctly installed JDK and configured `JAVA_HOME` before building Themis for Java.
+You can learn more about how to get and install JDK in [Oracle documentation](https://docs.oracle.com/cd/E19182-01/820-7851/inst_cli_jdk_javahome_t/).
 
-After building and installing the core library,
-use the following line to build the JNI wrapper:
+After building and installing the core library, use the following line to build the JNI wrapper:    
 
 ```bash
 make themis_jni
 ```
 
-This will produce the `libthemis_jni.so` shared library
-in the build directory (`build` by default).
+This will produce the `libthemis_jni.so` shared library in the build directory (`build` by default).
 
 To build JNI code for Java, the build system needs to know the location of the `jni.h` header.
 By default, it will be looking for the file in `${JAVA_HOME}/include` directory.
@@ -291,33 +274,31 @@ export CFLAGS="-I$JAVA_HOME/include -I$JAVA_HOME/include/darwin"
 make themis_jni
 ```
 
-#### Link Themis to your project
+#### Link Themis to your project     
 
-Copy Themis Java files from [`themis/src/wrappers/themis/java`](https://github.com/cossacklabs/themis/tree/master/src/wrappers/themis/java/com/cossacklabs/themis). Paste them into your project `src` folder.
+Copy Themis Java files from [`themis/src/wrappers/themis/java`](https://github.com/cossacklabs/themis/tree/master/src/wrappers/themis/java/com/cossacklabs/themis). Paste them into your project `src` folder.    
 
-Copy `libthemis_jni` library to your project `lib` folder, link it as `lib` to your project.
+Copy `libthemis_jni` library to your project `lib` folder, link it as `lib` to your project.    
 
-See [Themis Java examples](https://github.com/cossacklabs/themis-java-examples) for illustration.
+See [Themis Java examples](https://github.com/cossacklabs/themis-java-examples) for illustration.    
 
 ### JavaScript
 
-After building and installing the core library,
-use the following line to install JsThemis:
+After building and installing the core library, use the following line to install JsThemis:    
 
 ```bash
 make jsthemis_install
 ```
 
-You can then run JsThemis test suite to verify the installation:
+You can then run JsThemis test suite to verify the installation:      
 
 ```bash
 make prepare_tests_all test_js
 ```
 
-### PHP
+### PHP    
 
-After building and installing the core library,
-use the following line to install PHPThemis:
+After building and installing the core library, use the following line to install PHPThemis:     
 
 ```bash
 make phpthemis_install
@@ -325,51 +306,47 @@ make phpthemis_install
 
 This will build and install `phpthemis.so` to the standard Zend extension directory.
 
-You will need to add the following line to your `php.ini` file
-in order to enable Themis extension:
+You will need to add the following line to your `php.ini` file in order to enable Themis extension:
 
 ```
 extension=phpthemis.so
 ```
 
-You can then verify if PHPThemis is correctly installed using
+You can then verify if PHPThemis is correctly installed using     
 
 ```bash
 php --ri phpthemis
 ```
 
-PHPThemis test suite can be run like this:
+PHPThemis test suite can be run in the following manner:     
 
 ```bash
 make prepare_tests_all test_php
 ```
 
-### Python
+### Python     
 
-After building and installing the core library,
-use the following line to install PyThemis:
+After building and installing the core library, use the following line to install PyThemis:    
 
 ```bash
 make pythemis_install
 ```
 
-You can then run PyThemis test suite to verify the installation:
+You can then run PyThemis test suite to verify the installation:   
 
 ```bash
 make prepare_tests_all test_python
 ```
 
-### Ruby
+### Ruby    
 
-After building and installing the core library,
-use the following line to install RubyThemis:
+After building and installing the core library, use the following line to install RubyThemis:    
 
 ```bash
 make rbthemis_install
 ```
 
-If you want to install RubyThemis into the user folder,
-use GEM_INSTALL_OPTIONS:
+If you want to install RubyThemis into the user folder, use GEM_INSTALL_OPTIONS:    
 
 ```bash
 GEM_INSTALL_OPTIONS=--user-install make rbthemis_install

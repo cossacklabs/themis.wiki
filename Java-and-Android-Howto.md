@@ -56,7 +56,7 @@ import com.cossacklabs.themis.*;
 
 * Android test cases (in the [tests directory](https://github.com/cossacklabs/themis/tree/master/tests/themis/wrappers/android/com/cossacklabs/themis/test)) are simple self-describing easy-to-understand examples of our APIs usage scenarios. Feel free to explore them.
 
-* [Themis Java examples](https://github.com/cossacklabs/themis-java-examples) for Android and Desktop Java illustrate how to link library to the project and how to use it. It covers Secure Cell, Secure Message and Secure Session, and works with Themis Interactive Simulator web site.
+* [Themis Java examples](https://github.com/cossacklabs/themis-java-examples) for Android and Desktop Java illustrate how to link library to the project and how to use it. It covers Secure Cell, Secure Message and Secure Session, and works with [Themis Interactive Simulator](https://docs.cossacklabs.com/simulator/interactive/).
 
 * You can also read our blog post [Building Secure Chat server](https://www.cossacklabs.com/building-secure-chat), which includes Android client, implementation of Secure Session, and Secure Cell.
 

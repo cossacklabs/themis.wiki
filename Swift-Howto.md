@@ -4,19 +4,19 @@
 
 The **Swift** wrapper provides access to the features and functions of the Themis cryptographic library:
 
-- **[Key generation](#keypair-generation)**: the creation of public/private key pairs, used in Secure Message and Secure Session.
-- **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
-- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record based data through symmetric encryption and data authentication. AES GCM / AES CTR containers.
-- **[Secure Session](#secure-session)**: the establishment of a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
-- **[Secure Comparator](#secure-comparator)**: compare the secret between two parties without leaking anything related to the secret: Zero-Knowledge Proof-based authentication system. Hardened Socialist Millionaire Protocol + ed25519.
+- **[Key generation](#keypair-generation)**: creation of public/private key pairs, used in Secure Message and Secure Session.
+- **[Secure Message](#secure-message)**: secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
+- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record-based data through symmetric encryption and data authentication. AES GCM / AES CTR containers.
+- **[Secure Session](#secure-session)**: a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
+- **[Secure Comparator](#secure-comparator)**: comparison of a secret between two parties without leaking anything related to the secret: Zero-Knowledge Proof-based authentication system. Hardened Socialist Millionaire Protocol + ed25519.
 
-You can learn more about the Themis library in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
+You can learn more about the Themis library in the [general documentation](https://www.github.com/cossacklabs/themis/wiki).
 
 Now using Themis in Swift is easy!
 
 ## Supported versions
 
-objcthemis has Objective-C code and Swift port, so it works in ObjC and Swift projects. We tested it on Swift versions 4.0 - 5.0.
+objcthemis has Objective-C code and Swift port so it works in ObjC and Swift projects. We tested it on Swift versions 4.0 - 5.0.
 
 ## Quickstart
 
@@ -51,8 +51,7 @@ Currently, BoringSSL is only available via CocoaPods:
 pod 'themis/themis-boringssl'
 ```
 
-Currently BoringSSL for iOS doesn't support _bitcode_,
-so Themis that uses BoringSSL also doesn't support bitcode :(
+BoringSSL for iOS currently doesn't support _bitcode_, which means that Themis that uses BoringSSL also doesn't support bitcode :(
 
 ### Installing stable version from Carthage
 
@@ -95,7 +94,7 @@ Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptograp
 > You can find the guidelines
 > [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
-> 🧩 **NOTE:**
+> **NOTE:**
 > When using public keys of other peers,
 > make sure they come from trusted sources.
 
@@ -123,7 +122,9 @@ In **Sign/Verify** mode, the message is signed using the sender's private key an
 
 In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly generated key (in RSA) or a key derived by ECDH (in ECDSA), via symmetric algorithm with Secure Cell in seal mode (keys are 256 bits long).
 
-Read more about Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem). 
+The mode is selected by using appropriate methods. The sender uses `wrap` and `unwrap` methods for encrypt/decrypt mode. A valid public key of the receiver and a private key of the sender are required in this mode. For sign/verify mode `sign` and `verify` methods should be used. They only require a private key for signing and a public key for verification respectively.
+
+Read more about the Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).     
 
 #### Encryption
 
@@ -173,7 +174,7 @@ encrypted message: <20270426 53000000 00010140 0c000000 10000000 1f000000 ad443c
 
 #### Decryption
 
-Use server private key and client public key for decryption:
+Use the server private key and the client public key for decryption:
 
 ```swift
 // base64 encoded keys
@@ -218,7 +219,7 @@ decrypted message: - Knock, knock.\n- Who’s there?\n*very long pause...*\n- Ja
 
 #### Sign / Verify 
 
-The only code difference from encrypt/decrypt mode is the initialiser:
+The only code difference between sign / verify and encrypt/decrypt mode is in the initialiser:
 
 ```swift
 let signer = TSMessage(inSignVerifyModeWithPrivateKey: clientPrivateKey,
@@ -230,32 +231,32 @@ let verifier = TSMessage(inSignVerifyModeWithPrivateKey: serverPrivateKey,
 
 ### Secure Cell 
 
-The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, such as database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
+The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, i.e. database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
 
 The general approach is that given:
-- _input_: some source data to protect
-- _key_: a password
-- _context_: plus an optional "context information"
+- _input_: some source data to protect,
+- _key_: a password,
+- _context_: plus an optional "context information",
 
 Secure Cell functions will produce:
-- _cell_: the encrypted data
-- _authentication tag_: some authentication data
+- _cell_: the encrypted data,
+- _authentication tag_: some authentication data.
 
-The purpose of the optional "context information" (i.e. a database row number or filename) is to establish a secure association between this context and the protected data. In short, even when the password is known, if the context is incorrect, the decryption will fail.
+The purpose of the optional "context information" (i.e. a database row number or file name) is to establish a secure association between this context and the protected data. In short, even when the password is known, if the context is incorrect, the decryption will fail.
 
-The purpose of using the authentication data is to validate that given a correct password (and context), the decrypted data is indeed the same as the original source data.
+The purpose of the authentication data is to verify that given a correct password (and context), the decrypted data is indeed the same as the original source data.
 
-The authentication data must be stored somewhere. The most convenient way is to simply append it to the encrypted data, but this is not always possible due to the storage architecture of your application. The Secure Cell functions offer variants that address this issue in different ways.
+The authentication data must be stored somewhere. The most convenient way is to simply append it to the encrypted data, but this is not always possible due to the storage architecture of an application. The Secure Cell functions offer different variants that address this issue.
 
-The encryption algorithm used by Secure Cell (by default) is AES-256. The length of the generated authentication data is 16 bytes.
+By default, the Secure Cell uses the AES-256 encryption algorithm. The generated authentication data is 16 bytes long.
 
 Secure Cell is available in 3 modes: 
 
-- **[Seal mode](#secure-cell-seal-mode)**: the mode that is the most secure and easy to use. This is your best choice most of the time.
-- **[Token protect mode](#secure-cell-token-protect-mode)**: the mode that is the most secure and easy to use. Another perfect choice most of the time.
-- **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used carefully.
+- **[Seal mode](#secure-cell-seal-mode)**: the most secure and user-friendly mode. Your best choice most of the time.
+- **[Token protect mode](#secure-cell-token-protect-mode)**: the most secure and user-friendly mode. Your best choice most of the time.
+- **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used with care and caution.
 
-You can [learn more](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) about the underlying considerations, limitations, and features.
+You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
 #### Initialising Secure Cell
 
@@ -399,32 +400,34 @@ catch let error as NSError {
 
 ### Secure Session
 
-Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is bound to a specific session context.
+Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is tied to a specific session context.
 
-Secure Session operates in two stages: **session negotiation** where the keys are established and cryptographic material is exchanged to generate ephemeral keys and **data exchange** the where exchanging of messages can be carried out between peers.
+Secure Session operates in two stages: 
+* **session negotiation** where the keys are established and cryptographic material is exchanged to generate ephemeral keys and
+* **data exchange** where exchanging of messages can be carried out between peers.
 
-You can [read a more detailed description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) of the process.
+You can read a more detailed description of the process [here](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem).
 
-Put simply, Secure Session takes place as follows:
+Put simply, Secure Session takes the following form:
 
-- Both clients and server construct a Secure Session object, providing 
+- Both clients and server construct a Secure Session object, providing: 
     - an arbitrary identifier, 
     - a private key, and 
     - a callback function that enables it to acquire the public key of the peers with which they may establish communication.
-- The client will generate a "connection request" and will dispatch that to the server by whatever means available.
-- The server will enter a negotiation phase in response to the client's "connection request".
+- A client will generate a "connect request" and by whatever means it will dispatch that to the server.
+- A server will enter a negotiation phase in response to a client's "connect request". 
 - Clients and servers will exchange messages until a "connection" is established.
 - Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
 #### Secure Session workflow
 
-Secure Session has two parts that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor - the only difference between them is in who starts the communication. 
+Secure Session has two parties called "client" and "server" for the sake of simplicity, but they could be more precisely called "initiator" and "acceptor" — the only difference between them is in who starts the communication. 
 
-Secure Session relies on the user's passing a number of callback functions to send/receive messages - and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
+Secure Session relies on the user's passing a number of callback functions to send/receive messages — and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
 
 #### Initialise Secure Session
 
-Client ID can be obtained from the server or is generated by the client. You can play with [Themis Interactive Simulator](https://themis.cossacklabs.com/interactive-simulator/setup/) to get the keys and simulate whole client-server communication.  
+Client ID can be obtained from the server or is generated by the client. You can play with [Themis Interactive Simulator](https://docs.cossacklabs.com/simulator/interactive/) to get the keys and simulate whole client-server communication.  
 
 ```swift
 guard
@@ -542,7 +545,7 @@ catch let error {
 }
 ```
 
-This is it. See the full example available in [docs/examples/Themis-server/swift](https://github.com/cossacklabs/themis/tree/master/docs/examples/Themis-server/swift)
+This is it. See the full example in [docs/examples/Themis-server/swift](https://github.com/cossacklabs/themis/tree/master/docs/examples/Themis-server/swift).
 
 ### Secure Comparator
 

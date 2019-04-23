@@ -4,13 +4,13 @@
 
 The **Java / Android Themis** library provides access to the features and functions of the Themis cryptographic library:
 
-- **[Key generation](#keypair-generation)**: the creation of public/private key pairs, used in Secure Message and Secure Session.
-- **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
-- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record based data through symmetric encryption and data authentication. AES GCM / AES CTR containers.
-- **[Secure Session](#secure-session)**: the establishment of a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
-- **[Secure Comparator](#secure-comparator)**: compare the secret between two parties without leaking anything related to the secret: Zero-Knowledge Proof-based authentication system. Hardened Socialist Millionaire Protocol + ed25519.
+- **[Key generation](#keypair-generation)**: creation of public/private key pairs, used in Secure Message and Secure Session.
+- **[Secure Message](#secure-message)**: secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
+- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record-based data through symmetric encryption and data authentication. AES GCM / AES CTR containers.
+- **[Secure Session](#secure-session)**: a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
+- **[Secure Comparator](#secure-comparator)**: comparison of a secret between two parties without leaking anything related to the secret: Zero-Knowledge Proof-based authentication system. Hardened Socialist Millionaire Protocol + ed25519.
 
-You can learn more about the Themis library in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
+You can learn more about the Themis library in the [general documentation](https://www.github.com/cossacklabs/themis/wiki).
 
 ## Quickstart
 
@@ -46,8 +46,7 @@ Installing Themis on desktop Java is a two-step process:
 
 ### Importing Themis
 
-After you have installed Themis wrapper,
-simply import its packages in your Java files:
+After you have installed the Themis wrapper, import its packages in your Java files:
 
 ```java
 import com.cossacklabs.themis.*;
@@ -57,7 +56,7 @@ import com.cossacklabs.themis.*;
 
 * Android test cases (in the [tests directory](https://github.com/cossacklabs/themis/tree/master/tests/themis/wrappers/android/com/cossacklabs/themis/test)) are simple self-describing easy-to-understand examples of our APIs usage scenarios. Feel free to explore them.
 
-* [Themis Java examples](https://github.com/cossacklabs/themis-java-examples) for Android and Desktop Java illustrate how to link library to the project and how to use it. It covers SecureCell, SecureMessage and SecureSession, and works with Themis Interactive Simulator web site.
+* [Themis Java examples](https://github.com/cossacklabs/themis-java-examples) for Android and Desktop Java illustrate how to link library to the project and how to use it. It covers Secure Cell, Secure Message and Secure Session, and works with Themis Interactive Simulator web site.
 
 * You can also read our blog post [Building Secure Chat server](https://www.cossacklabs.com/building-secure-chat), which includes Android client, implementation of Secure Session, and Secure Cell.
 
@@ -73,11 +72,11 @@ Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptograp
 > You can find the guidelines
 > [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
-> 🧩 **NOTE:**
+> **NOTE:**    
 > When using public keys of other peers,
 > make sure they come from trusted sources.
 
-#### Keypair generation interface 
+#### Keypair generation interface     
 
 You can easily generate keypairs for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) this way:
 
@@ -103,27 +102,27 @@ Read more about the Secure Message's cryptographic internals [here](https://gith
 
 #### Sending many messages to the same recipient
 
-1. Create a Secure Message object with your PrivateKey and recipient's PublicKey:
+1. Create a Secure Message object with your PrivateKey and recipient's PublicKey:     
 
 ```java
 SecureMessage encryptor = new SecureMessage(yourPrivateKey, peerPublicKey);
 ```
 
-2. Encrypt each outgoing message:
+2. Encrypt each outgoing message:     
 
 ```java
 byte[] encryptedMessage = encryptor.wrap(messageToSend);
 ```
 
-3. Decrypt each incoming message:
+3. Decrypt each incoming message:    
 
 ```java
 byte[] receivedMessage = encryptor.unwrap(wrappedMessage);
 ```
 
-#### Sending messages to many recipients
+#### Sending messages to many recipients   
 
-1. Create Secure Message object with your PrivateKey:
+1. Create Secure Message object with your PrivateKey:    
 
 ```java
 SecureMessage encryptor = new SecureMessage(yourPrivateKey);
@@ -141,15 +140,15 @@ byte[] encryptedMessage = encryptor.wrap(messageToSend, peerPublicKey);
 byte[] receivedMessage = encryptor.unwrap(wrappedMessage, peerPublicKey);
 ```
 
-#### Signing messages
+#### Signing messages      
 
-1. Create Secure Message object with your PrivateKey:
+1. Create Secure Message object with your PrivateKey:    
 
 ```java
 SecureMessage signer = new SecureMessage(yourPrivateKey);
 ```
 
-2. Sign one or more messages:
+2. Sign one or more messages:     
 
 ```java
 byte[] signedMessage = signer.sign(message);
@@ -163,7 +162,7 @@ byte[] signedMessage = signer.sign(message);
 SecureMessage verifier = new SecureMessage(peerPublicKey);
 ```
 
-2. Verify the received messages from your peer:
+2. Verify the messages received from your peer:
 
 ```java
 try {
@@ -213,8 +212,8 @@ SecureCell cell = new SecureCell(yourSecretByteArrayKey);
 SecureCell cell = new SecureCell("your secret password string");
 ```
 
-> 🧩 **NOTE:**
-> When its unspecified, Secure Cell will use `SecureCell.MODE_SEAL` by default.
+> **NOTE:**
+> When unspecified, Secure Cell will use `SecureCell.MODE_SEAL` by default.
 > Read more about the Secure Cell modes and which mode to choose
 > [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
 
@@ -299,8 +298,8 @@ byte[] protectedData = cellData.getProtectedData();
 
 Decrypt:
 
-> 🧩 **NOTE:**
-> For successful decryption, the context should be same as in the protect function call.
+> **NOTE:**
+> For successful decryption, the context should be the same as in the protect function call.
 
 ```java
 // context is required
@@ -348,7 +347,7 @@ Secure Session relies on the user's passing a number of callback functions to se
 If your application already uses Java sockets for communication, you can easily add/increase security by replacing them with our `SecureSocket` and `SecureServerSocket`.
 
 1. Implement `ISessionCallbacks` interface:
-  * `getPublicKeyForId` will return peer's trusted public key when it is needed by the system.
+  * `getPublicKeyForId` will return the peer's trusted public key when it is needed by the system.
   * `stateChanged` is just a notification callback. You may use it for informational purpose, to update your UI, or just to create a dummy (do-nothing) implementation.
 
 Example using anonymous class:
@@ -455,7 +454,7 @@ byte[] wrappedData = session.wrap(yourData);
 
 #### Secure Session with transport callbacks
 
-This API is useful when you want to clearly decouple security from the network communication in your application:
+This API is useful when you want to clearly decouple the security from the network communication in your application:
 
 1. Implement `ITransportSessionCallbacks` interface. This interface extends `ISessionCallbacks` interface, which means you have to implement two additional functions:
 
@@ -508,7 +507,7 @@ Please see the [tests](tests/themis/wrappers/android/com/cossacklabs/themis/test
 
 ### Secure Comparator
 
-Secure Comparator is an interactive protocol for two parties, which compares and defines if they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
+Secure Comparator is an interactive protocol for two parties, which compares and defines whether they share the same secret. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
 
 Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is already integrated into the functions and requires minimal integration efforts from the developer. 
 

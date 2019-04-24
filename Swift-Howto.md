@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The **Swift** library provides access to the features and functions of the Themis cryptographic library:
+The **Swift Themis** library provides access to the features and functions of the Themis cryptographic library:
 
 - **[Key generation](#keypair-generation)**: creation of public/private key pairs, used in Secure Message and Secure Session.
 - **[Secure Message](#secure-message)**: secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.

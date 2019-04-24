@@ -32,7 +32,7 @@ In order to use the wrapper, you still need to have the core library installed.
    pip install pythemis
    ```
 
-> 🧩 **NOTE:**
+> **NOTE:**
 > You'll need to use `sudo` if you're installing it system-wide,
 > not just in a dedicated or virtual user environment.
 

@@ -2,15 +2,16 @@
 
 ## Introduction
 
-The **Themispp** extension provides access to the features and functions of the Themis cryptographic library in C++:
+The **Themispp** extension (wrapper) provides access to the features and functions of the Themis cryptographic library in C++:
 
-- **[Key generation](#keypair-generation)**: the creation of public/private key pairs, used in Secure Message and Secure Session.
-- **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
-- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record based data through symmetric encryption and data authentication. AES GCM / AES CTR containers.
-- **[Secure Session](#secure-session)**: the establishment of a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
-- **[Secure Comparator](#secure-comparator)**: compare the secret between two parties without leaking anything related to the secret: Zero-Knowledge Proof-based authentication system. Hardened Socialist Millionaire Protocol + ed25519.
+- **[Key generation](#keypair-generation)**: creation of public/private key pairs, used in Secure Message and Secure Session.
+- **[Secure Message](#secure-message)**: secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
+- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record-based data through symmetric encryption and data authentication. AES GCM / AES CTR containers.
+- **[Secure Session](#secure-session)**: a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
+- **[Secure Comparator](#secure-comparator)**: comparison of a secret between two parties without leaking anything related to the secret: Zero-Knowledge Proof-based authentication system. Hardened Socialist Millionaire Protocol + ed25519.
 
-You can learn more about the Themis library in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
+You can learn more about the Themis library in the [general documentation](https://www.github.com/cossacklabs/themis/wiki).
+
 
 ## Supported versions
 
@@ -47,7 +48,7 @@ you can manually build and install the latest version of Themis from source code
 
 1. [Build and install Themis Core library](Building-and-Installing)
    into your system.
-2. [Build and install ThemisPP wrapper](Building-and-Installing#c)
+2. [Build and install ThemisPP wrapper](https://github.com/cossacklabs/themis/wiki/Building-and-Installing#c)
    from source code.
 
 ### Importing Themis
@@ -80,7 +81,7 @@ Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptograp
 > You can find the guidelines
 > [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
-> 🧩 **NOTE:**
+> **NOTE:**
 > When using public keys of other peers,
 > make sure they come from trusted sources.
 
@@ -131,15 +132,17 @@ std::vector<uint8_t> pub_key = g.get_pub();
 
 ### Secure Message
 
-The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases that don't require frequent sequential message exchange and/or in low-bandwidth contexts. It is secure enough for exchanging messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
+The Secure Message functions provide a sequence-independent, stateless, contextless messaging system. This may be preferred in cases that don't require frequent sequential message exchange and/or in low-bandwidth contexts. This is secure enough to exchange messages from time to time, but if you'd like to have Perfect Forward Secrecy and higher security guarantees, please consider using [Secure Session](#secure-session) instead.
 
 The Secure Message functions offer two modes of operation:
 
-In **Sign/Verify** mode, the message is signed using the sender's private key and is verified by the receiver using the sender's public key. The message is packed into a suitable container and ECDSA is used by default to sign the message (when RSA key is used, RSA+PSS+PKCS#7 digital signature is used).
+In **Sign/Verify** mode, the message is signed using the sender's private key and is verified by the receiver using the sender's public key. The message is packed in a suitable container and ECDSA is used by default to sign the message (when RSA key is used, RSA+PSS+PKCS#7 digital signature is used).
 
 In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly generated key (in RSA) or a key derived by ECDH (in ECDSA), via symmetric algorithm with Secure Cell in seal mode (keys are 256 bits long).
 
-You can [read more](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) about Secure Message's cryptographic internals.
+The mode is selected by using appropriate methods. The sender uses `wrap` and `unwrap` methods for encrypt/decrypt mode. A valid public key of the receiver and a private key of the sender are required in this mode. For sign/verify mode `sign` and `verify` methods should be used. They only require a private key for signing and a public key for verification respectively.
+
+Read more about the Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).     
 
 #### Secure Message interface
 
@@ -238,32 +241,32 @@ catch (const themispp::exception_t& e) {
 
 ### Secure Cell
 
-The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, such as database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
+The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, i.e. database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
 
 The general approach is that given:
-- _input_: some source data to protect
-- _key_: a password
-- _context_: plus an optional "context information"
+- _input_: some source data to protect,
+- _key_: a password,
+- _context_: plus an optional "context information",
 
 Secure Cell functions will produce:
-- _cell_: the encrypted data
-- _authentication tag_: some authentication data
+- _cell_: the encrypted data,
+- _authentication tag_: some authentication data.
 
-The purpose of the optional "context information" (i.e. a database row number or filename) is to establish a secure association between this context and the protected data. In short, even when the password is known, if the context is incorrect, the decryption will fail.
+The purpose of the optional "context information" (i.e. a database row number or file name) is to establish a secure association between this context and the protected data. In short, even when the password is known, if the context is incorrect, the decryption will fail.
 
-The purpose of using the authentication data is to validate that given a correct password (and context), the decrypted data is indeed the same as the original source data.
+The purpose of the authentication data is to verify that given a correct password (and context), the decrypted data is indeed the same as the original source data.
 
-The authentication data must be stored somewhere. The most convenient way is to simply append it to the encrypted data, but this is not always possible due to the storage architecture of your application. The Secure Cell functions offer variants that address this issue in different ways.
+The authentication data must be stored somewhere. The most convenient way is to simply append it to the encrypted data, but this is not always possible due to the storage architecture of an application. The Secure Cell functions offer different variants that address this issue.
 
-The encryption algorithm used by Secure Cell (by default) is AES-256. The length of the generated authentication data is 16 bytes.
+By default, the Secure Cell uses the AES-256 encryption algorithm. The generated authentication data is 16 bytes long.
 
-Secure Cell is available in 3 modes:
+Secure Cell is available in 3 modes: 
 
-- **[Seal mode](#secure-cell-seal-mode)**: the mode that is the most secure and easy to use. This is your best choice most of the time.
-- **[Token protect mode](#secure-cell-token-protect-mode)**: the mode that is the most secure and easy to use. Also your best choice most of the time.
-- **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used carefully.
+- **[Seal mode](#secure-cell-seal-mode)**: the most secure and user-friendly mode. Your best choice most of the time.
+- **[Token protect mode](#secure-cell-token-protect-mode)**: the most secure and user-friendly mode. Your best choice most of the time.
+- **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used with care and caution.
 
-You can [learn more](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) about the underlying considerations, limitations, and features.
+You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
  
 #### Secure Cell Seal Mode
 
@@ -485,20 +488,22 @@ catch (const themispp::exception& e) {
 
 ### Secure Session
 
-Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is bound to a specific session context.
+Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is tied to a specific session context.
 
-Secure Session operates in two stages: **session negotiation** where the keys are established and cryptographic material is exchanged to generate ephemeral keys and **data exchange** the where exchanging of messages can be carried out between peers.
+Secure Session operates in two stages: 
+* **session negotiation** where the keys are established and cryptographic material is exchanged to generate ephemeral keys and
+* **data exchange** where exchanging of messages can be carried out between peers.
 
 You can read a more detailed description of the process [here](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem).
 
 Put simply, Secure Session takes the following form:
 
-- Both clients and server construct a Secure Session object, providing 
+- Both clients and server construct a Secure Session object, providing: 
     - an arbitrary identifier, 
     - a private key, and 
     - a callback function that enables it to acquire the public key of the peers with which they may establish communication.
 - A client will generate a "connect request" and by whatever means it will dispatch that to the server.
-- A server will enter a negotiation phase in response to a client's "connect request" 
+- A server will enter a negotiation phase in response to a client's "connect request". 
 - Clients and servers will exchange messages until a "connection" is established.
 - Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
 
@@ -539,7 +544,7 @@ class themispp::secure_session_t {
 
 - `const std::vector<uint8_t>& unwrap(const std::vector<uint8_t>& data)`<br/>
   Decrypt **data**, return unwrapped message.<br/>
-  If `is_established()` returns `false` then send result to peer without modifications. Otherwise the decrypted message is returned.<br/>
+  If `is_established()` returns `false` then send result to peer without modifications. Otherwise, the decrypted message is returned.<br/>
   Throws `themispp::exception_t` on failure.
 
 - `void connect()`<br/>

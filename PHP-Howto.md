@@ -2,12 +2,13 @@
 
 ## Introduction
 
-The **phpthemis** extension provides PHP access to the features and functions of the Themis cryptographic library:
+The **phpthemis** extension (wrapper) provides PHP access to the features and functions of the Themis cryptographic library:
 
-- **[Key generation](#keypair-generation)**: the creation of public/private key pairs, used in Secure Message and Secure Session.
-- **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
-- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record based data through symmetric encryption and data authentication. AES GCM / AES CTR containers.
-- **[Secure Session](#secure-session)**: the establishment of a session between two peers, thereby data can be more securely exchanged. EC + ECDH, AES container.
+- **[Key generation](#keypair-generation)**: creation of public/private key pairs, used in Secure Message and Secure Session.
+- **[Secure Message](#secure-message)**: secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
+- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record-based data through symmetric encryption and data authentication. AES GCM / AES CTR containers.
+- **[Secure Session](#secure-session)**: a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
+- **[Secure Comparator](#secure-comparator)**: comparison of a secret between two parties without leaking anything related to the secret: Zero-Knowledge Proof-based authentication system. Hardened Socialist Millionaire Protocol + ed25519.     
 
 You can learn more about the Themis library in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
 
@@ -21,13 +22,12 @@ PHP versions 5.6, 7.0, 7.1 and 7.2 are supported.
 
 ### Installing stable version from packages
 
-Themis extension for PHP is available via CossackLabs package repository,
-just as the core library.
+Themis extension for PHP is available via Cossack Labs package repository, just as the core library.
 You can install it using your system package manager.
 
 1. [Install Themis Core as a system library](Installing-Themis#installing-themis-core)
    using your system's package manager.
-2. Install PHP extension package next.
+2. Install PHP extension package.
 
    Debian, Ubuntu:
    ```
@@ -39,26 +39,26 @@ You can install it using your system package manager.
    ```
 
 PHP extension is not available on _macOS_ yet,
-you will have to [build it from source code](Building-and-Installing#php).
+you will have to [build it from source code](https://github.com/cossacklabs/themis/wiki/Building-and-Installing#php).
 
-You can verify if PHPThemis is correctly installed by running
+You can verify if PHPThemis is correctly installed by running:
 
 ```
 php --ri phpthemis
 ```
 
-### Building latest version from source
+### Building the latest version from source
 
 If the stable package version does not suit your needs,
 you can manually build and install the latest version of Themis from source code.
 
-1. [Build and install Themis Core library](Building-and-Installing)
+1. [Build and install Themis Core library](https://github.com/cossacklabs/themis/wiki/Building-and-Installing)
    into your system.
-2. [Build and install PHPThemis wrapper](Building-and-Installing#php)
+2. [Build and install PHPThemis wrapper](https://github.com/cossacklabs/themis/wiki/Building-and-Installing#php)
    from source code.
 
 <a id='samples'></a>
-## Examples and Tests
+## Examples and Tests     
 
 Some code samples for Themis objects are available in [docs/examples/php](https://github.com/cossacklabs/themis/tree/master/docs/examples/php) folder.
 
@@ -79,7 +79,7 @@ Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptograp
 > You can find the guidelines
 > [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
-> 🧩 **NOTE:**
+> **NOTE:**
 > When using public keys of other peers,
 > make sure they come from trusted sources.
 
@@ -117,7 +117,7 @@ mixed phpthemis_gen_rsa_key_pair( void )
 
 _Return Values_
 
-Returns an associative array containing a public and private key on success. NULL is returned on error. The keys contained in the array values are strings containing binary data.
+Returns an associative array containing public and private keys on success. NULL is returned on error. The keys contained in the array values are strings containing binary data.
 
 ###### Examples
 
@@ -139,9 +139,9 @@ In **Sign/Verify** mode, the message is signed using the sender's private key an
 
 In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly generated key (in RSA) or a key derived by ECDH (in ECDSA), via symmetric algorithm with Secure Cell in seal mode (keys are 256 bits long).
 
-The mode is selected by the sender supplying a valid public key of the receiver (encrypt/decrypt) or setting this parameter to NULL, or an empty string to use sign/verify. 
+The mode is selected by using appropriate methods. The sender uses `wrap` and `unwrap` methods for encrypt/decrypt mode. A valid public key of the receiver and a private key of the sender are required in this mode. For sign/verify mode `sign` and `verify` methods should be used. They only require a private key for signing and a public key for verification respectively.
 
-Read more about Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
+Read more about the Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem). 
 
 #### Secure Message interface
 
@@ -159,8 +159,8 @@ _Parameters:_
 
 `phpthemis_secure_message_wrap` is used for encryption/signing; returns encrypted or signed message, returns a string of binary data containing the encrypted or signed message on success. NULL is returned on error.
 
-- `senders_private_key` is the private (EC or RSA) key of the entity sending the message — it is assumed that the receiver has safely acquired the associated public key through other channels.
-- `receivers_public_key` is the public (EC or RSA) key of the entity receiving the message — it is assumed that the sender has safely acquired this key through other channels. 
+- `senders_private_key` is the private (EC or RSA) key of the entity sending the message — we assume that the receiver has safely acquired the associated public key through other channels.
+- `receivers_public_key` is the public (EC or RSA) key of the entity receiving the message — we assume that the sender has safely acquired this key through other channels. 
 - `message` is plaintext message. 
 
 `phpthemis_secure_message_unwrap` is used for decryption/verifying; returns a string containing the original message on success. NULL is returned on error.
@@ -201,32 +201,32 @@ echo "Received : $rmessage\n";
 
 ### Secure Cell
 
-The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, such as database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
+The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, i.e. database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
 
 The general approach is that given:
-- _input_: some source data to protect
-- _key_: a password
-- _context_: plus an optional "context information"
+- _input_: some source data to protect,
+- _key_: a password,
+- _context_: plus an optional "context information",
 
 Secure Cell functions will produce:
-- _cell_: the encrypted data
-- _authentication tag_: some authentication data
+- _cell_: the encrypted data,
+- _authentication tag_: some authentication data.
 
-The purpose of the optional "context information" (i.e. a database row number or file name) is to establish a secure association between this context and the protected data. In short, even when the password is known, if the context is incorrect, then decryption will fail.
+The purpose of the optional "context information" (i.e. a database row number or file name) is to establish a secure association between this context and the protected data. In short, even when the password is known, if the context is incorrect, the decryption will fail.
 
-The purpose of the authentication data is to validate that given a correct password (and context), the decrypted data is indeed the same as the original source data.
+The purpose of the authentication data is to verify that given a correct password (and context), the decrypted data is indeed the same as the original source data.
 
-The authentication data must be stored somewhere. The most convenient way is to simply be appended it to the encrypted data, but this is not always possible due to the storage architecture of your application. The Secure Cell functions offer variants that address this issue in different ways.
+The authentication data must be stored somewhere. The most convenient way is to simply append it to the encrypted data, but this is not always possible due to the storage architecture of an application. The Secure Cell functions offer different variants that address this issue.
 
-The encryption algorithm used by Secure Cell (by default) is AES-256. The generated authentication data is 16 bytes long. 
+By default, the Secure Cell uses the AES-256 encryption algorithm. The generated authentication data is 16 bytes long.    
 
 Secure Cell is available in 3 modes: 
 
-- **[Seal mode](#secure-cell-seal-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
-- **[Token protect mode](#secure-cell-token-protect-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
-- **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used carefully.
+- **[Seal mode](#secure-cell-seal-mode)**: the most secure and user-friendly mode. Your best choice most of the time.
+- **[Token protect mode](#secure-cell-token-protect-mode)**: the most secure and user-friendly mode. Your best choice most of the time.
+- **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used with care and caution.
 
-You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
+You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).    
 
 #### Secure Cell Seal mode interface
 
@@ -323,9 +323,9 @@ echo "Decrypted: $decrypted\n";
 
 #### Secure Cell Context Imprint Mode
 
-When it's impossible to simply append authentication data to the encrypted data, and when there are no auxiliary storage media to retain authentication data, the `phpthemis_scell_context_imprint_encrypt` and `phpthemis_scell_context_imprint_decrypt` functions provide encryption with the user supplied context, but without the benefit of authentication. This means that the integrity of the data cannot be enforced and these functions should only be the preferred choice when the alternatives above are not viable.
+When it's impossible to simply append authentication data to the encrypted data and when there are no auxiliary storage media to retain the authentication data, the `phpthemis_scell_context_imprint_encrypt` and `phpthemis_scell_context_imprint_decrypt` functions provide encryption with the user supplied context, but without the benefit of authentication. This means that the integrity of the data cannot be enforced and these functions should only be the preferred choice when the alternatives above are not viable.
 
-> 🧩 **NOTE:**
+> **NOTE:**
 > In Context Imprint mode the context is mandatory.
 
 ##### Encryption
@@ -387,7 +387,7 @@ b) is simply not supported.
 
 Thus PHP use of Secure Session should only be considered in the context of daemonised PHP processes and there are definitely alternatives to that you may wish to consider.
 
-> 🧩 **NOTE:**
+> **NOTE:**
 > The phpthemis implementation uses exceptions to handle error states.
 
 Put simply, Secure Session takes the following form:
@@ -422,9 +422,9 @@ The function name `get_pub_key_by_id` is required. The function should return a 
 
 The client and server keys are generated and stored in a global (accessible to the `get_pub_key_by_id`) function above. Both the client and the server session objects are constructed.
 
-A Secure Session is established and messages are exchanged.
+Secure Session is established and messages are exchanged.
 
-> 🧩 **NOTE:**
+> **NOTE:**
 > The second and the third message do not require session negotiation.
 
 ```php

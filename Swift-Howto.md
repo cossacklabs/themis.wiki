@@ -260,7 +260,7 @@ You can learn more about the underlying considerations, limitations, and feature
 
 #### Initialising Secure Cell
 
-In order to initialise Secure Cell object you will need to provide master key as NSData:
+In order to initialise Secure Cell object, you will need to provide master key as NSData:
 
 ```swift
 let masterKeyString = "UkVDMgAAAC13PCVZAKOczZXUpvkhsC+xvwWnv3CLmlG0Wzy8ZBMnT+2yx/dg"

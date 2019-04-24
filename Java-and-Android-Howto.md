@@ -2,7 +2,11 @@
 
 ## Introduction
 
-The **Java / Android Themis** library provides access to the features and functions of the Themis cryptographic library:
+Java Themis is a Java-based wrapper above Themis core that provides access to its features and functions from Java applications.
+
+Android Themis is a Maven-compatible library that provides access to Themis features and functions from Android applications.
+
+The features and functions of the Themis cryptographic library to which **Java / Android Themis** library and wrapper provide access are as follows:
 
 - **[Key generation](#keypair-generation)**: creation of public/private key pairs, used in Secure Message and Secure Session.
 - **[Secure Message](#secure-message)**: secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.

@@ -617,7 +617,7 @@ Description:
 
 #### Secure Comparator workflow
 
-Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
+Secure Comparator has two parties — called "client" and "server" — the only difference between them is in who starts the comparison.
 
 #### Secure Comparator client
 
@@ -636,7 +636,7 @@ while not comparator.is_compared():
     comparison_message = comparator.proceed_compare(response)
 ``` 
 
-The comparison is complete when the loop finishes. You can check the result by calling `comparator.is_equal()`.
+After the loop finishes, the comparison is over and its result can be checked by calling `comparator.is_equal()`.
 
 #### Secure Comparator server 
 
@@ -652,4 +652,4 @@ while not comparator.is_compared():
      user_send_function(comparison_message)
 ``` 
 
-The comparison is complete when the loop finishes. You can check the result by calling `comparator.is_equal()`.
+After the loop finishes, the comparison is over and its result can be checked by calling `comparator.is_equal()`.

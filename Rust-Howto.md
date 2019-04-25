@@ -143,6 +143,12 @@ We use the following Cargo tools to maintain the quality of the code base:
   - [**clippy:**](https://github.com/rust-lang/rust-clippy)
     static code analyzer detects possible issues early on.
 
+### Additional information    
+
+Currently, you can find more information about using Rust-Themis [here](https://docs.rs/themis/0.11.1/themis/index.html).
+Sometime in Q2 2019 all this information will be available in the [official Cossack Labs Documentation Server](https://docs.cossacklabs.com/pages/rust-howto/).
+
+### Contributing to Rust-Themis
 If you wish to help develop and expand Rust-Themis,
 we strongly advise you to install and use these tools.
 

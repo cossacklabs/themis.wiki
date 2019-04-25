@@ -763,7 +763,7 @@ Description:
 
 #### Secure Comparator workflow
 
-Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
+Secure Comparator has two parties — called "client" and "server" — the only difference between them is in who starts the comparison.
 
 #### Example
 

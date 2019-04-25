@@ -547,7 +547,7 @@ Secure Comparator is transport-agnostic and only requires the user(s) to pass me
 
 #### Secure Comparator workflow
 
-Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
+Secure Comparator has two parties — called "client" and "server" — the only difference between them is in who starts the comparison.
 
 #### Secure Comparator client
 
@@ -568,7 +568,7 @@ while ([client status] == TSComparatorNotReady) {
 }
 ```
 
-After the loop finishes, the comparison is over and its result can be checked calling `status`: 
+After the loop finishes, the comparison is over and its result can be checked by calling `status`: 
 
 ```objc
 if ([client status] == TSComparatorMatch) {
@@ -582,7 +582,7 @@ if ([client status] == TSComparatorMatch) {
 
 #### Secure Comparator server 
 
-Server part can be described in any language, let's pretend that both client and server are using Objective-C.
+The server part can be described in any language, but let's pretend here that both client and server are using Objective-C.
 
 ```objc
 NSString *sharedSecret = @"shared secret";
@@ -599,7 +599,7 @@ while ([server status] == TSComparatorNotReady) {
 }
 ```
 
-After the loop finishes, the comparison is over and its result can be checked calling `status`:
+After the loop finishes, the comparison is over and its result can be checked by calling `status`:
 
 ```objc
 if ([server status] == TSComparatorMatch) {

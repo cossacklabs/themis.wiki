@@ -511,13 +511,13 @@ Please see the [tests](tests/themis/wrappers/android/com/cossacklabs/themis/test
 
 ### Secure Comparator
 
-Secure Comparator is an interactive protocol for two parties, which compares and defines whether they share the same secret. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
+Secure Comparator is an interactive protocol for two parties that compares whether they share the same secret or not. It is built around a [Zero Knowledge Proof](https://www.cossacklabs.com/zero-knowledge-protocols-without-magic.html)-based protocol ([Socialist Millionaire's Protocol](https://en.wikipedia.org/wiki/Socialist_millionaires)), with a number of [security enhancements](https://www.cossacklabs.com/files/secure-comparator-paper-rev12.pdf). 
 
-Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is already integrated into the functions and requires minimal integration efforts from the developer. 
+Secure Comparator is transport-agnostic and only requires the user(s) to pass messages in a certain sequence. The protocol itself is ingrained into the functions and requires minimal integration efforts from the developer.     
 
-#### The workflow of Secure Comparator
+#### Secure Comparator workflow
 
-Secure Comparator has two participating sides. They are called client and server. The only difference between them is in the order of actions (who starts the comparison).
+Secure Comparator has two parties — called "client" and "server" — the only difference between them is in who starts the comparison.
 
 #### Secure Comparator client
 
@@ -538,7 +538,7 @@ while (client.getResult() == SecureCompare.CompareResult.NOT_READY) {
 }
 ```
 
-After the loop ends, the comparison is over and its result can be checked through calling `getResult`: 
+After the loop ends, the comparison is over and its result can be checked by calling `getResult`: 
 
 ```java
 if (client.getResult() == SecureCompare.CompareResult.MATCH) {
@@ -550,7 +550,7 @@ if (client.getResult() == SecureCompare.CompareResult.MATCH) {
 
 #### Secure Comparator server 
 
-The server part can be described in any language, but let's pretend that both client and server are using Java:
+The server part can be described in any language, but let's pretend here that both client and server are using Java:
 
 ```java
 byte[] compareData = // shared secret to compare
@@ -569,7 +569,7 @@ while (server.getResult() == SecureCompare.CompareResult.NOT_READY) {
 }
 ```
 
-After the loop finishes, the comparison is over and its result can be checked through calling `getResult`:
+After the loop finishes, the comparison is over and its result can be checked by calling `getResult`:
 
 ```java
 if (server.getResult() == SecureCompare.CompareResult.MATCH) {

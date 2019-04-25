@@ -574,7 +574,7 @@ while (client.status() == TSComparatorStateType.comparatorNotReady) {
 }
 ```
 
-After the loop finishes, the comparison is over and its result can be checked calling `status`: 
+After the loop finishes, the comparison is over and its result can be checked by calling `status`: 
 
 ```swift
 if (client.status() == TSComparatorStateType.comparatorMatch) {

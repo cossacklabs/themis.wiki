@@ -2,32 +2,16 @@
 
 ## Introduction
 
-The **Rust-Themis** extension
-provides access to features and functions of Themis cryptographic library
-for applications written in Rust:
+The **Rust-Themis** extension (wrapper) provides access to features and functions of Themis cryptographic library
+for applications written in Rust:    
 
-  - **[Key generation](https://docs.rs/themis/latest/themis/keygen/index.html):**
-    creation of public/private key pairs,
-    used in Secure Message and Secure Session.
-  - **[Secure Message](https://docs.rs/themis/latest/themis/secure_message/index.html):**
-    secure exchange of messages between two parties.
-    RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice),
-    AES GCM container.
-  - **[Secure Storage (aka Secure Cell)](https://docs.rs/themis/latest/themis/secure_cell/index.html):**
-    provides secure storage of record based data
-    through symmetric encryption and data authentication.
-    AES GCM / AES CTR containers.
-  - **[Secure Session](https://docs.rs/themis/latest/themis/secure_session/index.html):**
-    establishment of a session between two peers
-    within which the data can be securely exchanged
-    with higher security guarantees.
-    EC + ECDH, AES container.
-  - **[Secure Comparator](https://docs.rs/themis/latest/themis/secure_comparator/index.html):**
-    compare the secret between two parties
-    without leaking anything related to the secret:
-    Zero-Knowledge Proof-based authentication system.
-    Hardened Socialist Millionaire Protocol + ed25519.
+- **[Key generation](#keypair-generation)**: creation of public/private key pairs, used in Secure Message and Secure Session.
+- **[Secure Message](#secure-message)**: secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
+- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record-based data through symmetric encryption and data authentication. AES GCM / AES CTR containers.
+- **[Secure Session](#secure-session)**: a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
+- **[Secure Comparator](#secure-comparator)**: comparison of a secret between two parties without leaking anything related to the secret: Zero-Knowledge Proof-based authentication system. Hardened Socialist Millionaire Protocol + ed25519.
 
+You can learn more about the Themis library in the [general documentation](https://www.github.com/cossacklabs/themis/wiki).
 You can learn more about Themis encryption library
 in [Wiki documentation](https://github.com/cossacklabs/themis/wiki/)
 or on the official [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/themis/)

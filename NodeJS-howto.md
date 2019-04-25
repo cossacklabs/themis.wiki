@@ -2,15 +2,15 @@
 
 ## Introduction
 
-The **Node.js** extension provides access to the features and functions of the Themis cryptographic library:
+The **Node.js** extension (wrapper) provides access to the features and functions of the Themis cryptographic library:
 
-- **[Key generation](#key-pair-generation)**: the creation of public/private key pairs, used in Secure Message and Secure Session.
-- **[Secure Message](#secure-message)**: the secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
-- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record based data through symmetric encryption and data authentication. AES GCM / AES CTR containers.
-- **[Secure Session](#secure-session)**: the establishment of a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
-- **[Secure Comparator](#secure-comparator)**: compare the secret between two parties without leaking anything related to the secret: Zero-Knowledge Proof-based authentication system. Hardened Socialist Millionaire Protocol + ed25519.
+- **[Key generation](#keypair-generation)**: creation of public/private key pairs, used in Secure Message and Secure Session.
+- **[Secure Message](#secure-message)**: secure exchange of messages between two parties. RSA + PSS + PKCS#7 or ECC + ECDSA (based on key choice), AES GCM container.
+- **[Secure Storage (aka Secure Cell)](#secure-cell)**: provides secure storage of record-based data through symmetric encryption and data authentication. AES GCM / AES CTR containers.
+- **[Secure Session](#secure-session)**: a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
+- **[Secure Comparator](#secure-comparator)**: comparison of a secret between two parties without leaking anything related to the secret: Zero-Knowledge Proof-based authentication system. Hardened Socialist Millionaire Protocol + ed25519.
 
-You can learn more about the Themis library in our [general documentation](https://www.github.com/cossacklabs/themis/wiki).
+You can learn more about the Themis library in the [general documentation](https://www.github.com/cossacklabs/themis/wiki).
 
 There are also example console utils available for the NodeJS wrapper for Themis (as well as for some other wrappers — see the full list [here](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#availability)). They help understand the specific mechanics of encryption/decryption processes of this specific wrapper. You can find the example console utils for the NodeJS wrapper [here](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#nodejs).
 
@@ -20,7 +20,7 @@ There are also example console utils available for the NodeJS wrapper for Themis
 is tested and supported on Node.js v9+.
 It depends on `nan ^2.8.0` package.
 
-If you require compatibility with older Node.js or nan, please refer to older [jsthemis versions](https://www.npmjs.com/package/jsthemis).
+If you need compatibility with older Node.js or nan, please refer to the older [jsthemis versions](https://www.npmjs.com/package/jsthemis).
 
 ## Quickstart
 
@@ -46,12 +46,12 @@ In order to use the wrapper you still need to have the core library installed.
 ### Building latest version from source
 
 If the stable package version does not suit your needs,
-you can manually build and install the latest version of Themis from source code.
+you can manually build and install the latest version of Themis from source code.    
 
 1. [Build and install Themis Core library](Building-and-Installing)
-   into your system.
+   into your system.    
 2. [Build and install JsThemis extension](Building-and-Installing#javascript)
-   from source code.
+   from source code.      
 
 ### Importing Themis
 
@@ -79,7 +79,7 @@ Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptograp
 > You can find the guidelines
 > [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
-> 🧩 **NOTE:**
+> **NOTE:**
 > When using public keys of other peers,
 > make sure they come from trusted sources.
 
@@ -127,9 +127,9 @@ In **Sign/Verify** mode, the message is signed using the sender's private key an
 
 In **Encrypt/Decrypt** mode, the message will be encrypted with a randomly generated key (in RSA) or a key derived by ECDH (in ECDSA), via symmetric algorithm with Secure Cell in seal mode (keys are 256 bits long).
 
-The mode is selected by the sender supplying a valid public key of the receiver (encrypt/decrypt) or setting this parameter to NULL, or an empty string to use sign/verify. 
+The mode is selected by using appropriate methods. The sender uses `wrap` and `unwrap` methods for encrypt/decrypt mode. A valid public key of the receiver and a private key of the sender are required in this mode. For sign/verify mode `sign` and `verify` methods should be used. They only require a private key for signing and a public key for verification respectively.
 
-Read more about Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
+Read more about the Secure Message's cryptographic internals [here](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).       
 
 #### Secure Message interface:
 
@@ -170,7 +170,7 @@ Description:
  
 #### Example
 
-For detailed explanation of Secure Message, see [Secure Message description](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
+For a detailed explanation of Secure Message, see [Secure Message description](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
 
 Initialise encrypter:
 
@@ -222,32 +222,32 @@ try {
 
 ### Secure Cell
 
-The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, such as database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
+The **Secure Сell** functions provide the means of protection for arbitrary data contained in stores, i.e. database records or filesystem files. These functions provide both strong symmetric encryption and data authentication mechanisms.
 
 The general approach is that given:
-- _input_: some source data to protect
-- _key_: a password
-- _context_: plus an optional "context information"
+- _input_: some source data to protect,
+- _key_: a password,
+- _context_: plus an optional "context information",
 
 Secure Cell functions will produce:
-- _cell_: the encrypted data
-- _authentication tag_: some authentication data
+- _cell_: the encrypted data,
+- _authentication tag_: some authentication data.
 
-The purpose of the optional "context information" (i.e. a database row number or file name) is to establish a secure association between this context and the protected data. In short, even when the password is known, if the context is incorrect, then decryption will fail.
+The purpose of the optional "context information" (i.e. a database row number or file name) is to establish a secure association between this context and the protected data. In short, even when the password is known, if the context is incorrect, the decryption will fail.
 
-The purpose of the authentication data is to validate that given a correct password (and context), the decrypted data is indeed the same as the original source data.
+The purpose of the authentication data is to verify that given a correct password (and context), the decrypted data is indeed the same as the original source data.
 
-The authentication data must be stored somewhere. The most convenient way is to simply be appended it to the encrypted data, but this is not always possible due to the storage architecture of your application. The Secure Cell functions offer variants that address this issue in different ways.
+The authentication data must be stored somewhere. The most convenient way is to simply append it to the encrypted data, but this is not always possible due to the storage architecture of an application. The Secure Cell functions offer different variants that address this issue.
 
-The encryption algorithm used by Secure Cell (by default) is AES-256. The generated authentication data is 16 bytes long. 
+By default, the Secure Cell uses the AES-256 encryption algorithm. The generated authentication data is 16 bytes long.
 
 Secure Cell is available in 3 modes: 
 
-- **[Seal mode](#secure-cell-seal-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
-- **[Token protect mode](#secure-cell-token-protect-mode)**: the mode that is the most secure and easy to use. Your best choice most of the time.
-- **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used carefully.
+- **[Seal mode](#secure-cell-seal-mode)**: the most secure and user-friendly mode. Your best choice most of the time.
+- **[Token protect mode](#secure-cell-token-protect-mode)**: the most secure and user-friendly mode. Your best choice most of the time.
+- **[Context imprint mode](#secure-cell-context-imprint-mode)**: length-preserving version of Secure Cell with no additional data stored. Should be used with care and caution.
 
-You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).
+You can learn more about the underlying considerations, limitations, and features [here](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).     
 
 ##### Secure Cell interface:
 
@@ -344,22 +344,24 @@ var decrypted_message = scell.decrypt(encrypted_message, context)
 
 ### Secure Session
 
-Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is bound to a specific session context.
+Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is tied to a specific session context.
 
-Secure Session operates in two stages: **session negotiation** where the keys are established and cryptographic material is exchanged to generate ephemeral keys and **data exchange** the where exchanging of messages can be carried out between peers.
+Secure Session operates in two stages: 
+* **session negotiation** where the keys are established and cryptographic material is exchanged to generate ephemeral keys and
+* **data exchange** where exchanging of messages can be carried out between peers.
 
-You can read a more detailed description of the process [here](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem).
+You can read a more detailed description of the process [here](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem).      
 
 Put simply, Secure Session takes the following form:
 
-- Both clients and server construct a Secure Session object, providing 
+- Both clients and server construct a Secure Session object, providing: 
     - an arbitrary identifier, 
     - a private key, and 
     - a callback function that enables it to acquire the public key of the peers with which they may establish communication.
 - A client will generate a "connect request" and by whatever means it will dispatch that to the server.
-- A server will enter a negotiation phase in response to a client's "connect request" 
+- A server will enter a negotiation phase in response to a client's "connect request". 
 - Clients and servers will exchange messages until a "connection" is established.
-- Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.
+- Once a connection is established, clients and servers may exchange secure messages according to whatever application level protocol was chosen.       
 
 #### Secure Session interface
 
@@ -395,11 +397,11 @@ Description:
   Returns _Buffer_ that is either decrypted message (if connection is established), or a connection message that must be sent as is to the peer.<br/>
   Raises **Error** on failure. 
 
-#### Secure Session Workflow
+#### Secure Session workflow
 
-Secure Session has two parties that are called client and server for the sake of simplicity, but they could be more precisely called initiator and acceptor — the only difference between them is in who starts the communication.
+Secure Session has two parties called "client" and "server" for the sake of simplicity, but they could be more precisely called "initiator" and "acceptor" — the only difference between them is in who starts the communication. 
 
-Secure Session relies on user to send and receive messages outside of the session, and to retrieve keys from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
+Secure Session relies on the user's passing a number of callback functions to send/receive messages — and the keys are retrieved from local storage (see more in [Secure Session cryptosystem description](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem)).
 
 #### Secure Session client
 
@@ -419,7 +421,7 @@ do {
 } while (!client_session.isEstablished());
 ```
 
-After the loop finishes Secure Session is established and is ready to be used.
+After the loop finishes, Secure Session is established and is ready to be used.    
  
 To encrypt the outgoing message use:
 
@@ -494,7 +496,7 @@ Description:
 
 #### Secure Comparator workflow
 
-Secure Comparator has two parties — called client and server — the only difference between them is in who starts the comparison.
+Secure Comparator has two parties — called "client" and "server" — the only difference between them is in who starts the comparison.      
 
 #### Secure Comparator client
 
@@ -514,7 +516,7 @@ while (!client.isCompareComplete()) {
 }
 ```
 
-After the loop finishes the comparison is over and its result can be checked calling `isMatch()`:
+After the loop finishes, the comparison is over and its result can be checked by calling `isMatch()`:
 
 ```javascript
 if (client.isMatch()) {
@@ -526,7 +528,7 @@ if (client.isMatch()) {
 
 #### Secure Comparator server 
 
-Server part can be described in any language, let's pretend that both client and server are using JavaScript.
+The server part can be described in any language, but let's pretend here that both client and server are using JavaScript.
 
 ```javascript
 var server = new themis.SecureComparator(new Buffer("shared secret"))
@@ -539,7 +541,7 @@ while (!server.isCompareComplete()) {
 }
 ```
 
-After the loop finishes the comparison is over and its result can be checked calling `isMatch`:
+After the loop finishes, the comparison is over and its result can be checked by calling `isMatch`:
 
 ```javascript
 if (server.isMatch()) {

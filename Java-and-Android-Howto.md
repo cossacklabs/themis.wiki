@@ -160,10 +160,10 @@ byte[] signedMessage = signer.sign(message);
 
 #### Verifying the signed messages
 
-1. Create Secure Message object with your peer's PublicKey:
+1. Create Secure Message object with your PublicKey. Remember to use PublicKey from the same keypair as Private key you used for signing message.
 
 ```java
-SecureMessage verifier = new SecureMessage(peerPublicKey);
+SecureMessage verifier = new SecureMessage(yourPublicKey);
 ```
 
 2. Verify the messages received from your peer:
@@ -172,7 +172,7 @@ SecureMessage verifier = new SecureMessage(peerPublicKey);
 try {
     byte[] verifiedMessage = verifier.verify(signedMessage);
 } catch (SecureMessageWrapException e) {
-    // invalid signature or other error occured
+    // invalid signature or other error occurred
 }
 ```
 

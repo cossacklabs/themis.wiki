@@ -165,7 +165,7 @@ Description:
 
 - `verify(message)`<br/>
   Verify **message** signature, return _Buffer_ with original message.<br/>
-  Requires **peer_public_key** to be set.<br/>
+  Requires **peer_public_key** to be set. Peer public key should be from the same keypair as private key.<br/>
   Raises **Error** on failure.
  
 #### Example
@@ -180,6 +180,8 @@ var smessage = new themis.SecureMessage(private_key, peer_public_key)
 var smessage = new themis.SecureMessage(new Buffer(private_key, "base64"),
                                         new Buffer(peer_public_key, "base64"))
 ```
+
+For signing/verifying make sure that you use keys from the same keypair – private key for signing message and public key for verifying message.
 
 Encrypt message: 
 
@@ -200,6 +202,7 @@ try {
    // handle error
 }
 ```
+
 Sign message:
 
 ```javascript

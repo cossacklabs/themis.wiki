@@ -142,6 +142,8 @@ signer := message.New(yourPrivateKey, nil)
 verifier := message.New(nil, peerPublicKey)
 ```
 
+For signing/verifying make sure that you use keys from the same keypair – private key for signing message and public key for verifying message.
+
 2. Process each outgoing message:
 
 ```golang

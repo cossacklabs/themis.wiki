@@ -204,9 +204,10 @@ except ThemisError as e:
     print(e)
 ```
 
-Use private key for signing message and public key from the same keypair for verifying message.
 
 Sign message: 
+
+_For signing/verifying make sure that you use keys from the same keypair – private key for signing message and public key for verifying message._
 
 ```python
 try:

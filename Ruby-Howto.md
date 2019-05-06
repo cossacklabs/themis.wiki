@@ -165,7 +165,7 @@ Description:
     Raises **ThemisError** on failure.
 
   - `s_verify(peer_public_key, message)`<br/>
-    Verify **message** with **peer_public_key**.<br/>
+    Verify **message** with **peer_public_key**. Peer public key should be from the same keypair as private key.<br/>
     Return original message without signature.<br/>
     Raises **ThemisError** on failure.
 
@@ -209,6 +209,8 @@ end
 ```
 
 Verify message:
+
+Peer public key should be from the same keypair as private key.
 
 ```ruby
 begin

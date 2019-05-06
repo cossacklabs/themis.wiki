@@ -191,6 +191,8 @@ echo "Received : $rmessage\n";
 
 _Sign/Verify:_
 
+Use private key for signing message and public key from the same keypair for verifying the message.
+
 ```php
 $sender_keys   = phpthemis_gen_ec_key_pair();
 $receiver_keys = phpthemis_gen_ec_key_pair();

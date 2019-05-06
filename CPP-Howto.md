@@ -182,7 +182,7 @@ Description:
 
 - `const std::vector<uint8_t>& verify(const std::vector<uint8_t>& data)`<br/>
   Verify signed **data** with public key, return verified data.<br/>
-  Requires **peer_public_key** to be set.<br/>
+  Requires **peer_public_key** to be set. Peer public key should be from the same keypair as private key.<br/>
   Throws `themispp::exception_t` on failure.
 
 All methods provide additional overloads that accept pairs of iterators instead of vector references.

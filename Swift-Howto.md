@@ -219,15 +219,17 @@ decrypted message: - Knock, knock.\n- Who’s there?\n*very long pause...*\n- Ja
 
 #### Sign / Verify 
 
-The only code difference between sign / verify and encrypt/decrypt mode is in the initialiser:
+The only code difference between sign/verify and encrypt/decrypt mode is in the initialiser:
 
 ```swift
-let signer = TSMessage(inSignVerifyModeWithPrivateKey: clientPrivateKey,
-                       peerPublicKey: serverPublicKey)!
+let signer = TSMessage(inSignVerifyModeWithPrivateKey: privateKey,
+                       peerPublicKey: nil)!
 
-let verifier = TSMessage(inSignVerifyModeWithPrivateKey: serverPrivateKey,
-                         peerPublicKey: clientPublicKey)!
+let verifier = TSMessage(inSignVerifyModeWithPrivateKey: nil,
+                         peerPublicKey: publicKey)!
 ```
+
+Use private key for signing message and public key from the same keypair for verifying message.
 
 ### Secure Cell 
 

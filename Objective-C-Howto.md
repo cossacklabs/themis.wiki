@@ -228,12 +228,14 @@ decrypted message: All your base are belong to us!
 The only code difference from encrypt/decrypt mode is the initialiser methods:
 
 ```objc
-TSMessage *signer = [[TSMessage alloc] initInSignVerifyModeWithPrivateKey:clientPrivateKey
-                                                            peerPublicKey:serverPublicKey];
+TSMessage *signer = [[TSMessage alloc] initInSignVerifyModeWithPrivateKey:privateKey
+                                                            peerPublicKey:nil];
 
-TSMessage *verifier = [[TSMessage alloc] initInSignVerifyModeWithPrivateKey:serverPrivateKey
-                                                              peerPublicKey:clientPublicKey];
+TSMessage *verifier = [[TSMessage alloc] initInSignVerifyModeWithPrivateKey:nil
+                                                              peerPublicKey:publicKey];
 ```
+
+Use private key for signing message and public key from the same keypair for verifying message.
 
 ### Secure Cell 
 

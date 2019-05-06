@@ -168,7 +168,8 @@ _Description_:
   - `ssign(private_key: bytes, message: bytes) -> bytes`<br/>
     Sign **message** with **private_key**. Return signed Secure Message container as binary string. Throws **ThemisError** on failure.
   - `sverify(public_key: bytes, message: bytes) -> bytes`<br/>
-    Verify binary vector contained signed secure message container (**message**) with **public_key**. Return binary string. Throws **ThemisError** on failure.
+    Verify binary vector contained signed secure message container (**message**) with **public_key**. Return binary string. Throws **ThemisError** on failure. Use public key from the same keypair as private key for verifying the message.
+
 
 #### Example
 
@@ -203,6 +204,8 @@ except ThemisError as e:
     print(e)
 ```
 
+Use private key for signing message and public key from the same keypair for verifying message.
+
 Sign message: 
 
 ```python
@@ -220,6 +223,7 @@ try:
 except ThemisError as e:
     print(e)
 ```
+
 
 ### Secure Cell
 

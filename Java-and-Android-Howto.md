@@ -244,7 +244,7 @@ byte[] protectedData = cellData.getProtectedData();
 
 Decrypt:
 
-The context should be same as in the protect function call for successful decryption.
+The context should be the same as in the protect function call for successful decryption.
 
 ```java
 // context is optional
@@ -266,7 +266,7 @@ Encrypt:
 SecureCellData cellData = cell.protect(context, data);
 ```
 
-In this mode the result holds additional data (opaque to the user, but necessary for successful decryption):
+In this mode, the result holds additional data (opaque to the user, but necessary for successful decryption):
 
 ```java
 byte[] protectedData = cellData.getProtectedData();
@@ -388,7 +388,7 @@ Socket clientSocket = new SecureSocket(..., clientId, clientPrivateKey, callback
 ServerSocket serverSocket = new SecureServerSocket(..., serverId, serverPrivateKey, callbacks);
 ```
 
-3. Enjoy
+3. Enjoy!
 
 #### Basic Secure Session
 

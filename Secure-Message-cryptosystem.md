@@ -18,7 +18,7 @@ Secure Message comes in two flavours: **signed message** (integrity and authenti
 
 **Signed** message is useful for cases where you don't need data confidentiality. It allows the receiver to verify the origin and integrity of the data while still allowing intermediate nodes to process it accordingly (for example, route data based on its type).
 
-For signing/verifying use one keypair: private key to sign message, public key to verify signature.
+For signing/verifying, use one keypair: private key to sign a message, public key to verify the signature.
 
 [[images/signed_message.png]]
 
@@ -26,7 +26,7 @@ For signing/verifying use one keypair: private key to sign message, public key t
 
 **Encrypted** message is useful when you need the full stack of protection for your data — in most cases, you will be using this flavour. The encrypted message currently uses [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem) in **Seal** mode for data protection.
 
-For encrypting/decrypting use two keypairs: encrypt message using own private key and peer's public key, and peer will decrypt message using their private key and your public key.
+For encrypting/decrypting, use two keypairs: encrypt a message using an own private key and a peer's public key the and the peer will decrypt the message using their private key and your public key.
 
 [[images/encrypted_message.png]]
 

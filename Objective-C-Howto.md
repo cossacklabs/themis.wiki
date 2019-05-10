@@ -45,7 +45,7 @@ Currently, BoringSSL is only available via CocoaPods:
 pod 'themis/themis-boringssl'
 ```
 
-Currently BoringSSL for iOS doesn't support _bitcode_,
+Currently, BoringSSL for iOS doesn't support _bitcode_,
 so Themis that uses BoringSSL also doesn't support bitcode :(
 
 ### Installing stable version from Carthage
@@ -99,7 +99,7 @@ Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptograp
 > You can find the guidelines
 > [here](https://github.com/cossacklabs/themis/wiki/Key-management).
 
-> 🧩 **NOTE:**
+> **NOTE:**
 > When using public keys of other peers,
 > make sure they come from trusted sources.
 
@@ -539,7 +539,7 @@ NSString * receivedMessage = [[NSString alloc] initWithData:unwrappedMessage
 
 That's it!
 
-Please refer to the [docs/examples/Themis-server/Obj-C](https://github.com/cossacklabs/themis/tree/master/docs/examples/Themis-server/Obj-C) project to get the complete vision how Secure Session works.
+Please refer to the [docs/examples/Themis-server/Obj-C](https://github.com/cossacklabs/themis/tree/master/docs/examples/Themis-server/Obj-C) project to gain a full understanding and overview of how Secure Session works.
 
 ### Secure Comparator
 

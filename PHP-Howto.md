@@ -72,7 +72,7 @@ We've also prepared tests in [tests/phpthemis](https://github.com/cossacklabs/th
 
 ## Using Themis
 
-### Private/public key pair generation
+### Keypair generation
 
 Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
 

@@ -57,7 +57,7 @@ you can manually build and install the latest version of Themis from source code
 
 ### Importing Themis
 
-Add to your code:
+Add the following to your code:
 
 ```ruby
 require 'rbthemis'
@@ -429,7 +429,7 @@ while res == Themis::SEND_AS_IS
 end
 ```
 
-After the loop finishes Secure Session is established and is ready to be used.
+After the loop finishes, Secure Session is established and is ready to be used.
 
 To encrypt an outgoing message use:
 

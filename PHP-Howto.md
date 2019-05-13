@@ -331,7 +331,7 @@ echo "Decrypted: $decrypted\n";
 When it's impossible to simply append authentication data to the encrypted data and when there are no auxiliary storage media to retain the authentication data, the `phpthemis_scell_context_imprint_encrypt` and `phpthemis_scell_context_imprint_decrypt` functions provide encryption with the user supplied context, but without the benefit of authentication. This means that the integrity of the data cannot be enforced and these functions should only be the preferred choice when the alternatives above are not viable.
 
 > **NOTE:**
-> In Context Imprint mode the context is mandatory.
+> In Context Imprint mode, the context is mandatory.
 
 ##### Encryption
 

@@ -10,9 +10,9 @@ The **gothemis** package (wrapper) provides access to the features and functions
 - **[Secure Session](#secure-session)**: a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
 - **[Secure Comparator](#secure-comparator)**: comparison of a secret between two parties without leaking anything related to the secret: Zero-Knowledge Proof-based authentication system. Hardened Socialist Millionaire Protocol + ed25519.
 
-You can learn more about the Themis library in the [general documentation](https://www.github.com/cossacklabs/themis/wiki).
+There are also example console utils available for the Go wrapper for Themis (as well as for some other wrappers — see the full list [here](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#availability)). They help understand the specific mechanics of encryption/decryption processes of this specific wrapper. You can find the example console utils for the Go wrapper [here](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#go).   
 
-There are also example console utils available for the Go wrapper for Themis (as well as for some other wrappers — see the full list [here](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#availability)). They help understand the specific mechanics of encryption/decryption processes of this specific wrapper. You can find the example console utils for the Go wrapper [here](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#go).
+You can learn more about the Themis library in the [general documentation](https://www.github.com/cossacklabs/themis/wiki).   
 
 ## Supported versions
 
@@ -242,11 +242,11 @@ Encrypt:
 protectedData, additionalData, err := secureCell.Protect(data, context)
 ```
 
-In this mode result has additional data (which is opaque to the user but is necessary for successful decryption).
+In this mode, the result has additional data (which is opaque to the user but is necessary for successful decryption).
 
 Decrypt:
 
-The context should be same as in the protect function call for successful decryption.
+The context should be the same as in the protect function call for successful decryption.
 
 ```golang
 data, err := secureCell.Unprotect(protectedData, additionalData, context)
@@ -271,11 +271,13 @@ Second parameter `_` is additional data that is `nil` in this mode.
 
 Decrypt:
 
-The context should be same as in the protect function call for successful decryption.
+The context should be the same as in the protect function call for successful decryption.
 
 ```golang
 data, err := secureCell.Unprotect(protectedData, nil, context)
 ```
+
+### Secure Session
 
 Secure Session is a sequence- and session- dependent, stateful messaging system. It is suitable for protecting long-lived peer-to-peer message exchanges where the secure data exchange is tied to a specific session context.
 

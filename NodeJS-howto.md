@@ -71,9 +71,9 @@ and you're good to go!
 
 ## Using Themis
 
-### Key Pair Generation
+### Keypair generation
 
-Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are needed for [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) and [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) objects.
+Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptography. Algorithm type is chosen according to the generated key type. Asymmetric keys are necessary for [Secure Message](/pages/secure-message-cryptosystem/) and [Secure Session](/pages/secure-session-cryptosystem/) objects.
 
 > ⚠️ **WARNING:**
 > When you distribute private keys to your users,
@@ -85,7 +85,7 @@ Themis supports both Elliptic Curve and RSA algorithms for asymmetric cryptograp
 > When using public keys of other peers,
 > make sure they come from trusted sources.
 
-#### Key pair generation interface 
+#### Keypair generation interface 
 
 ```javascript
 function KeyPair() {
@@ -95,7 +95,7 @@ function KeyPair() {
 function KeyPair(private, public);
 ```
 
-Description:
+_Description_:
 
 - `new KeyPair()`<br/>
   Generates and returns a new Elliptic Curve key pair.<br/>
@@ -144,7 +144,7 @@ function SecureMessage(private_key, peer_public_key) {
 }
 ```
 
-Description:
+_Description_:
 
 - `new SecureMessage(private_key, peer_public_key)`<br/>
   Create a new Secure Message with **private_key** and **peer_public_key**.<br/>
@@ -171,8 +171,6 @@ Description:
   Raises **Error** on failure.
  
 #### Example
-
-For a detailed explanation of Secure Message, see [Secure Message description](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem).
 
 Initialise encrypter:
 
@@ -273,7 +271,7 @@ function SecureCellContextImprint(key) {
 }
 ```
 
-Description:
+_Description_:
 
 - `new SecureCellSeal(key)`<br/>
   Initialise Secure Cell in _seal mode_ with master **key** Buffer (must be non-empty).
@@ -435,7 +433,7 @@ var encrypted_message = client_session.wrap(message)
 // send "encrypted_message" by any preferred method
 ```
 
-To decrypt the received message use: 
+To decrypt the received message, use: 
 
 ```javascript
 // receive "encrypted_message" from peer 

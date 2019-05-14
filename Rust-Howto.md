@@ -11,11 +11,7 @@ for applications written in Rust:
 - **[Secure Session](#secure-session)**: a session between two peers, within which the data can be securely exchanged with higher security guarantees. EC + ECDH, AES container.
 - **[Secure Comparator](#secure-comparator)**: comparison of a secret between two parties without leaking anything related to the secret: Zero-Knowledge Proof-based authentication system. Hardened Socialist Millionaire Protocol + ed25519.
 
-You can learn more about the Themis library in the [general documentation](https://www.github.com/cossacklabs/themis/wiki).
-You can learn more about Themis encryption library
-in [Wiki documentation](https://github.com/cossacklabs/themis/wiki/)
-or on the official [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/themis/)
-(the most recent version).
+You can learn more about the Themis library in the [general documentation](https://docs.cossacklabs.com/products/themis/) or see a bit of extra info in the [Rust-Themis API documentation](https://docs.rs/themis/latest/themis/index.html) (the most recent version).
 
 ## Supported versions
 
@@ -56,7 +52,9 @@ In order to use the wrapper, you still need to have the core library installed.
 ### Building latest version from source
 
 If the stable package version does not suit your needs,
-you can manually build and install the latest version of Themis from source code.
+you can manually build and install the latest version of Themis from source code.    
+
+> ⚠️ **IMPORTANT**: Remember that in addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages.  
 
 1. [Build and install Themis Core library](Building-and-Installing)
    into your system.
@@ -86,7 +84,8 @@ use themis::keygen::gen_ec_key_pair;
 
 ## Examples
 
-There are some examples in the [docs/examples/rust](https://github.com/cossacklabs/themis/tree/master/docs/examples/rust) directory.
+There are some examples in the [docs/examples/rust](https://github.com/cossacklabs/themis/tree/master/docs/examples/rust) directory.   
+
 You can run them with Cargo:
 
 ```

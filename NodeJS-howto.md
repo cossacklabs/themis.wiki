@@ -46,7 +46,9 @@ In order to use the wrapper you still need to have the core library installed.
 ### Building latest version from source
 
 If the stable package version does not suit your needs,
-you can manually build and install the latest version of Themis from source code.    
+you can manually build and install the latest version of Themis from source code.   
+
+> ⚠️ **IMPORTANT**: Remember that in addition to the common set of build tools, Themis currently requires either the [OpenSSL](https://www.openssl.org) or [LibreSSL](http://www.libressl.org) package with the developer version of the package (as it provides header files). In either case, we **strongly** recommend you using the most recent version of these packages.   
 
 1. [Build and install Themis Core library](Building-and-Installing)
    into your system.    

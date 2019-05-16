@@ -507,7 +507,7 @@ byte[] receivedData = session.read();
 
 That's it!
 
-Please see the [tests](tests/themis/wrappers/android/com/cossacklabs/themis/test) files and [Mobile WebSocket Example](https://github.com/cossacklabs/mobile-websocket-example) to get a more complete understanding of how Secure Session works.
+Please see the [tests](https://github.com/cossacklabs/themis/tree/stable/tests/themis/wrappers/android/com/cossacklabs/themis/test) and [Mobile WebSocket Example](https://github.com/cossacklabs/mobile-websocket-example) to get a more complete understanding of how Secure Session works.
 
 ### Secure Comparator
 

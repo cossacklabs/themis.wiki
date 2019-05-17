@@ -92,7 +92,7 @@ sudo apt-get update
 sudo apt-get install libthemis
 ```
 
-### CentOS, RHEL
+### CentOS, RHEL, OEL
 
 Supported systems:
 
@@ -160,8 +160,8 @@ brew install libthemis
 ## Installing Themis wrappers
 
 Installing language-specific wrappers is done after you've installed the core library itself.
-Please check the corresponding language guides for more details
-on how to install Themis for your language:
+Please check out the corresponding language guides for more details
+on how to install Themis wrapper for your language:
 
   - [Android](Java-and-Android-Howto#install-on-android)
   - [Swift](Swift-Howto#quickstart)

@@ -5,7 +5,7 @@ The easiest way to install Themis is to
 Themis Core library can be installed into your system from Cossack Labs repositories.
 High-level language wrappers can be installed from language-specific repositories.
 
-Most language wrappers (except mobile)
+Most language wrappers (except those for mobile)
 require Themis Core library to be installed in the system.
 Make sure to install the core library and its dependencies
 before installing the language wrappers.
@@ -356,4 +356,24 @@ You can then run RubyThemis test suite to verify the installation:
 
 ```bash
 make prepare_tests_all test_ruby
-```
+```     
+
+### Rust   
+
+Rust-Themis wrapper is [available on **crates.io**](https://crates.io/crates/themis).
+In order to use the wrapper, you still need to have the core library installed.
+
+1. [Install Themis Core as a system library](Installing-Themis#installing-themis-core)
+   using your system's package manager.
+
+   > ⚠️ **IMPORTANT:**
+   > Rust-Themis requires core Themis headers to be installed,
+   > therefore you need to install the _development_ package:
+   > `libthemis-dev` for Debian and Ubuntu,
+   > `libthemis-devel` for RHEL and CentOS.
+
+2. Add the following line to your `Cargo.toml` file:
+   ```toml
+   [dependencies]
+   themis = "0.11"
+   ```

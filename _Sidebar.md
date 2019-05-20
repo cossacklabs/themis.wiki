@@ -54,4 +54,4 @@
 * [Mobile Websocket Example](https://github.com/cossacklabs/mobile-websocket-example) with embedded Themis
 * [Code](https://github.com/cossacklabs/themis/tree/master/docs/examples) [examples](https://github.com/cossacklabs/themis/tree/master/tests)
 * [Cossack Labs blog](https://www.cossacklabs.com/blog/)
-* [Themis Server](https://themis.cossacklabs.com)
+* [Themis Server](https://docs.cossacklabs.com/simulator/interactive/)

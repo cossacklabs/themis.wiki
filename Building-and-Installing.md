@@ -1,4 +1,4 @@
-# Building and Installing Themis
+# Building Themis
 
 The easiest way to install Themis is to
 [use package repositories](https://github.com/cossacklabs/themis/wiki/Installing-Themis).

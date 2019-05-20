@@ -20,7 +20,7 @@
 
 - **[Architecture in Depth](Themis-in-depth)**
   * [Installing Themis](Installing-Themis)
-  * [Building and Installing](Building-and-Installing)
+  * [Building Themis](Building-and-Installing)
   * [Soter - Core Crypto Library](Soter)
   * [On Cryptographic Donors](Cryptographic-donors)
   * [Migration Guide](Migration-guide)

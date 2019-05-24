@@ -13,6 +13,7 @@ The console utilities are currently available for the following language wrapper
 * [Ruby](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#ruby),
 * [Go](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#go),
 * [NodeJS](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#nodejs),
+* [Rust](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#rust),
 * [PHP](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils#php).
 
 ## Basic usage
@@ -21,18 +22,32 @@ The console utilities are currently available for the following language wrapper
 
 2. Utils files are located in `tools/<language>` folder.
 
-For **Secure Cell** utils use the following files for encryption and decryption:
+For **Secure Cell**, utils use the following files for encryption and decryption:
 - `scell_seal_string_echo` for Seal mode;
 - `scell_context_string_echo` for Context Imprint mode;
 - `scell_token_string_echo` for Token Protect mode.
 
-Basic usage is: `<command: enc | dec > <key> <message> <context>`.<br/>
-Context is optional for Seal and Token Protect mode. In Token Protect mode, message consists of two parts: `<message,token>`.
+Basic usage is: 
 
-For **Secure Message** use a single file:
+```
+./tool <command> <key> <message> <context>
+```
+
+where _command_ is either `enc` or `dec`.
+
+Context is optional for Seal and Token Protect mode. In Token Protect mode, the message consists of two parts: `<message,token>`.
+
+For **Secure Message**, use a single file:
 - `smessage_encryption` for encryption, decryption, signing, and verifying the signature.
 
-The basic usage is: `<command: enc | dec | sign | verify > <send_private_key> <recipient_public_key> <message>`.<br/>
+The basic usage is: 
+
+```
+./tool <command> <sender_private_key> <recipient_public_key> <message>
+```    
+
+where command is one of `enc`, `dec`, `sign`, `verify`.
+
 You can find the test keys in [tests/_integration/keys](https://github.com/cossacklabs/themis/tree/master/tests/_integration/keys) folder.
 
 
@@ -68,7 +83,7 @@ Decryption using the server private key and the client public key.
 python ./tools/python/smessage_encryption.py "dec" "./tests/_integration/keys/server.priv" "./tests/_integration/keys/client.pub" "ICcEJkkAAAAAAQFADAAAABAAAAAVAAAAsb/7tN9DX3/nrsnZKkRySQ6pICyC3wWatfQU6nb08lTs3hRS92nDkY+4c1VLLw1QpA=="
 ```
 
-Please refer to the [tests/_integration/integration_python.sh](https://github.com/cossacklabs/themis/blob/master/tests/_integration/integration_python.sh) script to see the examples for other Secure Cell modes and Secure Message signing/verifying.
+Please refer to the [tests/_integration](https://github.com/cossacklabs/themis/blob/master/tests/_integration/) to see examples for other Secure Cell modes and Secure Message signing/verifying.
 
 ## Ruby
 
@@ -102,7 +117,7 @@ Decryption using the server private key and the client public key.
 ruby ./tools/ruby/smessage_encryption.rb "dec" "./tests/_integration/keys/server.priv" "./tests/_integration/keys/client.pub" "ICcEJkcAAAAAAQFADAAAABAAAAATAAAADYX8pj+OYfzOxlqeDHnRiYTEA63oeLrBGKH8zzs1Kcd32knF8cI1na24GHl96vg="
 ```
 
-Please refer to the [tests/_integration/integration_ruby.sh](https://github.com/cossacklabs/themis/blob/master/tests/_integration/integration_ruby.sh) script to see the examples for other Secure Cell modes and Secure Message signing/verifying.
+Please refer to the [tests/_integration](https://github.com/cossacklabs/themis/blob/master/tests/_integration/) to see examples for other Secure Cell modes and Secure Message signing/verifying.
 
 ## Go
 
@@ -136,7 +151,7 @@ Decryption using the server private key and the client public key.
 go run ./tools/go/smessage_encryption.go "dec" "./tests/_integration/keys/server.priv" "./tests/_integration/keys/client.pub" "ICcEJkUAAAAAAQFADAAAABAAAAARAAAAyUsE67JJjkkGX2qn1s6cTJRroTxu0df/qDYd18IEOMKz7KAxhC7qboDBsbJP"
 ```
 
-Please refer to the [tests/_integration/integration_go.sh](https://github.com/cossacklabs/themis/blob/master/tests/_integration/integration_go.sh) script to see examples for other Secure Cell modes and Secure Message signing/verifying.
+Please refer to the [tests/_integration](https://github.com/cossacklabs/themis/blob/master/tests/_integration/) to see examples for other Secure Cell modes and Secure Message signing/verifying.
 
 ## NodeJS
 
@@ -170,7 +185,51 @@ Decryption using the server private key and the client public key.
 node ./tools/js/smessage_encryption.js "dec" "./tests/_integration/keys/server.priv" "./tests/_integration/keys/client.pub" "ICcEJkcAAAAAAQFADAAAABAAAAATAAAAf3lRPakq215vCwbkhQ/TO0XnhDFOOSeKvJs+zTczQZtx8I8KZ7QXnIaf5cwVHOM="
 ```
 
-Please refer to the [tests/_integration/integration_js.sh](https://github.com/cossacklabs/themis/blob/master/tests/_integration/integration_js.sh) script to see examples for other Secure Cell modes and Secure Message signing/verifying.
+Please refer to the [tests/_integration](https://github.com/cossacklabs/themis/blob/master/tests/_integration/) to see examples for other Secure Cell modes and Secure Message signing/verifying.    
+
+## Rust     
+
+Please read the instructions above and
+[install RustThemis dependencies](https://github.com/cossacklabs/themis/wiki/Rust-Howto#quickstart)
+before you proceed.    
+
+**Secure Cell**
+
+Encryption in Seal mode with context:
+
+```console
+cargo run --package themis-integration-tools --bin scell_seal_string_echo \
+    enc "password" "message" "context"
+```
+
+Decryption in Seal mode with context:
+
+```console
+cargo run --package themis-integration-tools --bin scell_seal_string_echo \
+    dec "password" "AAEBQAwAAAAQAAAABwAAANuJ36S+78xLzw32Ld1MmR+W6XIPhXGVnu0b91EENhu7zJFA" "context"
+```
+
+**Secure Message**
+
+Encryption using the client private key and the server public key:
+
+```console
+cargo run --package themis-integration-tools --bin smessage_encryption \
+    enc ./tests/_integration/keys/client.priv ./tests/_integration/keys/server.pub \
+    "Rust Secure Message"
+```
+
+Decryption using the server private key and the client public key.
+
+```console
+cargo run --package themis-integration-tools --bin smessage_encryption \
+    dec ./tests/_integration/keys/server.priv ./tests/_integration/keys/client.pub \
+    "ICcEJkcAAAAAAQFADAAAABAAAAATAAAAJw+BEVHvkJc1ypodGwxLgWneH9wEcXcFO2GYacSjnW/QyzwKAr+WmU7xlwOvT+E="
+```
+
+Please refer to the [tests/_integration](https://github.com/cossacklabs/themis/blob/master/tests/_integration/) to see examples for other Secure Cell modes and Secure Message signing/verifying.    
+
+
 
 
 ## PHP
@@ -205,4 +264,4 @@ Decryption using the server private key and the client public key.
 php -f ./tools/php/smessage_encryption.php "dec" "./tests/_integration/keys/server.priv" "./tests/_integration/keys/client.pub" "ICcEJkYAAAAAAQFADAAAABAAAAASAAAA6r2KJ9/xFkzweXwX4to4UnErDqVGa9KWCfjilzjgEkzcWAaIWYb7fimlnMk+xQ=="
 ```
 
-Please refer to the [tests/_integration/integration_php.sh](https://github.com/cossacklabs/themis/blob/master/tests/_integration/integration_php.sh) script to see examples for other Secure Cell modes and Secure Message signing/verifying.
+Please refer to the [tests/_integration](https://github.com/cossacklabs/themis/blob/master/tests/_integration/) to see examples for other Secure Cell modes and Secure Message signing/verifying.

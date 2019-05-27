@@ -207,4 +207,9 @@ Any combination of the three modes may work, too. For example, `send_protocol_da
 
 # Thread Safety
 
-Themis as a library is not safe to use from multiple threads for Secure Session (i.e. start and stop the session from different threads). Read more in the documentation section on [thread safety](https://github.com/cossacklabs/themis/wiki/Thread-Safety).
+Themis as a library is not safe to use from multiple threads for Secure Session (i.e. start and stop the session from different threads). Read more in the documentation section on [thread safety](https://github.com/cossacklabs/themis/wiki/Thread-Safety). 
+
+# Themis Server 
+
+Themis Server is a remote debugging server for Themis that can be found on [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/themis/#simulator). It acts as an interactive emulator and is aimed at helping engineers understand Themis.
+It can come in handy if you're just starting out with Themis. Using the Themis Serer, you can avoid spending a lot of time and effort building your own client and server, making sure you get the keys right, etc. Using a simple 'remote party simulator' you can try out [Secure Session](https://github.com/cossacklabs/themis/wiki/Secure-Session-cryptosystem) and [Secure Message](https://github.com/cossacklabs/themis/wiki/Secure-Message-cryptosystem) in an interactive mode and use copying and pasting to test encryption/decryption of containers with [Secure Cell](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryptosystem).

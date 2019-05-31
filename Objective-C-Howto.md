@@ -268,7 +268,7 @@ You can [learn more](https://github.com/cossacklabs/themis/wiki/Secure-Cell-cryp
 
 #### Initialising Secure Cell
 
-In order to initialise Secure Cell object you will need to provide master key as NSData:
+In order to initialise Secure Cell object, you will need to provide master key as NSData:
 
 ```objc
 NSString *masterKeyString = @"UkVDMgAAAC13PCVZAKOczZXUpvkhsC+xvwWnv3CLmlG0Wzy8ZBMnT+2yx/dg";

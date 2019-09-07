@@ -32,7 +32,7 @@ For encrypting/decrypting, use two keypairs: encrypt a message using an own priv
 
 # KDF (key derivation function)
 
-Themis Secure Message uses PBKDF2 and [RFC 6189 p 4.5.1](https://tools.ietf.org/html/rfc6189) as KDFs, and static salt under the hood.
+Themis Secure Message uses PBKDF2 and [ZRTP KDF (RFC 6189 p 4.5.1)](https://tools.ietf.org/html/rfc6189) as KDFs, and static salt under the hood.
 
 # Implementation details
 

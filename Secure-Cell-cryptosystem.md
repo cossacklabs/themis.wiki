@@ -53,7 +53,7 @@ To make a choice that's better suited to your needs, please see the following ta
 
 # KDF (key derivation function)
 
-Themis Secure Cell uses [ZRTP KDF (RFC 6189 p 4.5.1)](https://tools.ietf.org/html/rfc6189) and static salt under the hood, which means that users can use passphrase as an encryption key (there are no special requirements towards secret key, it can be long, or short, just keep it secret).
+Themis Secure Cell uses [NIST SP 800-108](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-108.pdf)-based KDF (which is well described in [RFC 6189 p 4.5.1](https://tools.ietf.org/html/rfc6189)) and static salt under the hood, which means that users can use passphrase as an encryption key (there are no special requirements towards secret key, it can be long, or short, just keep it secret).
 
 # Implementation details
 

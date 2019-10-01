@@ -3,8 +3,6 @@
 | :warning: This article is also available in [Cossack Labs Documentation Server: Directory structure](https://docs.cossacklabs.com/pages/documentation-themis/#directory-structure). |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
-Visit [Themis documentation page on Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/themis/) for the latest documentation, example projects, tutorials, demos, and additional materials.
-
 Everything in this repository is distributed across the following directories: 
  - **docs** — that's what you're reading now;
  - **docs/examples** — example uses for Themis;

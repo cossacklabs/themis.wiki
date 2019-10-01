@@ -1,5 +1,8 @@
 # Contributing to Themis
 
+| :warning: The latest and more extensive version of this article has moved to [Cossack Labs Documentation Server: Contributing, contacts, assistance](https://docs.cossacklabs.com/pages/documentation-themis/#contributing-contacts-assistance). |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
 Themis is an open-source, Apache 2 licensed software, maintained by [Cossack Labs](https://www.cossacklabs.com) for building reliable cryptography in our products: [Acra](https://www.github.com/cossacklabs/acra), [Hermes](https://github.com/cossacklabs/hermes-core) and [Toughbase](https://www.cossacklabs.com/toughbase). You can hack it any way you want and contribute things back if you need something more than what we provide. As a development company, we focus on implementing features that are important to our products but would gladly spend some time to make Themis useful for everybody.
 
 We highly encourage you to: 
@@ -13,7 +16,7 @@ Every commit that goes into the master branch is audited and reviewed by somebod
 
 ## "I'd like to help somehow, but don't know what will be useful. What should I do?"
 
-There's a Development [status page](https://github.com/cossacklabs/themis/wiki/Development-status), which displays what we're working on right now and what critical stuff is not there yet. If you'd like to take over any of those tasks, get in touch or just raise an issue and work on it. 
+There's a Development [status page](https://docs.cossacklabs.com/pages/documentation-themis/#development-status), which displays what we're working on right now and what critical stuff is not there yet. If you'd like to take over any of those tasks, get in touch or just raise an issue and work on it. 
 
 If you'd like to do independent parts (implement new procedures/objects, do a language wrapper or a set of examples for languages or architectures we don't have and don't even plan yet) — just go ahead and let us know when you finish. 
 
@@ -25,3 +28,5 @@ If you'd like to participate in the core development more closely, get in touch.
 - In-depth discussions, help in using Themis, and possible ways of collaboration can be found in our [Google Group](https://groups.google.com/d/forum/devthemis).
 - To reach the developers, use [dev@cossacklabs.com](mailto:dev@cossacklabs.com).
 - To talk to the business wing of Cossack Labs, drop us an email to [info@cossacklabs.com](mailto:info@cossacklabs.com).
+
+Make sure to visit [Themis page on Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/themis/) before starting the work.

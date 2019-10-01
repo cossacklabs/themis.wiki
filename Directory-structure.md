@@ -1,4 +1,9 @@
-## Directory Structure
+## Directory Structure    
+
+| :warning: This article is also available in [Cossack Labs Documentation Server: Directory structure](https://docs.cossacklabs.com/pages/documentation-themis/#directory-structure). |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
+Visit [Themis documentation page on Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/themis/) for the latest documentation, example projects, tutorials, demos, and additional materials.
 
 Everything in this repository is distributed across the following directories: 
  - **docs** — that's what you're reading now;
@@ -9,7 +14,7 @@ Everything in this repository is distributed across the following directories:
  - **src/themis** — Themis sources;
  - **src/wrappers/themis** — high-level language wrappers for Themis;
  - **tests** — tests;
- - **tools** — [command line utilities](https://github.com/cossacklabs/themis/wiki/Encrypt-Decrypt-Console-Utils) for local testing of Secure Cell and Secure Message;
+ - **tools** — [command line utilities](https://docs.cossacklabs.com/pages/documentation-themis/#encrypt-decrypt-console-utils) for local testing of Secure Cell and Secure Message;
  - **third_party/boringssl** — submodule of [BoringSSL](https://boringssl.googlesource.com/boringssl/).
 
 ## Crypto engine dependencies

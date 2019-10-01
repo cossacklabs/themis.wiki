@@ -1,14 +1,5 @@
-We rely on the following list of crypto-primitives and ciphers for Themis:   
+| :warning: This article has moved to [Cossack Labs Documentation Server: Leaving OpenSSL](https://docs.cossacklabs.com/pages/documentation-themis/#on-leaving-openssl). |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
-* AES,    
-* RSA,    
-* ChaCha,   
-* KDF,   
-* Rand,   
-* SHA / HMAC, ECDSA, ECDH. 
+Visit [Themis documentation page on Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/themis/) for the latest documentation, example projects, tutorials, demos, and additional materials.
 
-We consider OpenSSL, LibreSSL, and BoringSSL to be crypto engines that fully support these crypto-primitives and ciphers on Linux, macOS, Windows, iOS and Android. However, we're planning to move away from OpenSSL everywhere some day and use BoringSSL as a default crypto engine on every platform supported by Themis.
-
-We shall accumulate various sources of algorithms for different platforms to roadmap the migration away from the **libcrypto** dependency soon.
-
-You can out check our plans concerning the support and migration to BoringSSL [in the list of issues](https://github.com/cossacklabs/themis/issues?utf8=%E2%9C%93&q=is%3Aissue+boringssl).

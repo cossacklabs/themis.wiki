@@ -1,7 +1,10 @@
 
 
 [[/images/logo.png]]
-#### Welcome to the official documentation of Themis.  
+
+
+| :warning: For the latest documentation, examples, tutorials, and demos, please visit [Cossack Labs Documentation Server](https://docs.cossacklabs.com/products/themis/).  :warning: |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 # LEARN THEMIS
 

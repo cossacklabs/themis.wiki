@@ -9,7 +9,7 @@ Themis allows you to protect data at rest (in your database, files, or wherever 
 
 If you'd like to understand a thing or two about Themis, see: 
 - [What is Themis](https://docs.cossacklabs.com/pages/documentation-themis/#quickstart): a bird's eye view of Themis.
-- [Architecture in depth](https://docs.cossacklabs.com/pages/documentation-themis/#themis-in-depth): an closer look at the architecture and construction of Themis.
+- [Themis in depth](https://docs.cossacklabs.com/pages/documentation-themis/#themis-in-depth): a closer look at the architecture and construction of Themis.
 
 Themis is a portable, cross-platform implementation of several cryptosystems:
 

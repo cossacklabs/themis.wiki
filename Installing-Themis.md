@@ -1,3 +1,6 @@
+| :warning: The most recent version of this article can be found in [Cossack Labs Documentation Server: Installing Themis](https://docs.cossacklabs.com/pages/documentation-themis/#installing-themis-from-repositories). |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
 # Installing Themis
 
 The easiest way to install Themis is to use package repositories.
@@ -10,7 +13,7 @@ Make sure to install the core library and its dependencies before installing lan
 Package repositories contain stable versions of Themis,
 prebuilt and packaged for the most widely-used systems.
 If you need the latest development version of Themis or your system is not supported yet,
-you can [build and install Themis from GitHub source code](https://github.com/cossacklabs/themis/wiki/Building-and-Installing).
+you can [build and install Themis from GitHub source code](https://docs.cossacklabs.com/pages/documentation-themis/#building-and-installing).
 
 ## Installing Themis Core
 
@@ -21,11 +24,10 @@ Please follow the instructions below for your operating system.
 
 Supported systems:
 
-  - Debian 8 "Jessie"
-  - Debian 9 "Stretch"
-  - Ubuntu 14.04 LTS "Trusty Tahr"
-  - Ubuntu 16.04 LTS "Xenial Xerus"
-  - Ubuntu 18.04 LTS "Bionic Beaver"
+  - Debian 8 "Jessie",    
+  - Debian 9 "Stretch",     
+  - Ubuntu 16.04 LTS "Xenial Xerus",           
+  - Ubuntu 18.04 LTS "Bionic Beaver".    
 
 **1. Import Cossack Labs public key**
 
@@ -68,8 +70,7 @@ where
 We currently build packages for the following OS_NAME and RELEASE combinations:
 
   - `debian jessie` — Debian 8 "Jessie",    
-  - `debian stretch` — Debian 9 "Stretch",    
-  - `ubuntu trusty` — Ubuntu 14.04 LTS "Trusty Tahr",    
+  - `debian stretch` — Debian 9 "Stretch",     
   - `ubuntu xenial` — Ubuntu 16.04 LTS "Xenial Xerus",    
   - `ubuntu bionic` — Ubuntu 18.04 LTS "Bionic Beaver".
 
@@ -137,7 +138,8 @@ Supported systems:
 
   - macOS 10.12 Sierra,    
   - macOS 10.13 High Sierra,     
-  - macOS 10.14 Mojave.    
+  - macOS 10.14 Mojave,     
+  - macOS 10.15 Catalina.        
 
 **1. Add Cossack Labs tap**
 
@@ -157,20 +159,81 @@ brew update
 brew install libthemis
 ```
 
+### Windows    
+
+> Note: This is an experimental feature!    
+
+Starting with Themis 0.12.0, there are now two ways to install Themis Core on Windows: compile in MSYS2 environment and install manually, or use NSIS installer.
+
+To compile Themis Core for Windows using **[MSYS2 environment](https://www.msys2.org/)**, follow next steps:
+
+**1.** [Install MSYS2](https://www.msys2.org/) for x86_64 platform.    
+
+**2.** Open a new MSYS2 terminal (Start > MSYS2 > MSYS2 MSYS).    
+
+**3.** Install build tools and dependencies:    
+
+```
+pacman -S git make gcc openssl-devel
+```
+
+**4.** Check out Themis, build and run tests:
+
+```
+git clone https://github.com/cossacklabs/themis
+cd themis
+make test
+```
+
+The resulting binaries will be placed into the **build** directory:
+
+  - `msys-soter-0.dll`, `msys-themis-0.dll`: DLLs to be distributed with your application,       
+  - `libsoter.dll.a`, `libthemis.dll.a`: import libraries to be used when building your application.           
+
+Note that Themis DLLs depend on some MSYS2 DLLs which need to be distributed together with Themis:
+
+  - msys-2.0.dll,     
+  - msys-crypto-1.1.dll,     
+  - msys-z.dll.      
+
+They can be found in `/usr/bin` directory of MSYS2 environment (typically `C:\msys64\usr\bin` from Windows point of view).
+
+
+Alternative way is to **compile NSIS installer and use it** to install Themis.
+
+**1.** Install NullSoft Installation System:
+
+```
+pacman -S mingw-w64-x86_64-nsis
+export PATH=$PATH:/mingw64/bin
+```
+
+**2.** Check out Themis and build NSIS installer:
+
+```
+git clone https://github.com/cossacklabs/themis
+cd themis
+make nsis_installer
+```
+
+**3.** Use NSIS installer GUI to install Themis and all necessary dependencies.    
+
+
 ## Installing Themis wrappers
 
 Installing language-specific wrappers is done after you've installed the core library itself.
 Please check out the corresponding language guides for more details
 on how to install Themis wrapper for your language:
 
-  - [Android](Java-and-Android-Howto#install-on-android)
-  - [Swift](Swift-Howto#quickstart)
-  - [Objective-C](Objective-C-Howto#quickstart)
-  - [JavaScript (Node.js)](NodeJS-Howto#quickstart)
-  - [Python](Python-Howto#quickstart)
-  - [Ruby](Ruby-Howto#quickstart)
-  - [PHP](PHP-Howto#quickstart)
-  - [Go](Go-HowTo#quickstart)
-  - [C++](CPP-Howto#quickstart)
-  - [Java](Java-and-Android-Howto#install-on-desktop-java)
-  - [Rust](Rust-Howto#quickstart)
+  - [Android](https://docs.cossacklabs.com/pages/java-and-android-howto/#install-on-android),    
+  - [Java](https://docs.cossacklabs.com/pages/java-and-android-howto/#install-on-desktop-java),      
+  - [Swift](https://docs.cossacklabs.com/pages/swift-howto/),    
+  - [Objective-C](https://docs.cossacklabs.com/pages/objective-c-howto/),    
+  - [JavaScript (Node.js)](https://docs.cossacklabs.com/pages/nodejs-howto/),    
+  - [WebAssembly (Wasm)](https://docs.cossacklabs.com/pages/js-wasm-howto/),      
+  - [Python](https://docs.cossacklabs.com/pages/python-howto/),    
+  - [Ruby](https://docs.cossacklabs.com/pages/ruby-howto/),    
+  - [PHP](https://docs.cossacklabs.com/pages/php-howto/),     
+  - [Go](https://docs.cossacklabs.com/pages/go-howto/),      
+  - [C++](https://docs.cossacklabs.com/pages/cpp-howto/),      
+  - [Rust](https://docs.cossacklabs.com/pages/rust-howto/).   

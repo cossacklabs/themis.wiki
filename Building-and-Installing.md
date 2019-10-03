@@ -1,7 +1,7 @@
 # Building Themis
 
 The easiest way to install Themis is to
-[use package repositories](https://github.com/cossacklabs/themis/wiki/Installing-Themis).
+[use package repositories](https://docs.cossacklabs.com/pages/documentation-themis/#installing-themis-from-repositories).
 Themis Core library can be installed into your system from Cossack Labs repositories.
 High-level language wrappers can be installed from language-specific repositories.
 
@@ -38,14 +38,34 @@ as it contains the necessary header files.
 In either case, we **strongly** recommend that you use the most recent version of these packages.
 
 ### Themis with Docker    
-Building Themis on your own machine is the typical way of building Themis. If you're building Themis to use it with Android, you may consider an alternative variant and build Themis with Docker. If you have Docker and you just want to build Themis quickly (and especially if you want to build Themis for Android), you can use our prebuilt `android-build` image. Use:
+If you're building Themis to use it with Android, you may consider an alternative variant and build Themis with Docker. If you have Docker and you just want to build Themis quickly (and especially if you want to build Themis for Android), you can use our prebuilt `android-build` image. Use:
 
 ```bash
 docker run --rm -it -v $(pwd):/projects cossacklabs/android-build bash -c 'git clone https://github.com/cossacklabs/themis.git && cd themis'
 ```
 This command will download and run `ubuntu:16.04` image with pre-installed compilers, OpenSSL, and BoringSSL libraries – comes very handy when you don't want to build on your real machine. 
 
-## Building Themis Core     
+## Building Themis Core on your machine    
+
+### Requirements   
+
+To build Themis on your own machine, you will need some common UNIX build tools:
+
+  - C compiler: GCC or Clang,     
+  - GNU make.    
+
+Themis also requires either
+[OpenSSL](https://www.openssl.org/),
+[LibreSSL](http://www.libressl.org/),
+or [BoringSSL](https://boringssl.googlesource.com/boringssl/)
+package to be installed for you to be able to use one of them as a cryptographic backend.    
+
+> **Attention!** You need to install the _developer_ version of the package
+(usually suffixed with `-dev` or `-devel`) as it contains the necessary header files.
+
+In either case, we **strongly** recommend that you use the most recent version of these packages.     
+ 
+### Building Themis Core
 
 No matter what you have selected on the previous step – your own machine or Docker – you need to start with getting the latest version of Themis from GitHub:
 
@@ -61,7 +81,7 @@ make install
 
 (Depending on your rights, `sudo` might be necessary for installation.)
 
-This should work for the most common case: building Themis with the default configuration and installing it to the system-default location.
+This should work for most common tasks you would want to use Themis for. 
 
 ### Makefile targets
 
@@ -142,9 +162,9 @@ The packages are usually called `libssl` and `libssl-dev` (or `-devel`).
 By default, Themis will build with system default cryptographic engine.
 If you need to use a custom libcrypto, set these parameters:
 
-- `ENGINE`: name of the engine to use (`openssl`, `libressl`, `boringssl`)
-- `ENGINE_INCLUDE_PATH`: path to the directory with `openssl` header files
-- `ENGINE_LIB_PATH`: path to the directory with `libcrypto` library
+- `ENGINE`: name of the engine to use (`openssl`, `libressl`, `boringssl`),    
+- `ENGINE_INCLUDE_PATH`: path to the directory with `openssl` header files,    
+- `ENGINE_LIB_PATH`: path to the directory with `libcrypto` library.    
 
 For example:
 
@@ -155,8 +175,7 @@ make install \
     ENGINE_LIB_PATH=/opt/libressl-2.8.3/lib
 ```
 
-##### BoringSSL
-
+### BoringSSL
 
 You can opt for BoringSSL by setting `ENGINE=boringssl`. This will build and use the BoringSSL version embedded into Themis, you don't need to do anything else.       
 For Android wrapper, Themis currently uses BoringSSL engine by default.    
@@ -164,7 +183,39 @@ For Android wrapper, Themis currently uses BoringSSL engine by default.
 If you wish to use a custom build of BoringSSL, start with reading the instructions at
 [boringssl.googlesource.com](https://boringssl.googlesource.com/boringssl/+/HEAD/BUILDING.md#building).
 In addition to the `ENGINE` variable, you need to set the `ENGINE_INCLUDE_PATH` and `ENGINE_LIB_PATH` variables, too.    
-Note that **both** `libcrypto.a` and `libdecrepit.a` have to be put in `ENGINE_LIB_PATH`.
+Note that **both** `libcrypto.a` and `libdecrepit.a` have to be put in `ENGINE_LIB_PATH`.     
+
+### Selecting the default algorithm parameters
+
+Themis is designed to be algorithm-agnostic thanks to its special abstraction layer, [Soter](/pages/soter/). It could be built with custom ciphers or cipher implementations specific to your regulatory needs or to the available implementations in your environment. There are two ways you can alter these parameters: for the symmetric algorithm, there is a variable that points libsoter to a specific function picked at the compilation point. 
+
+Authenticated symmetric algorithm (only AES in GCM mode is currently available):
+
+    AUTH_SYM_ALG: THEMIS_AUTH_SYM_ALG_AES_256_GCM /* used by default */
+                  THEMIS_AUTH_SYM_ALG_AES_128_GCM
+                  THEMIS_AUTH_SYM_ALG_AES_192_GCM
+
+General symmetric algorithm (only AES in CTR mode is currently available): 
+
+     SYM_ALG: THEMIS_SYM_ALG_AES_256_CTR /* used by default */
+              THEMIS_SYM_ALG_AES_128_CTR
+              THEMIS_SYM_ALG_AES_192_CTR
+
+As for asymmetric algorithms, we're still working on making them switchable in compilation. Currently, for most of the asymmetric operations, the algorithm is selected by the key type you feed into it (either RSA or EC key, defined during the key generation point). 
+
+However, for RSA you can change the key length at compilation time (we strongly insist that using a key length less than 2048 should only be done due to performance considerations, in safe environments):
+
+      RSA_KEY_LENGTH: 1024
+                      2048 /* used by default */
+                      4096
+
+### Custom destinations
+
+By default, Themis is installed to `/usr/local/lib` and `/usr/local/include` folder. To change the prefix of target folders, use parameter PREFIX:
+
+    make install PREFIX=/opt/themis      
+
+> **NOTE:** Some systems (e.g., _CentOS_) do not include `/usr/local` hierarchy into their default search paths. On these systems you may need to add `/usr/local/lib` path to `/etc/ld.so.conf` configuration file; otherwise, make sure that system linker and loader can locate the installed Themis libraries. 
 
 ## Building Themis wrappers
 

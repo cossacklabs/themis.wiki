@@ -26,7 +26,7 @@ Themis is an open-source high-level cryptographic services library for mobile an
 
 # USE THEMIS
 
-- [Building and installing](Building-and-installing): detailed instructions on how to install Themis from package managers, from Docker, or from sources.
+- [Installing](Installing-Themis) and [Building](Building-and-installing): detailed instructions on how to install Themis from package managers (**Installing**) or from Docker or sources (**Building**).
 - Notes on [using Themis](Using-Themis).
 - Language references: [Android/Java](https://docs.cossacklabs.com/pages/java-and-android-howto/), [Swift](https://docs.cossacklabs.com/pages/swift-howto/), [Objective-C](https://docs.cossacklabs.com/pages/objective-c-howto/), [Python](https://docs.cossacklabs.com/pages/python-howto/), [PHP](https://docs.cossacklabs.com/pages/php-howto/), [Ruby](https://docs.cossacklabs.com/pages/ruby-howto/), [C++](https://docs.cossacklabs.com/pages/cpp-howto/), [Go](https://docs.cossacklabs.com/pages/go-howto/), [NodeJS](https://docs.cossacklabs.com/pages/nodejs-howto/), [Rust](https://docs.cossacklabs.com/pages/rust-howto/), [WebAssembly-Howto](https://docs.cossacklabs.com/pages/js-wasm-howto/).
 - [Command line utilities](https://docs.cossacklabs.com/pages/documentation-themis/#encrypt-decrypt-console-utils): for local testing of Secure Cell and Secure Message.

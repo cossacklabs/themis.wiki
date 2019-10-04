@@ -1,7 +1,12 @@
 # Building Themis
 
+| :warning: The most recent version of this article can be found in [Cossack Labs Documentation Server: Building and Installing](https://docs.cossacklabs.com/pages/documentation-themis/#building-and-installing). |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
 The easiest way to install Themis is to
-[use package repositories](https://docs.cossacklabs.com/pages/documentation-themis/#installing-themis-from-repositories).
+[use package repositories](https://docs.cossacklabs.com/pages/documentation-themis/#installing-themis-from-repositories). You should choose to install Themis from Cossack Labs repositories every time unless you have a very specific goal in mind. Even then, please, see [Do you really need to build Themis from source code](https://docs.cossacklabs.com/pages/documentation-themis/#do-you-really-need-to-build-themis-from-source-code) first.
+If you know what exactly you want to accomplish by manually building Themis, do proceed.   
+
 Themis Core library can be installed into your system from Cossack Labs repositories.
 High-level language wrappers can be installed from language-specific repositories.
 
@@ -113,27 +118,31 @@ To change the installation destination, set the `PREFIX` variable:
 make install PREFIX=/opt/themis
 ```
 
+> **NOTE:** Some systems (e.g., _CentOS_) do not include `/usr/local` hierarchy into their default search paths. On these systems you may need to add `/usr/local/lib` path to `/etc/ld.so.conf` configuration file; otherwise, make sure that system linker and loader can locate the installed Themis libraries.     
+
 This is what a typical directory structure would look like after a successful installation:
 
 ```
-/usr              - installation prefix
+/usr/local                - installation prefix
 ├── include
 │   ├── themis            - header files
 │   │   ├── themis.h
 │   │   └── ...
 │   └── soter
+│       ├── soter.h
 │       └── ...
-│
 └── lib
     ├── pkgconfig         - pkg-config support files
     │   ├── libthemis.pc
     │   └── libsoter.pc
     │
-    ├── libthemis.a       — compiled libraries
-    ├── libsoter.a
+    ├── libsoter.a        — compiled libraries
+    ├── libthemis.a
+    ├── libsoter.so
+    ├── libsoter.so.0
     ├── libthemis.so
-    └── libsoter.so
-```
+    └── libthemis.so.0
+```    
 
 #### Debug builds
 
@@ -280,27 +289,13 @@ To run Android tests, make sure ADB is enabled in settings, connect your device(
 ```bash
 ./gradlew --info connectedAndroidTest
 ```
+      
 
-### C++     
+### Java wrapper installation    
 
-After building and installing the core library,
-use the following line to install ThemisPP:    
+#### Build JNI library    
 
-```bash
-make themispp_install
-```
-
-You can then run ThemisPP test suite to verify the installation:    
-
-```bash
-make themispp_test test_cpp
-```
-
-### Java    
-
-#### Build jni library    
-
-Please make sure you have correctly installed JDK and configured `JAVA_HOME` before building Themis for Java.
+Make sure that you have correctly installed JDK and configured `JAVA_HOME` before building Themis for Java.
 You can learn more about how to get and install JDK in [Oracle documentation](https://docs.oracle.com/cd/E19182-01/820-7851/inst_cli_jdk_javahome_t/).
 
 After building and installing the core library, use the following line to build the JNI wrapper:    
@@ -333,19 +328,69 @@ Copy `libthemis_jni` library to your project `lib` folder, link it as `lib` to y
 
 See [Themis Java examples](https://github.com/cossacklabs/themis-java-examples) for illustration.    
 
-### JavaScript
+### C++     
 
-After building and installing the core library, use the following line to install JsThemis:    
-
-```bash
-make jsthemis_install
-```
-
-You can then run JsThemis test suite to verify the installation:      
+After building and installing the core library,
+use the following line to install ThemisPP:    
 
 ```bash
-make prepare_tests_all test_js
+make themispp_install
 ```
+
+You can then run ThemisPP test suite to verify the installation:    
+
+```bash
+make themispp_test test_cpp
+```
+
+### WebAssembly wrapper installation
+
+> WARNING! WasmThemis wrapper cannot be built from source for i386 architecture, Debian 8 "Jessie" (and below), CentOS 7 (and below). But you can still _install_ it on these operating systems using the [following instruction](/pages/js-wasm-howto/).    
+
+Make sure that you have a working [Emscripten](https://github.com/emscripten-core/emscripten) installation and that it is activated in your environment:
+
+```console
+$ emcc -v
+emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 1.38.30
+clang version 6.0.1  (emscripten 1.38.30 : 1.38.30)
+Target: x86_64-apple-darwin18.2.0
+```
+
+If you haven't used Emscripten before, [take a look at this tutorial](https://emscripten.org/docs/getting_started/Tutorial.html).
+
+Next, make sure that BoringSSL submodule is checked out:
+
+```bash
+git submodule sync && git submodule update --init
+```
+
+Now you can build WasmThemis. The following command will build and package WasmThemis wrapper, core Themis library, and BoringSSL cryptographic backend:
+
+```
+emmake make wasmthemis
+```
+
+To run the test suite for WasmThemis wrapper (and a more extensive one for the core library), type:
+
+```
+emmake make test_wasm
+emmake make test
+```
+
+To install WasmThemis, type:
+
+```
+make wasmthemis_install
+```
+
+### Node.js wrapper installation
+
+To install jsthemis, type:
+
+```bash
+npm install jsthemis
+``` 
+
 
 ### PHP    
 
@@ -374,6 +419,13 @@ PHPThemis test suite can be run in the following manner:
 ```bash
 make prepare_tests_all test_php
 ```
+      
+### Go wrapper installation
+
+Make sure that Themis is installed because Gothemis is a wrapper for Themis (uses CGO). Make sure that you have a working [Go installation](https://golang.org/doc/install) and your $GOPATH is set properly. Then just "go get" the code:
+
+    go get -u github.com/cossacklabs/themis/gothemis/...
+
 
 ### Python     
 
@@ -415,16 +467,13 @@ Rust-Themis wrapper is [available on **crates.io**](https://crates.io/crates/the
 In order to use the wrapper, you still need to have the core library installed.
 
 1. [Install Themis Core as a system library](Installing-Themis#installing-themis-core)
-   using your system's package manager.
-
-   > ⚠️ **IMPORTANT:**
-   > Rust-Themis requires core Themis headers to be installed,
-   > therefore you need to install the _development_ package:
-   > `libthemis-dev` for Debian and Ubuntu,
-   > `libthemis-devel` for RHEL and CentOS.
+   using your system's package manager.    
 
 2. Add the following line to your `Cargo.toml` file:
-   ```toml
-   [dependencies]
-   themis = "0.11"
-   ```
+
+```toml
+[dependencies]
+themis = { path = "path/to/themis/source", version = "0.12" }
+```     
+  
+   

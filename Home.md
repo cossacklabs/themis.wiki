@@ -1,5 +1,4 @@
-[[/images/logo.png]]
-
+<img src="https://github.com/cossacklabs/themis/wiki/images/logo.png" alt="Themis provides strong, usable cryptography for busy people" width="420">
 
 ---
 

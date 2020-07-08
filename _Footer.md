@@ -1,1 +1,0 @@
-More: [Cossack Labs blog](https://www.cossacklabs.com/blog.html) / [Themis Server](https://themis.cossacklabs.com)
